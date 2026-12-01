@@ -252,12 +252,6 @@ footer{border-top:1px solid var(--line)}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.28s}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}}
 
-/* wide photo shown whole: the Maggiolone photo is wider than the 4:3 frames, so it is fitted, not cropped */
-.wall img[src$="images/beetle.jpg"]{aspect-ratio:auto!important;height:auto!important;object-fit:contain!important;border-radius:6px}
-.card .ph:has(img[src$="images/beetle.jpg"]),.gal-main:has(img[src$="images/beetle.jpg"]){isolation:isolate}
-.card .ph:has(img[src$="images/beetle.jpg"])::before,.gal-main:has(img[src$="images/beetle.jpg"])::before{content:"";position:absolute;inset:-40px;background:url("images/beetle.jpg") center/cover;filter:blur(22px) brightness(.7);z-index:0}
-.card .ph img[src$="images/beetle.jpg"],.gal-main img[src$="images/beetle.jpg"]{position:relative;z-index:1;object-fit:contain!important}
-.card .ph:has(img[src$="images/beetle.jpg"]) .pill,.gal-main:has(img[src$="images/beetle.jpg"]) .pill,.gal-main:has(img[src$="images/beetle.jpg"]) .gal-nav{z-index:2}
 </style>
 </head>
 <body>
