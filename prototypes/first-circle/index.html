@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html>
+<head><script data-fresh-start>/* every open or refresh starts fresh */try{if('scrollRestoration' in history)history.scrollRestoration='manual';}catch(e){}window.addEventListener('pageshow',function(e){if(e.persisted)location.reload();});</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First Circle · Prototype · Sarina Saedi</title>
+<meta name="description" content="Interactive prototype of First Circle, a mobile web concept by Sarina Saedi.">
+<script>window.__resources={"https://unpkg.com/react@18.3.1/umd/react.production.min.js":"../shared/react.production.min.js","https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js":"../shared/react-dom.production.min.js"};</script>
+<script src="../shared/prototype-runtime.js"></script>
+<style>
+
+/* hide desktop scrollbars inside the phone: phones show none */
+.proto-phone, .proto-phone *, [data-fc-root], [data-fc-root] *{scrollbar-width:none;-ms-overflow-style:none}
+.proto-phone::-webkit-scrollbar, .proto-phone *::-webkit-scrollbar, [data-fc-root]::-webkit-scrollbar, [data-fc-root] *::-webkit-scrollbar{display:none;width:0;height:0}
+/* iPhone 15 Pro Max frame: screen 430 x 932 pt, 54 pt status bar, Dynamic Island 126 x 37 pt, ~16 pt bezel */
+@media (min-width:520px){
+ html,body{background:#E7E3DC}
+ [data-fc-root]{width:430px !important;max-width:430px !important;min-width:430px !important;flex:0 0 430px !important;height:932px !important;box-sizing:border-box;border:0 !important;border-radius:55px !important;overflow:hidden;position:relative;
+  box-shadow:0 0 0 16px #0E100F,0 0 0 17.5px #5B5F66,0 0 0 19px #2A2D31,0 30px 60px -10px rgba(0,0,0,.35) !important;zoom:var(--z,1);margin:24px}
+ [data-fc-root]::after{content:"";position:absolute;z-index:60;left:50%;top:11px;width:126px;height:37px;transform:translateX(-50%);border-radius:99px;background:#000;pointer-events:none}
+ [data-fc-root]::before{content:"";position:absolute;z-index:60;left:50%;bottom:8px;width:139px;height:5px;transform:translateX(-50%);border-radius:99px;background:rgba(20,20,20,.85);pointer-events:none}
+}
+@media (min-width:520px){ body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center}
+ [data-fc-root]>div:first-child{height:54px !important;padding:8px 32px 0 36px !important;align-items:center} }
+@media (max-width:519px){ body{margin:0} [data-fc-root]{max-width:none !important;height:100dvh !important} }
+</style>
+<script>(function(){function f(){var z=Math.min(1,(innerHeight-24)/(932+38+48));document.documentElement.style.setProperty('--z',z.toFixed(3));}f();addEventListener('resize',f);})();</script>
+
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<style>a{color:#1d1b16}a:hover{color:#5e584c}[data-fc-scroll]::-webkit-scrollbar{display:none}[data-fc-root] button:focus-visible,[data-fc-root] a:focus-visible,[data-fc-root] [role=switch]:focus-visible{outline:3px solid #1d1b16;outline-offset:3px}[data-fc-root] input:focus-visible{outline:3px solid #1d1b16;outline-offset:2px}</style>
+</helmet>
+<div data-fc-root="1" style="position:relative;width:100%;max-width:390px;height:844px;overflow:hidden;background:#fbf4e8;color:#1d1b16;font-family:'Bricolage Grotesque',system-ui,sans-serif;display:flex;flex-direction:column;font-size:15px;line-height:1.45">
+  <div style="flex:none;height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;font-size:15px;font-weight:700;background:{{ topBg }}">
+    <span>9:41</span>
+    <span style="display:flex;gap:5px;align-items:center"><span style="display:flex;align-items:flex-end;gap:2px;height:10px"><span style="width:3px;height:4px;background:currentColor;border-radius:1px"></span><span style="width:3px;height:6px;background:currentColor;border-radius:1px"></span><span style="width:3px;height:8px;background:currentColor;border-radius:1px"></span><span style="width:3px;height:10px;background:currentColor;border-radius:1px"></span></span><span style="width:24px;height:12px;border:1.5px solid currentColor;border-radius:4px;padding:1px;display:flex"><span style="flex:0 0 75%;background:currentColor;border-radius:2px"></span></span></span>
+  </div>
+
+  <div ref="{{ scrollRef }}" data-fc-scroll="1" style="flex:1;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;scrollbar-width:none">
+
+    <sc-if value="{{ isDiscover }}" hint-placeholder-val="{{ true }}">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 20px">
+        <span style="display:flex;align-items:center;gap:8px;font-weight:800;font-size:20px;letter-spacing:-0.03em"><span style="width:18px;height:18px;border-radius:50%;border:3.5px solid #1d1b16"></span>first circle</span>
+        <button onClick="{{ goProfile }}" aria-label="Profile" style="width:44px;height:44px;border-radius:50%;border:2px solid #1d1b16;background:{{ avatarBg }};color:#1d1b16;font:inherit;font-size:17px;font-weight:800;cursor:pointer;display:grid;place-items:center">{{ userInitial }}</button>
+      </div>
+      <div style="padding:20px 20px 16px">
+        <sc-if value="{{ hasUser }}" hint-placeholder-val="{{ false }}"><div style="font-size:16px;font-weight:700;margin-bottom:6px">Ciao, {{ userName }}</div></sc-if>
+        <h1 style="font-size:42px;font-weight:800;letter-spacing:-0.04em;line-height:0.95;margin:0 0 12px;text-wrap:balance">Find your first local circle.</h1>
+        <p style="margin:0;font-size:16px;color:#5e584c;text-wrap:pretty">Small local activities in Milan, with the details you need before you go.</p>
+      </div>
+      <div style="display:flex;gap:8px;padding:0 20px 12px;flex-wrap:wrap;align-items:center">
+        <span style="display:flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid #1d1b16;font-size:14px;font-weight:700"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg>Milan</span>
+        <button onClick="{{ openFilters }}" style="display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid #1d1b16;background:#1d1b16;color:#fbf4e8;font:inherit;font-size:14px;font-weight:700;cursor:pointer" style-hover="background:#3a362d"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="stroke-width:2.4;stroke-linecap:round"><line x1="21" x2="14" y1="4" y2="4"></line><line x1="10" x2="3" y1="4" y2="4"></line><line x1="21" x2="12" y1="12" y2="12"></line><line x1="8" x2="3" y1="12" y2="12"></line><line x1="21" x2="16" y1="20" y2="20"></line><line x1="12" x2="3" y1="20" y2="20"></line><line x1="14" x2="14" y1="2" y2="6"></line><line x1="8" x2="8" y1="10" y2="14"></line><line x1="16" x2="16" y1="18" y2="22"></line></svg>Filters<sc-if value="{{ hasChips }}"><span style="min-width:20px;height:20px;border-radius:999px;background:#c9e4c5;color:#1d1b16;display:grid;place-items:center;font-size:13px;padding:0 6px">{{ chipCount }}</span></sc-if></button>
+        <sc-for list="{{ chips }}" as="c" hint-placeholder-count="0">
+          <button onClick="{{ c.remove }}" style="display:flex;align-items:center;gap:6px;min-height:44px;padding:0 12px 0 16px;border-radius:999px;border:0;background:#dcd3f2;color:#1d1b16;font:inherit;font-size:13px;font-weight:700;cursor:pointer">{{ c.label }}<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="stroke-width:3;stroke-linecap:round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+        </sc-for>
+      </div>
+      <div style="padding:4px 20px 10px;font-size:13px;font-weight:700;color:#5e584c">{{ resultLabel }}</div>
+
+      <sc-if value="{{ hasResults }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;flex-direction:column;gap:14px;padding:0 14px 28px">
+          <sc-for list="{{ events }}" as="e" hint-placeholder-count="3">
+            <article style="background:{{ e.color }};border-radius:30px;padding:12px 12px 16px;display:flex;flex-direction:column">
+              <div onClick="{{ e.open }}" style="position:relative;height:172px;border-radius:22px;overflow:hidden;cursor:pointer;background:rgba(255,255,255,.45)">
+                <img src="{{ e.img }}" alt="{{ e.imgAlt }}" style="width:100%;height:100%;object-fit:cover;display:block">
+                <span style="position:absolute;top:12px;right:12px;transform:rotate(5deg);background:#fff;border:2px solid #1d1b16;border-radius:999px;padding:4px 11px;font-size:13px;font-weight:800;pointer-events:none">solo-friendly</span>
+              </div>
+              <div style="padding:14px 8px 0">
+                <div style="font-size:13px;font-weight:700;color:#3d392f">{{ e.dateShort }} · {{ e.time }}</div>
+                <h2 style="font-size:30px;font-weight:800;letter-spacing:-0.035em;line-height:1;margin:6px 0 8px">{{ e.title }}</h2>
+                <p style="margin:0 0 12px;font-size:15px;line-height:1.4;text-wrap:pretty">{{ e.card }}</p>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px">
+                  <span style="display:flex;align-items:center;gap:5px;background:#fbf4e8;border-radius:999px;padding:5px 11px;font-size:13px;font-weight:700"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"><path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path></svg>{{ e.lang }}</span>
+                  <span style="background:#fbf4e8;border-radius:999px;padding:5px 11px;font-size:13px;font-weight:700">Free · Drop-in</span>
+                  <span style="background:#fbf4e8;border-radius:999px;padding:5px 11px;font-size:13px;font-weight:700">{{ e.area }}</span>
+                </div>
+                <p style="margin:-4px 0 14px;font-size:14px;line-height:1.4;font-weight:600">No booking needed — just come to the meeting point.</p>
+                <button onClick="{{ e.open }}" style="width:100%;display:flex;justify-content:space-between;align-items:center;min-height:50px;padding:0 20px;border-radius:999px;border:0;background:#1d1b16;color:#fbf4e8;font:inherit;font-size:15px;font-weight:800;cursor:pointer" style-hover="background:#3a362d">View activity<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button>
+              </div>
+            </article>
+          </sc-for>
+        </div>
+      </sc-if>
+      <sc-if value="{{ noResults }}" hint-placeholder-val="{{ false }}">
+        <div style="margin:4px 14px 28px;background:#fff;border-radius:30px;padding:28px 22px;display:flex;flex-direction:column;align-items:flex-start">
+          <div style="display:flex;margin-bottom:20px"><span style="width:56px;height:56px;border-radius:50%;background:#dcd3f2"></span><span style="width:56px;height:56px;border-radius:50%;border:3px dashed #1d1b16;margin-left:-14px"></span></div>
+          <h3 style="font-size:26px;font-weight:800;letter-spacing:-0.03em;line-height:1.05;margin:0 0 8px">No activities match these filters.</h3>
+          <p style="margin:0 0 18px;color:#5e584c;font-size:15px">Try another language or setting.</p>
+          <button onClick="{{ clearFilters }}" style="min-height:50px;padding:0 24px;border-radius:999px;border:0;background:#1d1b16;color:#fbf4e8;font:inherit;font-size:15px;font-weight:800;cursor:pointer">Clear filters</button>
+        </div>
+      </sc-if>
+    </sc-if>
+
+    <sc-if value="{{ isDetails }}" hint-placeholder-val="{{ false }}">
+      <div style="background:{{ ev.color }};padding:4px 20px 24px;border-radius:0 0 34px 34px">
+        <button onClick="{{ goDiscover }}" aria-label="Back" style="width:44px;height:44px;border-radius:50%;border:0;background:#fbf4e8;display:grid;place-items:center;cursor:pointer;margin-bottom:18px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1d1b16" style="stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round"><path d="m12 19-7-7 7-7"></path></svg></button>
+        <h1 style="font-size:46px;font-weight:800;letter-spacing:-0.045em;line-height:0.92;margin:0 0 14px;text-wrap:balance">{{ ev.title }}</h1>
+        <div style="font-size:15px;font-weight:600;line-height:1.4;margin-bottom:14px">{{ ev.date }} · {{ ev.time }}<br>{{ ev.area }}</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap"><span style="background:#fbf4e8;border-radius:999px;padding:5px 11px;font-size:13px;font-weight:700">Free · Drop-in</span><span style="background:#fbf4e8;border-radius:999px;padding:5px 11px;font-size:13px;font-weight:700">{{ ev.setting }}</span></div>
+        <p style="margin:10px 0 0;font-size:14px;line-height:1.4;font-weight:600">No booking needed — just come to the meeting point.</p>
+      </div>
+      <div style="padding:16px 16px 0">
+        <div style="height:200px;border-radius:26px;overflow:hidden;background:#efe6d6"><img src="{{ ev.img }}" alt="{{ ev.imgAlt }}" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+      </div>
+      <p style="margin:0;padding:18px 22px 6px;font-size:17px;line-height:1.45;text-wrap:pretty">{{ ev.desc }}</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px 16px">
+        <div style="background:#fff;border:2px solid #1d1b16;border-radius:22px;padding:14px"><div style="font-size:13px;font-weight:700;color:#5e584c">Language</div><div style="font-size:17px;font-weight:800;line-height:1.15;margin:2px 0 4px">{{ ev.lang }}</div><div style="font-size:13px;line-height:1.35">{{ ev.langNote }}</div></div>
+        <div style="background:#1d1b16;color:#fbf4e8;border-radius:22px;padding:14px"><div style="font-size:17px;font-weight:800;line-height:1.15;margin:0 0 4px">Solo-friendly</div><div style="font-size:13px;line-height:1.35">You’re welcome to join on your own.</div></div>
+        <div style="background:#fff;border-radius:22px;padding:14px"><div style="font-size:13px;font-weight:700;color:#5e584c">Typical group size</div><div style="font-size:17px;font-weight:800;line-height:1.15;margin-top:2px">{{ ev.group }}</div></div>
+        <div style="background:#fff;border-radius:22px;padding:14px"><div style="font-size:13px;font-weight:700;color:#5e584c">What to bring</div><div style="font-size:14px;line-height:1.35;margin-top:2px">{{ ev.bring }}</div></div>
+      </div>
+      <div style="padding:10px 16px 4px;display:flex;flex-direction:column;gap:8px">
+        <h3 style="font-size:24px;font-weight:800;letter-spacing:-0.03em;margin:0 6px 4px">What to expect</h3>
+        <sc-for list="{{ ev.expect }}" as="s" hint-placeholder-count="3">
+          <div style="align-self:flex-start;max-width:88%;display:flex;gap:10px;align-items:flex-start;background:#fff;border-radius:22px 22px 22px 6px;padding:11px 16px 11px 11px;font-size:15px;line-height:1.35">
+            <span style="flex:none;width:24px;height:24px;border-radius:50%;background:{{ ev.color }};display:grid;place-items:center;font-size:13px;font-weight:800">{{ s.n }}</span>
+            <span>{{ s.text }}</span>
+          </div>
+        </sc-for>
+      </div>
+      <div style="margin:14px 16px 24px;padding:14px 16px;border:2px dashed #8f877a;border-radius:22px;font-size:13px;line-height:1.45;display:flex;gap:10px">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none;margin-top:1px"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>
+        <div><b>Access</b> · {{ ev.accessKnown }} Step-free route information hasn’t been confirmed.</div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isArrival }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;align-items:center;gap:10px;padding:4px 20px 0">
+        <button onClick="{{ backToDetails }}" aria-label="Back" style="width:44px;height:44px;border-radius:50%;border:2px solid #1d1b16;background:transparent;display:grid;place-items:center;cursor:pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1d1b16" style="stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round"><path d="m12 19-7-7 7-7"></path></svg></button>
+        <span style="font-size:14px;font-weight:700">Arrival guide</span>
+      </div>
+      <div style="padding:18px 20px 14px">
+        <h1 style="font-size:38px;font-weight:800;letter-spacing:-0.04em;line-height:0.95;margin:0 0 16px;text-wrap:balance">Know where to go and who to look for.</h1>
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2px 8px;background:{{ ev.color }};border-radius:24px;padding:10px 18px"><b style="font-size:15px">{{ ev.title }}</b><span style="font-size:14px;font-weight:600">{{ ev.dateMid }} · {{ ev.time }}</span></div>
+      </div>
+      <div style="padding:6px 16px 0">
+        <div style="font-size:13px;font-weight:700;color:#5e584c;margin:0 6px 8px">01 · Meeting point</div>
+        <div style="background:#fff;border-radius:28px;padding:10px 10px 16px">
+          <sc-if value="{{ isPark }}" hint-placeholder-val="{{ true }}">
+            <div role="img" aria-label="Diagram: enter the park at the sample entrance and follow the path to the meeting point, where the host holds a green sign." style="position:relative;height:200px;border-radius:20px;overflow:hidden;background:#fbf4e8">
+              <span style="position:absolute;left:14px;top:9px;font-size:13px;font-weight:700;color:#5e584c">Street</span>
+              <div style="position:absolute;left:0;right:0;top:36px;bottom:0;background:#b9dcb3;border-top:3px solid #1d1b16"></div>
+              <span style="position:absolute;left:80%;top:46px;width:42px;height:42px;border-radius:50%;background:#9cc994"></span>
+              <span style="position:absolute;left:12%;top:130px;width:58px;height:58px;border-radius:50%;background:#9cc994"></span>
+              <span style="position:absolute;left:86%;top:160px;width:34px;height:34px;border-radius:50%;background:#9cc994"></span>
+              <span style="position:absolute;left:calc(18% - 4px);top:30px;width:8px;height:18px;border-radius:3px;background:#1d1b16"></span>
+              <span style="position:absolute;left:calc(18% + 40px);top:30px;width:8px;height:18px;border-radius:3px;background:#1d1b16"></span>
+              <span style="position:absolute;left:calc(18% + 4px);top:33px;width:36px;height:6px;background:#b9dcb3"></span>
+              <span style="position:absolute;left:calc(18% + 54px);top:5px;white-space:nowrap;background:#fff;border:2px solid #1d1b16;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700">Sample entrance</span>
+              <svg viewBox="0 0 100 100" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%"><path d="M24 24 C 26 50, 32 62, 42 64" fill="none" stroke="#1d1b16" style="stroke-width:3;stroke-dasharray:7 6;stroke-linecap:round" vector-effect="non-scaling-stroke"></path></svg>
+              <span style="position:absolute;left:calc(42% - 10px);top:118px;width:20px;height:20px;border-radius:50%;background:#1d1b16;border:4px solid #fff;box-shadow:0 0 0 2px #1d1b16"></span>
+              <span style="position:absolute;left:calc(42% + 18px);top:98px;white-space:nowrap;background:#1d1b16;color:#fbf4e8;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:800">Meeting point</span>
+              <span style="position:absolute;left:calc(42% + 18px);top:130px;white-space:nowrap;display:flex;align-items:center;gap:6px;background:#2f8a4e;color:#fff;border-radius:8px;padding:3px 9px;font-size:13px;font-weight:800">{{ ev.host }} · green sign</span>
+            </div>
+          </sc-if>
+          <sc-if value="{{ isRoom }}" hint-placeholder-val="{{ false }}">
+            <div role="img" aria-label="Diagram: enter from the street door and walk to the marked table, where the host holds a green sign." style="position:relative;height:200px;border-radius:20px;overflow:hidden;background:#fbf4e8">
+              <div style="position:absolute;left:14px;right:14px;top:14px;bottom:50px;background:#fff;border:3px solid #1d1b16;border-radius:18px"></div>
+              <span style="position:absolute;left:calc(14% + 2px);bottom:47px;width:52px;height:6px;background:#fff"></span>
+              <span style="position:absolute;left:14px;bottom:14px;font-size:13px;font-weight:700;color:#5e584c">Street</span>
+              <span style="position:absolute;left:calc(14% + 60px);bottom:12px;white-space:nowrap;background:#fff;border:2px solid #1d1b16;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700">Entrance</span>
+              <sc-if value="{{ ev.hasWindow }}"><span style="position:absolute;right:30px;top:11px;width:110px;height:9px;border-radius:4px;background:#bcd6ee;border:2px solid #1d1b16"></span></sc-if>
+              <div style="position:absolute;right:30px;top:34px;width:44%;height:52px;border-radius:14px;background:{{ ev.color }};border:2px solid #1d1b16;display:grid;place-items:center;font-size:13px;font-weight:700;text-align:center;line-height:1.15;padding:0 6px">{{ ev.tableLabel }}</div>
+              <svg viewBox="0 0 100 100" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%"><path d="M22 74 C 26 60, 32 56, 42 54" fill="none" stroke="#1d1b16" style="stroke-width:3;stroke-dasharray:7 6;stroke-linecap:round" vector-effect="non-scaling-stroke"></path></svg>
+              <span style="position:absolute;left:calc(42% - 10px);top:98px;width:20px;height:20px;border-radius:50%;background:#1d1b16;border:4px solid #fff;box-shadow:0 0 0 2px #1d1b16"></span>
+              <span style="position:absolute;left:calc(42% + 16px);top:98px;white-space:nowrap;background:#1d1b16;color:#fbf4e8;border-radius:999px;padding:3px 11px;font-size:13px;font-weight:800">Meeting point</span>
+              <span style="position:absolute;left:calc(42% + 16px);top:126px;white-space:nowrap;background:#2f8a4e;color:#fff;border-radius:8px;padding:2px 9px;font-size:13px;font-weight:800">{{ ev.host }} · green sign</span>
+            </div>
+          </sc-if>
+          <div style="font-size:13px;font-weight:600;color:#5e584c;padding:8px 8px 0">Concept diagram · not to scale</div>
+          <div style="padding:12px 8px 0"><div style="font-weight:800;font-size:17px;line-height:1.2;margin-bottom:4px">{{ ev.meetName }}</div><div style="font-size:14px;line-height:1.4;color:#5e584c">{{ ev.meetDetail }}</div></div>
+        </div>
+      </div>
+      <div style="padding:16px 16px 0">
+        <div style="font-size:13px;font-weight:700;color:#5e584c;margin:0 6px 8px">02 · Meet your host</div>
+        <div style="background:#1d1b16;color:#fbf4e8;border-radius:28px;padding:18px">
+          <sc-if value="{{ ev.hostImg }}" hint-placeholder-val="{{ false }}"><img src="{{ ev.hostImg }}" alt="{{ ev.hostImgAlt }}" style="width:100%;height:210px;object-fit:cover;object-position:50% 40%;border-radius:20px;display:block;margin-bottom:16px"></sc-if>
+          <div style="display:grid;grid-template-columns:1fr 112px;gap:12px;align-items:center">
+          <div>
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px"><span style="width:44px;height:44px;border-radius:50%;background:{{ ev.color }};color:#1d1b16;display:grid;place-items:center;font-weight:800;font-size:18px">{{ ev.hostInitial }}</span><span style="font-size:28px;font-weight:800;letter-spacing:-0.03em">{{ ev.host }}</span></div>
+            <div style="font-size:15px;line-height:1.4">Look for the host holding a <b style="color:#9fe0b2">green First Circle sign</b>.</div>
+          </div>
+          <div style="transform:rotate(-6deg);background:#2f8a4e;border:3px solid #fbf4e8;border-radius:16px;padding:12px;color:#fff;display:flex;flex-direction:column;gap:6px">
+            <span style="width:20px;height:20px;border-radius:50%;border:3.5px solid #fff"></span>
+            <span style="font-size:16px;font-weight:800;line-height:1;letter-spacing:-0.02em">first circle</span>
+          </div>
+          </div>
+        </div>
+      </div>
+      <div style="padding:16px 16px 0">
+        <div style="font-size:13px;font-weight:700;color:#5e584c;margin:0 6px 8px">03 · When to arrive</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <div style="background:{{ ev.color }};border-radius:24px;padding:14px 16px"><div style="font-size:30px;font-weight:800;letter-spacing:-0.03em;line-height:1">{{ ev.arrive }}</div><div style="font-size:13px;font-weight:600;margin-top:4px">Arrive around</div></div>
+          <div style="background:#fff;border-radius:24px;padding:14px 16px"><div style="font-size:30px;font-weight:800;letter-spacing:-0.03em;line-height:1">{{ ev.start }}</div><div style="font-size:13px;font-weight:600;margin-top:4px">{{ ev.startsLabel }}</div></div>
+        </div>
+      </div>
+      <div style="margin:16px 16px 24px;display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45;padding:0 6px">
+        <span style="flex:none;width:22px;height:22px;border-radius:50%;background:#c9e4c5;display:grid;place-items:center;margin-top:1px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#1d1b16" style="stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round"><path d="M20 6 9 17l-5-5"></path></svg></span>
+        <span><b>Free · Drop-in.</b> No booking needed — just come to the meeting point. You don’t need to wait for confirmation.</span>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isPlanSaved }}" hint-placeholder-val="{{ false }}">
+      <div style="padding:10px 20px 0;font-size:14px;font-weight:700">My plan</div>
+      <div style="padding:20px 20px 16px">
+        <span style="width:48px;height:48px;border-radius:50%;background:#c9e4c5;display:grid;place-items:center;margin-bottom:14px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1d1b16" style="stroke-width:3;stroke-linecap:round;stroke-linejoin:round"><path d="M20 6 9 17l-5-5"></path></svg></span>
+        <h1 style="font-size:40px;font-weight:800;letter-spacing:-0.04em;line-height:0.95;margin:0 0 10px">Your plan is saved.</h1>
+        <p style="margin:0;font-size:16px;line-height:1.45;color:#3d392f;text-wrap:pretty">You can find these details here when you’re ready to go. <b>No booking is required.</b></p>
+      </div>
+      <div style="margin:0 16px;background:{{ saved.color }};border-radius:28px;overflow:hidden">
+        <div style="padding:18px 20px 16px">
+          <div style="font-size:13px;font-weight:700">{{ saved.dateShort }} · {{ saved.time }}</div>
+          <div style="font-size:30px;font-weight:800;letter-spacing:-0.035em;line-height:1;margin-top:4px">{{ saved.title }}</div>
+        </div>
+        <div style="position:relative;height:0;border-top:2px dashed rgba(29,27,22,.35);margin:0 20px"><span style="position:absolute;left:-34px;top:-12px;width:24px;height:24px;border-radius:50%;background:#fbf4e8"></span><span style="position:absolute;right:-34px;top:-12px;width:24px;height:24px;border-radius:50%;background:#fbf4e8"></span></div>
+        <div style="padding:14px 20px 18px;display:grid;grid-template-columns:1fr 1fr;gap:12px 14px">
+          <div><div style="font-size:13px;font-weight:700;opacity:0.7">Language</div><div style="font-size:15px;font-weight:700">{{ saved.lang }}</div></div>
+          <div><div style="font-size:13px;font-weight:700;opacity:0.7">Arrive</div><div style="font-size:15px;font-weight:700">{{ saved.arrive }}</div></div>
+          <div style="grid-column:span 2"><div style="font-size:13px;font-weight:700;opacity:0.7">Meeting point</div><div style="font-size:15px;font-weight:700;line-height:1.3">{{ saved.meetName }}</div></div>
+          <div style="grid-column:span 2;display:flex;align-items:center;gap:10px;background:#1d1b16;color:#fbf4e8;border-radius:18px;padding:10px 12px"><span style="width:30px;height:22px;border-radius:6px;background:#2f8a4e;flex:none"></span><div style="font-size:14px;line-height:1.3"><b>{{ saved.host }}</b> · green First Circle sign</div></div>
+          <div style="grid-column:span 2"><div style="font-size:13px;font-weight:700;opacity:0.7">Joining</div><div style="font-size:14px;line-height:1.35"><b>Free · Drop-in</b> — no booking needed, just come to the meeting point.</div></div>
+          <div style="grid-column:span 2"><div style="font-size:13px;font-weight:700;opacity:0.7">Bring</div><div style="font-size:14px;line-height:1.35">{{ saved.bring }}</div></div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;padding:18px 16px 28px">
+        <button onClick="{{ viewSavedArrival }}" style="display:flex;justify-content:space-between;align-items:center;min-height:52px;padding:0 22px;border-radius:999px;border:0;background:#1d1b16;color:#fbf4e8;font:inherit;font-size:16px;font-weight:800;cursor:pointer" style-hover="background:#3a362d">View arrival details<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button>
+        <button onClick="{{ goDiscover }}" style="min-height:52px;padding:0 22px;border-radius:999px;border:2px solid #1d1b16;background:transparent;color:#1d1b16;font:inherit;font-size:16px;font-weight:800;cursor:pointer;text-align:left" style-hover="background:#f1e7d4">Explore more activities</button>
+        <button onClick="{{ removePlan }}" style="min-height:44px;padding:0 22px;border:0;background:transparent;color:#a3341f;font:inherit;font-size:15px;font-weight:700;cursor:pointer;text-align:left;text-decoration:underline;text-underline-offset:3px">Remove saved plan</button>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isPlanEmpty }}" hint-placeholder-val="{{ false }}">
+      <div style="padding:10px 20px 0;font-size:14px;font-weight:700">My plan</div>
+      <div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding:20px 16px 36px">
+        <div style="position:relative;height:220px;margin-bottom:24px">
+          <span style="position:absolute;left:10px;top:20px;width:150px;height:150px;border-radius:50%;background:#c9e4c5"></span>
+          <span style="position:absolute;left:110px;top:60px;width:130px;height:130px;border-radius:50%;background:#dcd3f2"></span>
+          <span style="position:absolute;left:200px;top:10px;width:110px;height:110px;border-radius:50%;border:3px dashed #1d1b16"></span>
+          <span style="position:absolute;left:150px;top:120px;transform:rotate(-6deg);background:#fff;border:2px solid #1d1b16;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:800">your spot</span>
+        </div>
+        <h1 style="font-size:40px;font-weight:800;letter-spacing:-0.04em;line-height:0.95;margin:0 4px 10px">Your next activity starts here.</h1>
+        <p style="margin:0 4px 20px;font-size:16px;color:#3d392f">Explore local activities and save one you’d like to join.</p>
+        <button onClick="{{ goDiscover }}" style="display:flex;justify-content:space-between;align-items:center;min-height:52px;padding:0 22px;border-radius:999px;border:0;background:#1d1b16;color:#fbf4e8;font:inherit;font-size:16px;font-weight:800;cursor:pointer">Explore activities<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button>
+      </div>
+    </sc-if>
+    <sc-if value="{{ isSplash }}" hint-placeholder-val="{{ false }}">
+      <div onClick="{{ splashNext }}" style="flex:1;background:#c9e4c5;display:flex;flex-direction:column;justify-content:space-between;padding:40px 28px 52px;cursor:pointer;position:relative;overflow:hidden">
+        <span style="position:absolute;right:-70px;top:60px;width:240px;height:240px;border-radius:50%;background:#dcd3f2"></span>
+        <span style="position:absolute;right:90px;top:230px;width:120px;height:120px;border-radius:50%;background:#f6dc8f"></span>
+        <span style="position:absolute;left:-40px;bottom:200px;width:150px;height:150px;border-radius:50%;border:3px dashed #1d1b16"></span>
+        <div></div>
+        <div style="position:relative">
+          <span style="display:block;width:72px;height:72px;border-radius:50%;border:10px solid #1d1b16;margin-bottom:20px"></span>
+          <div style="font-size:64px;font-weight:800;letter-spacing:-0.05em;line-height:0.88">first<br>circle</div>
+        </div>
+        <div style="position:relative;font-size:17px;font-weight:600;line-height:1.4">Small local activities in Milan,<br>with the details you need before you go.</div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isOnboarding }}" hint-placeholder-val="{{ false }}">
+      <div style="flex:1;display:flex;flex-direction:column;padding:4px 20px 28px">
+        <div style="display:flex;justify-content:space-between;align-items:center;min-height:48px">
+          <span style="font-size:14px;font-weight:700;color:#5e584c">{{ obStep }}</span>
+          <button onClick="{{ obSkip }}" style="min-height:44px;padding:0 4px;border:0;background:transparent;font:inherit;font-size:15px;font-weight:700;color:#1d1b16;cursor:pointer;text-decoration:underline;text-underline-offset:3px">Skip</button>
+        </div>
+        <div style="flex:1;min-height:330px;background:{{ slide.color }};border-radius:36px;position:relative;overflow:hidden;margin:6px 0 26px">
+          <span style="position:absolute;left:-40px;top:-30px;width:200px;height:200px;border-radius:50%;background:rgba(251,244,232,.55)"></span>
+          <span style="position:absolute;right:-30px;bottom:-50px;width:220px;height:220px;border-radius:50%;background:rgba(251,244,232,.55)"></span>
+          <div style="position:absolute;left:32px;right:32px;top:50%;transform:translateY(-50%);background:#fff;border:3px solid #1d1b16;border-radius:28px;padding:18px;display:flex;flex-direction:column;gap:8px">
+            <div style="font-size:22px;font-weight:800;letter-spacing:-0.03em;line-height:1">{{ slide.cardTitle }}</div>
+            <span style="align-self:flex-start;background:#fbf4e8;border-radius:16px 16px 16px 5px;padding:7px 12px;font-size:14px;font-weight:600">{{ slide.chip1 }}</span>
+            <span style="align-self:flex-start;background:#fbf4e8;border-radius:16px 16px 16px 5px;padding:7px 12px;font-size:14px;font-weight:600">{{ slide.chip2 }}</span>
+          </div>
+          <span style="position:absolute;right:24px;top:38px;transform:rotate(7deg);background:#1d1b16;color:#fbf4e8;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:800">{{ slide.sticker }}</span>
+        </div>
+        <h1 style="font-size:38px;font-weight:800;letter-spacing:-0.04em;line-height:0.95;margin:0 0 12px;text-wrap:balance">{{ slide.title }}</h1>
+        <p style="margin:0 0 24px;font-size:16px;line-height:1.45;color:#3d392f;text-wrap:pretty">{{ slide.body }}</p>
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div style="display:flex;gap:6px"><sc-for list="{{ obDots }}" as="d" hint-placeholder-count="3"><span style="height:8px;border-radius:999px;width:{{ d.w }};background:{{ d.bg }}"></span></sc-for></div>
+          <button onClick="{{ obNext }}" style="display:flex;align-items:center;gap:10px;min-height:56px;padding:0 26px;border-radius:999px;border:0;background:#1d1b16;color:#fbf4e8;font:inherit;font-size:16px;font-weight:800;cursor:pointer" style-hover="background:#3a362d">{{ obCta }}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isWelcome }}" hint-placeholder-val="{{ false }}">
+      <div style="flex:1;display:flex;flex-direction:column;padding:6px 20px 28px">
+        <span style="display:flex;align-items:center;gap:8px;font-weight:800;font-size:20px;letter-spacing:-0.03em;min-height:44px"><span style="width:18px;height:18px;border-radius:50%;border:3.5px solid #1d1b16"></span>first circle</span>
+        <div style="flex:1;position:relative;min-height:260px">
+          <span style="position:absolute;left:10px;top:40px;width:140px;height:140px;border-radius:50%;background:#c9e4c5;display:grid;place-items:center;font-size:40px;font-weight:800">A</span>
+          <span style="position:absolute;left:120px;top:110px;width:120px;height:120px;border-radius:50%;background:#dcd3f2;border:4px solid #fbf4e8;display:grid;place-items:center;font-size:34px;font-weight:800">G</span>
+          <span style="position:absolute;left:220px;top:30px;width:110px;height:110px;border-radius:50%;background:#f6dc8f;border:4px solid #fbf4e8;display:grid;place-items:center;font-size:30px;font-weight:800">S</span>
+          <span style="position:absolute;left:200px;top:180px;transform:rotate(-5deg);background:#fff;border:2px solid #1d1b16;border-radius:999px;padding:5px 13px;font-size:13px;font-weight:800">small groups, no pressure</span>
+        </div>
+        <h1 style="font-size:44px;font-weight:800;letter-spacing:-0.045em;line-height:0.93;margin:0 0 12px;text-wrap:balance">Your first circle in Milan starts here.</h1>
+        <p style="margin:0 0 24px;font-size:16px;line-height:1.45;color:#3d392f">Create an account to save plans and get reminders — or just have a look around.</p>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <button onClick="{{ goSignup }}" style="width:100%;display:flex;justify-content:space-between;align-items:center;min-height:56px;padding:0 24px;border-radius:999px;border:0;background:#1d1b16;color:#fbf4e8;font:inherit;font-size:16px;font-weight:800;cursor:pointer" style-hover="background:#3a362d">Create an account<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button>
+          <button onClick="{{ goLogin }}" style="width:100%;min-height:56px;padding:0 24px;border-radius:999px;border:2px solid #1d1b16;background:transparent;color:#1d1b16;font:inherit;font-size:16px;font-weight:800;cursor:pointer;text-align:left" style-hover="background:#f1e7d4">I already have an account</button>
+          <button onClick="{{ continueGuest }}" style="min-height:44px;padding:0 24px;border:0;background:transparent;color:#1d1b16;font:inherit;font-size:15px;font-weight:700;cursor:pointer;text-align:left;text-decoration:underline;text-underline-offset:3px">Browse as a guest</button>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isSignup }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;padding:4px 20px 28px">
+        <button onClick="{{ goWelcome }}" aria-label="Back" style="width:44px;height:44px;border-radius:50%;border:2px solid #1d1b16;background:transparent;display:grid;place-items:center;cursor:pointer;margin-bottom:16px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1d1b16" style="stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round"><path d="m12 19-7-7 7-7"></path></svg></button>
+        <h1 style="font-size:38px;font-weight:800;letter-spacing:-0.04em;line-height:0.95;margin:0 0 10px">Create your account</h1>
+        <p style="margin:0 0 20px;font-size:15px;line-height:1.45;color:#3d392f">It’s free. We only use your details to save plans and send reminders.</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+          <button onClick="{{ socialSignup }}" style="min-height:52px;border-radius:999px;border:2px solid #1d1b16;background:#fff;font:inherit;font-size:15px;font-weight:700;cursor:pointer;color:#1d1b16">Apple</button>
+          <button onClick="{{ socialSignup }}" style="min-height:52px;border-radius:999px;border:2px solid #1d1b16;background:#fff;font:inherit;font-size:15px;font-weight:700;cursor:pointer;color:#1d1b16">Google</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;margin:18px 0;font-size:13px;font-weight:700;color:#5e584c"><span style="flex:1;height:2px;background:#e6dccb"></span>or with email<span style="flex:1;height:2px;background:#e6dccb"></span></div>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700">First name<input value="{{ f.name }}" onChange="{{ onName }}" autocomplete="given-name" placeholder="Lina" style="width:100%;min-height:54px;padding:0 18px;border-radius:18px;border:2px solid {{ bName }};background:#fff;font:inherit;font-size:16px;font-weight:500;color:#1d1b16;outline:none;box-sizing:border-box" style-focus="box-shadow:0 0 0 4px #c9e4c5"></label>
+          <sc-if value="{{ errName }}" hint-placeholder-val="{{ false }}"><span style="font-size:13px;color:#a3341f;font-weight:600;margin-top:-8px">{{ errName }}</span></sc-if>
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700">Email<input value="{{ f.email }}" onChange="{{ onEmail }}" type="email" autocomplete="email" placeholder="name@example.com" style="width:100%;min-height:54px;padding:0 18px;border-radius:18px;border:2px solid {{ bEmail }};background:#fff;font:inherit;font-size:16px;font-weight:500;color:#1d1b16;outline:none;box-sizing:border-box" style-focus="box-shadow:0 0 0 4px #c9e4c5"></label>
+          <sc-if value="{{ errEmail }}" hint-placeholder-val="{{ false }}"><span style="font-size:13px;color:#a3341f;font-weight:600;margin-top:-8px">{{ errEmail }}</span></sc-if>
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700">Password
+            <span style="position:relative;display:block"><input value="{{ f.password }}" onChange="{{ onPassword }}" type="{{ pwType }}" autocomplete="new-password" style="width:100%;min-height:54px;padding:0 74px 0 18px;border-radius:18px;border:2px solid {{ bPassword }};background:#fff;font:inherit;font-size:16px;font-weight:500;color:#1d1b16;outline:none;box-sizing:border-box" style-focus="box-shadow:0 0 0 4px #c9e4c5"><button type="button" onClick="{{ togglePw }}" style="position:absolute;right:6px;top:5px;min-height:44px;padding:0 12px;border:0;background:transparent;font:inherit;font-size:14px;font-weight:700;color:#1d1b16;cursor:pointer">{{ pwToggle }}</button></span>
+          </label>
+          <div style="display:flex;gap:14px;font-size:13px;font-weight:700;margin-top:-6px"><span style="color:{{ ruleLen.fg }}">{{ ruleLen.mark }} 8+ characters</span><span style="color:{{ ruleNum.fg }}">{{ ruleNum.mark }} 1 number</span></div>
+          <sc-if value="{{ errPassword }}" hint-placeholder-val="{{ false }}"><span style="font-size:13px;color:#a3341f;font-weight:600;margin-top:-8px">{{ errPassword }}</span></sc-if>
+        </div>
+        <p style="margin:18px 0 16px;font-size:13px;line-height:1.45;color:#5e584c">By creating an account you agree to the <a href="#" style="font-weight:700">Terms</a> and <a href="#" style="font-weight:700">Privacy Policy</a>.</p>
+        <button onClick="{{ signupSubmit }}" style="width:100%;display:flex;justify-content:space-between;align-items:center;min-height:56px;padding:0 24px;border-radius:999px;border:0;background:#1d1b16;color:#fbf4e8;font:inherit;font-size:16px;font-weight:800;cursor:pointer" style-hover="background:#3a362d">Create account<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button>
+        <div style="display:flex;align-items:center;gap:4px;margin-top:12px;font-size:15px">Already have an account?<button onClick="{{ goLogin }}" style="min-height:44px;padding:0 4px;border:0;background:transparent;font:inherit;font-size:15px;font-weight:800;color:#1d1b16;cursor:pointer;text-decoration:underline;text-underline-offset:3px">Log in</button></div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isVerify }}" hint-placeholder-val="{{ false }}">
+      <div style="flex:1;display:flex;flex-direction:column;padding:4px 20px 28px">
+        <button onClick="{{ goSignup }}" aria-label="Back" style="width:44px;height:44px;border-radius:50%;border:2px solid #1d1b16;background:transparent;display:grid;place-items:center;cursor:pointer;margin-bottom:24px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1d1b16" style="stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round"><path d="m12 19-7-7 7-7"></path></svg></button>
+        <span style="width:64px;height:64px;border-radius:50%;background:#dcd3f2;display:grid;place-items:center;margin-bottom:18px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1d1b16" style="stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg></span>
+        <h1 style="font-size:38px;font-weight:800;letter-spacing:-0.04em;line-height:0.95;margin:0 0 10px">Check your email</h1>
+        <p style="margin:0 0 24px;font-size:16px;line-height:1.45;color:#3d392f">We sent a 6-digit code to <b>{{ f.email }}</b>. Enter it below to confirm it’s you.</p>
+        <div style="position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:10px">
+          <sc-for list="{{ codeBoxes }}" as="b" hint-placeholder-count="6">
+            <span style="height:60px;border-radius:16px;border:2px solid {{ b.border }};background:{{ b.bg }};display:grid;place-items:center;font-size:26px;font-weight:800">{{ b.ch }}</span>
+          </sc-for>
+          <input value="{{ f.code }}" onChange="{{ onCode }}" type="tel" autocomplete="one-time-code" aria-label="6-digit code" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:text;border:0">
+        </div>
+        <sc-if value="{{ errCode }}" hint-placeholder-val="{{ false }}"><span style="font-size:13px;color:#a3341f;font-weight:600">{{ errCode }}</span></sc-if>
+        <div style="display:flex;align-items:center;gap:4px;font-size:15px;margin-top:6px">Didn’t get it?<button onClick="{{ resendCode }}" style="min-height:44px;padding:0 4px;border:0;background:transparent;font:inherit;font-size:15px;font-weight:800;color:#1d1b16;cursor:pointer;text-decoration:underline;text-underline-offset:3px">Resend code</button></div>
+        <div style="flex:1"></div>
+        <button onClick="{{ verifySubmit }}" style="width:100%;display:flex;justify-content:space-between;align-items:center;min-height:56px;padding:0 24px;border-radius:999px;border:0;background:#1d1b16;color:#fbf4e8;font:inherit;font-size:16px;font-weight:800;cursor:pointer;margin-top:24px" style-hover="background:#3a362d">Verify email<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button>
+        <button onClick="{{ goSignup }}" style="min-height:44px;margin-top:6px;padding:0 24px;border:0;background:transparent;font:inherit;font-size:15px;font-weight:700;color:#1d1b16;cursor:pointer;text-align:left;text-decoration:underline;text-underline-offset:3px">Use a different email</button>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isPrefs }}" hint-placeholder-val="{{ false }}">
+      <div style="flex:1;display:flex;flex-direction:column;padding:4px 20px 28px">
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:22px">
+          <button onClick="{{ prefsBack }}" aria-label="Back" style="flex:none;width:44px;height:44px;border-radius:50%;border:2px solid #1d1b16;background:transparent;display:grid;place-items:center;cursor:pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1d1b16" style="stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round"><path d="m12 19-7-7 7-7"></path></svg></button>
+          <sc-if value="{{ showProgress }}" hint-placeholder-val="{{ true }}">
+            <div style="flex:1;display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:700;color:#5e584c">{{ prefs.step }}</span><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px"><span style="height:6px;border-radius:999px;background:#1d1b16"></span><span style="height:6px;border-radius:999px;background:{{ prefs.bar2 }}"></span></div></div>
+          </sc-if>
+        </div>
+        <h1 style="font-size:36px;font-weight:800;letter-spacing:-0.04em;line-height:0.95;margin:0 0 10px;text-wrap:balance">{{ prefs.title }}</h1>
+        <p style="margin:0 0 22px;font-size:15px;line-height:1.45;color:#3d392f">{{ prefs.body }}</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <sc-for list="{{ prefs.chips }}" as="c" hint-placeholder-count="8">
+            <button onClick="{{ c.toggle }}" style="display:flex;align-items:center;gap:6px;min-height:46px;padding:0 18px;border-radius:999px;border:2px solid #1d1b16;background:{{ c.bg }};color:{{ c.fg }};font:inherit;font-size:15px;font-weight:700;cursor:pointer">{{ c.mark }}{{ c.label }}</button>
+          </sc-for>
+        </div>
+        <div style="flex:1;min-height:24px"></div>
+        <button onClick="{{ prefsNext }}" style="width:100%;display:flex;justify-content:space-between;align-items:center;min-height:56px;padding:0 24px;border-radius:999px;border:0;background:#1d1b16;color:#fbf4e8;font:inherit;font-size:16px;font-weight:800;cursor:pointer" style-hover="background:#3a362d">{{ prefs.cta }}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button>
+        <sc-if value="{{ showProgress }}" hint-placeholder-val="{{ true }}">
+          <button onClick="{{ prefsSkip }}" style="min-height:44px;margin-top:6px;padding:0 24px;border:0;background:transparent;font:inherit;font-size:15px;font-weight:700;color:#1d1b16;cursor:pointer;text-align:left;text-decoration:underline;text-underline-offset:3px">Skip for now</button>
+        </sc-if>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isNotify }}" hint-placeholder-val="{{ false }}">
+      <div style="flex:1;display:flex;flex-direction:column;padding:16px 20px 28px">
+        <div style="flex:1;min-height:300px;background:#f6dc8f;border-radius:36px;position:relative;overflow:hidden;margin-bottom:26px">
+          <span style="position:absolute;right:-50px;top:-40px;width:200px;height:200px;border-radius:50%;background:rgba(251,244,232,.55)"></span>
+          <div style="position:absolute;left:20px;right:20px;top:90px;background:#fff;border-radius:22px;padding:14px 16px;box-shadow:0 12px 30px rgba(29,27,22,.12)">
+            <div style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#5e584c;margin-bottom:6px"><span style="width:18px;height:18px;border-radius:50%;border:3px solid #1d1b16"></span>first circle · tomorrow</div>
+            <div style="font-size:15px;font-weight:800;line-height:1.3">Walk &amp; Talk at 15:00</div>
+            <div style="font-size:14px;line-height:1.35">Meet Alex at the park gate — look for the green sign.</div>
+          </div>
+          <div style="position:absolute;left:40px;right:40px;top:190px;height:56px;background:rgba(255,255,255,.6);border-radius:20px"></div>
+        </div>
+        <h1 style="font-size:38px;font-weight:800;letter-spacing:-0.04em;line-height:0.95;margin:0 0 10px;text-wrap:balance">Want a reminder the day before?</h1>
+        <p style="margin:0 0 24px;font-size:16px;line-height:1.45;color:#3d392f">We’ll only remind you about plans you save — nothing else.</p>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <button onClick="{{ allowNotif }}" style="width:100%;display:flex;justify-content:space-between;align-items:center;min-height:56px;padding:0 24px;border-radius:999px;border:0;background:#1d1b16;color:#fbf4e8;font:inherit;font-size:16px;font-weight:800;cursor:pointer" style-hover="background:#3a362d">Turn on reminders<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button>
+          <button onClick="{{ skipNotif }}" style="width:100%;min-height:56px;padding:0 24px;border-radius:999px;border:2px solid #1d1b16;background:transparent;color:#1d1b16;font:inherit;font-size:16px;font-weight:800;cursor:pointer;text-align:left">Not now</button>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isLogin }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;padding:4px 20px 28px">
+        <button onClick="{{ goWelcome }}" aria-label="Back" style="width:44px;height:44px;border-radius:50%;border:2px solid #1d1b16;background:transparent;display:grid;place-items:center;cursor:pointer;margin-bottom:16px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1d1b16" style="stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round"><path d="m12 19-7-7 7-7"></path></svg></button>
+        <h1 style="font-size:40px;font-weight:800;letter-spacing:-0.04em;line-height:0.95;margin:0 0 10px">Welcome back</h1>
+        <p style="margin:0 0 20px;font-size:15px;line-height:1.45;color:#3d392f">Log in to see your saved plan and reminders.</p>
+        <sc-if value="{{ errLogin }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;gap:10px;align-items:flex-start;background:#fbe3dc;border-radius:18px;padding:12px 14px;font-size:14px;line-height:1.4;color:#6e1f10;margin-bottom:16px;font-weight:600"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none;margin-top:1px"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4"></path><path d="M12 16h.01"></path></svg>{{ errLogin }}</div>
+        </sc-if>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700">Email<input value="{{ f.email }}" onChange="{{ onEmail }}" type="email" autocomplete="email" placeholder="name@example.com" style="width:100%;min-height:54px;padding:0 18px;border-radius:18px;border:2px solid {{ bEmail }};background:#fff;font:inherit;font-size:16px;font-weight:500;color:#1d1b16;outline:none;box-sizing:border-box" style-focus="box-shadow:0 0 0 4px #c9e4c5"></label>
+          <sc-if value="{{ errEmail }}" hint-placeholder-val="{{ false }}"><span style="font-size:13px;color:#a3341f;font-weight:600;margin-top:-8px">{{ errEmail }}</span></sc-if>
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700">Password
+            <span style="position:relative;display:block"><input value="{{ f.password }}" onChange="{{ onPassword }}" type="{{ pwType }}" autocomplete="current-password" style="width:100%;min-height:54px;padding:0 74px 0 18px;border-radius:18px;border:2px solid {{ bPassword }};background:#fff;font:inherit;font-size:16px;font-weight:500;color:#1d1b16;outline:none;box-sizing:border-box" style-focus="box-shadow:0 0 0 4px #c9e4c5"><button type="button" onClick="{{ togglePw }}" style="position:absolute;right:6px;top:5px;min-height:44px;padding:0 12px;border:0;background:transparent;font:inherit;font-size:14px;font-weight:700;color:#1d1b16;cursor:pointer">{{ pwToggle }}</button></span>
+          </label>
+          <sc-if value="{{ errPassword }}" hint-placeholder-val="{{ false }}"><span style="font-size:13px;color:#a3341f;font-weight:600;margin-top:-8px">{{ errPassword }}</span></sc-if>
+        </div>
+        <button onClick="{{ goForgot }}" style="align-self:flex-start;min-height:44px;margin:6px 0 10px;padding:0 2px;border:0;background:transparent;font:inherit;font-size:15px;font-weight:700;color:#1d1b16;cursor:pointer;text-decoration:underline;text-underline-offset:3px">Forgot password?</button>
+        <button onClick="{{ loginSubmit }}" style="width:100%;display:flex;justify-content:space-between;align-items:center;min-height:56px;padding:0 24px;border-radius:999px;border:0;background:#1d1b16;color:#fbf4e8;font:inherit;font-size:16px;font-weight:800;cursor:pointer" style-hover="background:#3a362d">Log in<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button>
+        <div style="display:flex;align-items:center;gap:10px;margin:18px 0;font-size:13px;font-weight:700;color:#5e584c"><span style="flex:1;height:2px;background:#e6dccb"></span>or<span style="flex:1;height:2px;background:#e6dccb"></span></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+          <button onClick="{{ socialLogin }}" style="min-height:52px;border-radius:999px;border:2px solid #1d1b16;background:#fff;font:inherit;font-size:15px;font-weight:700;cursor:pointer;color:#1d1b16">Apple</button>
+          <button onClick="{{ socialLogin }}" style="min-height:52px;border-radius:999px;border:2px solid #1d1b16;background:#fff;font:inherit;font-size:15px;font-weight:700;cursor:pointer;color:#1d1b16">Google</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:4px;margin-top:14px;font-size:15px">New to First Circle?<button onClick="{{ goSignup }}" style="min-height:44px;padding:0 4px;border:0;background:transparent;font:inherit;font-size:15px;font-weight:800;color:#1d1b16;cursor:pointer;text-decoration:underline;text-underline-offset:3px">Create an account</button></div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isForgot }}" hint-placeholder-val="{{ false }}">
+      <div style="flex:1;display:flex;flex-direction:column;padding:4px 20px 28px">
+        <button onClick="{{ goLogin }}" aria-label="Back" style="width:44px;height:44px;border-radius:50%;border:2px solid #1d1b16;background:transparent;display:grid;place-items:center;cursor:pointer;margin-bottom:24px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1d1b16" style="stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round"><path d="m12 19-7-7 7-7"></path></svg></button>
+        <span style="width:64px;height:64px;border-radius:50%;background:#f6dc8f;display:grid;place-items:center;margin-bottom:18px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1d1b16" style="stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg></span>
+        <h1 style="font-size:38px;font-weight:800;letter-spacing:-0.04em;line-height:0.95;margin:0 0 10px">Reset your password</h1>
+        <p style="margin:0 0 22px;font-size:16px;line-height:1.45;color:#3d392f">Enter the email you signed up with and we’ll send you a link to set a new one.</p>
+        <label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700">Email<input value="{{ f.email }}" onChange="{{ onEmail }}" type="email" autocomplete="email" placeholder="name@example.com" style="width:100%;min-height:54px;padding:0 18px;border-radius:18px;border:2px solid {{ bEmail }};background:#fff;font:inherit;font-size:16px;font-weight:500;color:#1d1b16;outline:none;box-sizing:border-box" style-focus="box-shadow:0 0 0 4px #c9e4c5"></label>
+        <sc-if value="{{ errEmail }}" hint-placeholder-val="{{ false }}"><span style="font-size:13px;color:#a3341f;font-weight:600;margin-top:6px">{{ errEmail }}</span></sc-if>
+        <div style="flex:1;min-height:24px"></div>
+        <button onClick="{{ forgotSubmit }}" style="width:100%;display:flex;justify-content:space-between;align-items:center;min-height:56px;padding:0 24px;border-radius:999px;border:0;background:#1d1b16;color:#fbf4e8;font:inherit;font-size:16px;font-weight:800;cursor:pointer" style-hover="background:#3a362d">Send reset link<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isForgotSent }}" hint-placeholder-val="{{ false }}">
+      <div style="flex:1;display:flex;flex-direction:column;padding:4px 20px 28px">
+        <div style="flex:1;min-height:280px;position:relative">
+          <span style="position:absolute;left:30px;top:50px;width:170px;height:170px;border-radius:50%;background:#c9e4c5"></span>
+          <span style="position:absolute;left:150px;top:100px;width:140px;height:140px;border-radius:50%;background:#dcd3f2"></span>
+          <div style="position:absolute;left:90px;top:110px;width:150px;height:100px;background:#fff;border:3px solid #1d1b16;border-radius:18px;transform:rotate(-6deg);overflow:hidden"><svg width="150" height="100" viewBox="0 0 150 100" fill="none" stroke="#1d1b16" style="stroke-width:3;stroke-linejoin:round;display:block"><path d="M0 0 75 55 150 0"></path></svg></div>
+          <span style="position:absolute;left:210px;top:80px;transform:rotate(8deg);background:#1d1b16;color:#fbf4e8;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:800">link sent</span>
+        </div>
+        <h1 style="font-size:40px;font-weight:800;letter-spacing:-0.04em;line-height:0.95;margin:0 0 10px">Check your inbox</h1>
+        <p style="margin:0 0 24px;font-size:16px;line-height:1.45;color:#3d392f">If an account exists for <b>{{ f.email }}</b>, you’ll get a reset link in a few minutes.</p>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <button onClick="{{ goReset }}" style="width:100%;display:flex;justify-content:space-between;align-items:center;min-height:56px;padding:0 24px;border-radius:999px;border:0;background:#1d1b16;color:#fbf4e8;font:inherit;font-size:16px;font-weight:800;cursor:pointer" style-hover="background:#3a362d">Open email app<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button>
+          <button onClick="{{ goLogin }}" style="width:100%;min-height:56px;padding:0 24px;border-radius:999px;border:2px solid #1d1b16;background:transparent;color:#1d1b16;font:inherit;font-size:16px;font-weight:800;cursor:pointer;text-align:left">Back to log in</button>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isReset }}" hint-placeholder-val="{{ false }}">
+      <div style="flex:1;display:flex;flex-direction:column;padding:4px 20px 28px">
+        <button onClick="{{ goLogin }}" aria-label="Back" style="width:44px;height:44px;border-radius:50%;border:2px solid #1d1b16;background:transparent;display:grid;place-items:center;cursor:pointer;margin-bottom:24px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1d1b16" style="stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round"><path d="m12 19-7-7 7-7"></path></svg></button>
+        <h1 style="font-size:38px;font-weight:800;letter-spacing:-0.04em;line-height:0.95;margin:0 0 10px">Set a new password</h1>
+        <p style="margin:0 0 22px;font-size:16px;line-height:1.45;color:#3d392f">For <b>{{ f.email }}</b></p>
+        <label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700">New password
+          <span style="position:relative;display:block"><input value="{{ f.newPw }}" onChange="{{ onNewPw }}" type="{{ pwType }}" autocomplete="new-password" style="width:100%;min-height:54px;padding:0 74px 0 18px;border-radius:18px;border:2px solid {{ bNewPw }};background:#fff;font:inherit;font-size:16px;font-weight:500;color:#1d1b16;outline:none;box-sizing:border-box" style-focus="box-shadow:0 0 0 4px #c9e4c5"><button type="button" onClick="{{ togglePw }}" style="position:absolute;right:6px;top:5px;min-height:44px;padding:0 12px;border:0;background:transparent;font:inherit;font-size:14px;font-weight:700;color:#1d1b16;cursor:pointer">{{ pwToggle }}</button></span>
+        </label>
+        <div style="display:flex;gap:14px;font-size:13px;font-weight:700;margin-top:8px"><span style="color:{{ ruleLen.fg }}">{{ ruleLen.mark }} 8+ characters</span><span style="color:{{ ruleNum.fg }}">{{ ruleNum.mark }} 1 number</span></div>
+        <sc-if value="{{ errNewPw }}" hint-placeholder-val="{{ false }}"><span style="font-size:13px;color:#a3341f;font-weight:600;margin-top:6px">{{ errNewPw }}</span></sc-if>
+        <div style="flex:1;min-height:24px"></div>
+        <button onClick="{{ resetSubmit }}" style="width:100%;display:flex;justify-content:space-between;align-items:center;min-height:56px;padding:0 24px;border-radius:999px;border:0;background:#1d1b16;color:#fbf4e8;font:inherit;font-size:16px;font-weight:800;cursor:pointer" style-hover="background:#3a362d">Save new password<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isUserProfile }}" hint-placeholder-val="{{ false }}">
+      <div style="padding:10px 20px 0;font-size:14px;font-weight:700">Profile</div>
+      <div style="margin:14px 16px 0;background:#c9e4c5;border-radius:30px;padding:20px;display:flex;align-items:center;gap:14px">
+        <span style="flex:none;width:64px;height:64px;border-radius:50%;background:#fbf4e8;border:3px solid #1d1b16;display:grid;place-items:center;font-size:26px;font-weight:800">{{ userInitial }}</span>
+        <div style="min-width:0"><div style="font-size:28px;font-weight:800;letter-spacing:-0.03em;line-height:1">{{ userName }}</div><div style="font-size:14px;margin-top:4px;overflow:hidden;text-overflow:ellipsis">{{ userEmail }}</div></div>
+      </div>
+      <div style="margin:12px 16px 0;background:#fff;border-radius:28px;padding:18px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><span style="font-size:17px;font-weight:800">Languages</span><button onClick="{{ editLangs }}" style="min-height:44px;padding:0 14px;border-radius:999px;border:2px solid #1d1b16;background:transparent;font:inherit;font-size:13px;font-weight:700;cursor:pointer;color:#1d1b16">Edit</button></div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px"><sc-for list="{{ userLangs }}" as="c" hint-placeholder-count="2"><span style="background:#fbf4e8;border-radius:999px;padding:6px 12px;font-size:14px;font-weight:700">{{ c.label }}</span></sc-for></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><span style="font-size:17px;font-weight:800">Interests</span><button onClick="{{ editInterests }}" style="min-height:44px;padding:0 14px;border-radius:999px;border:2px solid #1d1b16;background:transparent;font:inherit;font-size:13px;font-weight:700;cursor:pointer;color:#1d1b16">Edit</button></div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{ userInterests }}" as="c" hint-placeholder-count="2"><span style="background:#fbf4e8;border-radius:999px;padding:6px 12px;font-size:14px;font-weight:700">{{ c.label }}</span></sc-for></div>
+      </div>
+      <button onClick="{{ toggleNotif }}" role="switch" aria-checked="{{ notifOn }}" style="margin:12px 16px 0;background:#fff;border:0;border-radius:28px;padding:18px;display:flex;align-items:center;gap:14px;font:inherit;color:#1d1b16;text-align:left;cursor:pointer">
+        <div style="flex:1"><div style="font-size:17px;font-weight:800">Day-before reminders</div><div style="font-size:13px;color:#5e584c;line-height:1.35">Only for plans you save.</div></div>
+        <span style="flex:none;width:56px;height:32px;border-radius:999px;background:{{ notifTrack }};padding:3px;display:flex;justify-content:{{ notifJustify }}"><span style="width:26px;height:26px;border-radius:50%;background:#fff"></span></span>
+      </button>
+      <div style="display:flex;flex-direction:column;gap:8px;padding:18px 16px 24px">
+        <button onClick="{{ askLogout }}" style="width:100%;min-height:54px;padding:0 24px;border-radius:999px;border:2px solid #1d1b16;background:transparent;color:#1d1b16;font:inherit;font-size:16px;font-weight:800;cursor:pointer;text-align:left" style-hover="background:#f1e7d4">Log out</button>
+        <button onClick="{{ askDelete }}" style="min-height:44px;padding:0 24px;border:0;background:transparent;color:#a3341f;font:inherit;font-size:15px;font-weight:700;cursor:pointer;text-align:left;text-decoration:underline;text-underline-offset:3px">Delete account</button>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isGuestProfile }}" hint-placeholder-val="{{ false }}">
+      <div style="padding:10px 20px 0;font-size:14px;font-weight:700">Profile</div>
+      <div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding:20px 16px 24px">
+        <div style="position:relative;height:200px;margin-bottom:22px">
+          <span style="position:absolute;left:20px;top:20px;width:140px;height:140px;border-radius:50%;border:3px dashed #1d1b16;display:grid;place-items:center"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#1d1b16" style="stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></span>
+          <span style="position:absolute;left:130px;top:60px;width:120px;height:120px;border-radius:50%;background:#dcd3f2"></span>
+          <span style="position:absolute;left:180px;top:30px;transform:rotate(6deg);background:#fff;border:2px solid #1d1b16;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:800">guest mode</span>
+        </div>
+        <h1 style="font-size:38px;font-weight:800;letter-spacing:-0.04em;line-height:0.95;margin:0 4px 10px">You’re browsing as a guest</h1>
+        <p style="margin:0 4px 22px;font-size:16px;line-height:1.45;color:#3d392f">Create an account to keep your plan across devices and get a reminder the day before.</p>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <button onClick="{{ goSignup }}" style="width:100%;display:flex;justify-content:space-between;align-items:center;min-height:56px;padding:0 24px;border-radius:999px;border:0;background:#1d1b16;color:#fbf4e8;font:inherit;font-size:16px;font-weight:800;cursor:pointer">Create an account<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button>
+          <button onClick="{{ goLogin }}" style="width:100%;min-height:56px;padding:0 24px;border-radius:999px;border:2px solid #1d1b16;background:transparent;color:#1d1b16;font:inherit;font-size:16px;font-weight:800;cursor:pointer;text-align:left">Log in</button>
+        </div>
+      </div>
+    </sc-if>
+  </div>
+
+  <sc-if value="{{ isDetails }}" hint-placeholder-val="{{ false }}">
+    <div style="flex:none;padding:12px 16px 28px;background:#fbf4e8;border-top:2px solid #efe6d6">
+      <button onClick="{{ goArrival }}" style="width:100%;display:flex;justify-content:space-between;align-items:center;min-height:56px;padding:0 24px;border-radius:999px;border:0;background:#1d1b16;color:#fbf4e8;font:inherit;font-size:16px;font-weight:800;cursor:pointer" style-hover="background:#3a362d">See arrival details<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button>
+    </div>
+  </sc-if>
+  <sc-if value="{{ isArrival }}" hint-placeholder-val="{{ false }}">
+    <div style="flex:none;padding:12px 16px 24px;background:#fbf4e8;border-top:2px solid #efe6d6">
+      <sc-if value="{{ notSavedHere }}" hint-placeholder-val="{{ true }}">
+        <button onClick="{{ save }}" style="width:100%;display:flex;justify-content:space-between;align-items:center;min-height:56px;padding:0 24px;border-radius:999px;border:0;background:#1d1b16;color:#fbf4e8;font:inherit;font-size:16px;font-weight:800;cursor:pointer" style-hover="background:#3a362d">Save my plan<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"></path></svg></button>
+      </sc-if>
+      <sc-if value="{{ savedHere }}" hint-placeholder-val="{{ false }}">
+        <button onClick="{{ goPlan }}" style="width:100%;display:flex;justify-content:space-between;align-items:center;min-height:56px;padding:0 24px;border-radius:999px;border:0;background:#c9e4c5;color:#1d1b16;font:inherit;font-size:16px;font-weight:800;cursor:pointer"><span style="display:flex;align-items:center;gap:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="stroke-width:3;stroke-linecap:round;stroke-linejoin:round"><path d="M20 6 9 17l-5-5"></path></svg>Saved · open my plan</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button>
+      </sc-if>
+      <p style="margin:10px 6px 0;font-size:13px;line-height:1.4;color:#3d392f">Save these details on this device so you can find them again. <b>No booking is required.</b></p>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ showTabs }}" hint-placeholder-val="{{ true }}">
+    <nav style="flex:none;display:grid;grid-template-columns:repeat(3,1fr);padding:8px 12px 24px;background:#fbf4e8;border-top:2px solid #efe6d6">
+      <button onClick="{{ goDiscover }}" style="display:flex;flex-direction:column;align-items:center;gap:3px;min-height:52px;border:0;background:transparent;font:inherit;font-size:13px;font-weight:700;color:#1d1b16;cursor:pointer"><span style="display:grid;place-items:center;height:30px;padding:0 18px;border-radius:999px;background:{{ tDisc }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"><circle cx="12" cy="12" r="10"></circle><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"></path></svg></span>Discover</button>
+      <button onClick="{{ goPlan }}" style="display:flex;flex-direction:column;align-items:center;gap:3px;min-height:52px;border:0;background:transparent;font:inherit;font-size:13px;font-weight:700;color:#1d1b16;cursor:pointer"><span style="position:relative;display:grid;place-items:center;height:30px;padding:0 18px;border-radius:999px;background:{{ tPlan }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"></path></svg><sc-if value="{{ hasSaved }}"><span style="position:absolute;top:2px;right:12px;width:9px;height:9px;border-radius:50%;background:#2f8a4e;border:2px solid #fbf4e8"></span></sc-if></span>My plan</button>
+      <button onClick="{{ goProfile }}" style="display:flex;flex-direction:column;align-items:center;gap:3px;min-height:52px;border:0;background:transparent;font:inherit;font-size:13px;font-weight:700;color:#1d1b16;cursor:pointer"><span style="display:grid;place-items:center;height:30px;padding:0 18px;border-radius:999px;background:{{ tProf }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></span>Profile</button>
+    </nav>
+  </sc-if>
+
+  <sc-if value="{{ sheetOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;background:rgba(29,27,22,.45)">
+      <div onClick="{{ closeSheet }}" style="flex:1"></div>
+      <div style="background:#fbf4e8;border-radius:32px 32px 0 0;padding:10px 20px 30px">
+        <div style="width:40px;height:5px;border-radius:999px;background:#d6cbb8;margin:0 auto 10px"></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px">
+          <h3 style="font-size:28px;font-weight:800;letter-spacing:-0.03em;margin:0">Filters</h3>
+          <button onClick="{{ closeSheet }}" aria-label="Close" style="width:44px;height:44px;border-radius:50%;border:0;background:#efe6d6;display:grid;place-items:center;cursor:pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1d1b16" style="stroke-width:2.6;stroke-linecap:round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+        </div>
+        <div style="font-size:14px;font-weight:700;margin-bottom:10px">Language</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px">
+          <sc-for list="{{ langOpts }}" as="o" hint-placeholder-count="3">
+            <button onClick="{{ o.pick }}" style="min-height:46px;padding:0 20px;border-radius:999px;border:2px solid #1d1b16;font:inherit;font-size:15px;font-weight:700;cursor:pointer;background:{{ o.bg }};color:{{ o.fg }}">{{ o.label }}</button>
+          </sc-for>
+        </div>
+        <div style="font-size:14px;font-weight:700;margin-bottom:10px">Setting</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px">
+          <sc-for list="{{ setOpts }}" as="o" hint-placeholder-count="3">
+            <button onClick="{{ o.pick }}" style="min-height:46px;padding:0 20px;border-radius:999px;border:2px solid #1d1b16;font:inherit;font-size:15px;font-weight:700;cursor:pointer;background:{{ o.bg }};color:{{ o.fg }}">{{ o.label }}</button>
+          </sc-for>
+        </div>
+        <p style="margin:0 0 16px;font-size:14px;color:#5e584c">{{ draftLabel }}</p>
+        <div style="display:grid;grid-template-columns:1fr 1.5fr;gap:8px">
+          <button onClick="{{ clearAll }}" style="min-height:54px;border-radius:999px;border:2px solid #1d1b16;background:transparent;font:inherit;font-size:15px;font-weight:800;cursor:pointer;color:#1d1b16">Clear all</button>
+          <button onClick="{{ applyFilters }}" style="min-height:54px;border-radius:999px;border:0;background:#1d1b16;color:#fbf4e8;font:inherit;font-size:15px;font-weight:800;cursor:pointer">Apply filters</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ confirmOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;inset:0;display:flex;align-items:flex-end;padding:12px 12px 24px;background:rgba(29,27,22,.5)">
+      <div style="width:100%;background:#fbf4e8;border-radius:32px;padding:24px 20px 20px">
+        <h3 style="font-size:28px;font-weight:800;letter-spacing:-0.03em;line-height:1;margin:0 0 10px">Replace your saved plan?</h3>
+        <p style="margin:0 0 16px;font-size:15px;line-height:1.45">You can save one activity at a time. Your current plan will be replaced.</p>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:20px;flex-wrap:wrap">
+          <span style="padding:7px 14px;border-radius:999px;background:{{ saved.color }};font-size:14px;font-weight:700;text-decoration:line-through;opacity:0.65">{{ saved.title }}</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+          <span style="padding:7px 14px;border-radius:999px;background:{{ ev.color }};border:2px solid #1d1b16;font-size:14px;font-weight:800">{{ ev.title }}</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <button onClick="{{ replacePlan }}" style="min-height:52px;border-radius:999px;border:0;background:#1d1b16;color:#fbf4e8;font:inherit;font-size:16px;font-weight:800;cursor:pointer">Replace plan</button>
+          <button onClick="{{ keepPlan }}" style="min-height:52px;border-radius:999px;border:2px solid #1d1b16;background:transparent;color:#1d1b16;font:inherit;font-size:16px;font-weight:800;cursor:pointer">Keep current plan</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ dialogOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;inset:0;display:flex;align-items:flex-end;padding:12px 12px 24px;background:rgba(29,27,22,.5)">
+      <div style="width:100%;background:#fbf4e8;border-radius:32px;padding:24px 20px 20px">
+        <h3 style="font-size:28px;font-weight:800;letter-spacing:-0.03em;line-height:1;margin:0 0 10px">{{ dialog.title }}</h3>
+        <p style="margin:0 0 20px;font-size:15px;line-height:1.45">{{ dialog.body }}</p>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <button onClick="{{ dialog.onPrimary }}" style="min-height:52px;border-radius:999px;border:0;background:{{ dialog.primaryBg }};color:#fbf4e8;font:inherit;font-size:16px;font-weight:800;cursor:pointer">{{ dialog.primary }}</button>
+          <button onClick="{{ closeDialog }}" style="min-height:52px;border-radius:999px;border:2px solid #1d1b16;background:transparent;color:#1d1b16;font:inherit;font-size:16px;font-weight:800;cursor:pointer">{{ dialog.secondary }}</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;left:16px;right:16px;bottom:{{ toastBottom }};background:#1d1b16;color:#fbf4e8;border-radius:999px;padding:14px 20px;font-size:14px;font-weight:700">{{ toast }}</div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:390,&quot;height&quot;:844},&quot;screen&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;splash&quot;,&quot;onboarding&quot;,&quot;onboarding2&quot;,&quot;onboarding3&quot;,&quot;welcome&quot;,&quot;signup&quot;,&quot;signupError&quot;,&quot;verify&quot;,&quot;langs&quot;,&quot;interests&quot;,&quot;notify&quot;,&quot;login&quot;,&quot;loginError&quot;,&quot;forgot&quot;,&quot;forgotSent&quot;,&quot;reset&quot;,&quot;discover&quot;,&quot;filters&quot;,&quot;noresults&quot;,&quot;details&quot;,&quot;arrival&quot;,&quot;plan&quot;,&quot;planEmpty&quot;,&quot;replace&quot;,&quot;profile&quot;,&quot;guestProfile&quot;,&quot;logout&quot;],&quot;default&quot;:&quot;splash&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;event&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;walk&quot;,&quot;sketch&quot;,&quot;games&quot;],&quot;default&quot;:&quot;walk&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;still&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;}}">
+const EVENTS = [
+  { id:'walk', color:'#c9e4c5', title:'Walk & Talk', date:'7 November 2026', dateMid:'7 Nov 2026', dateShort:'Sat 7 Nov', time:'15:00–16:00', lang:'English', langs:['English'], setting:'Outdoors', area:'Centro · city park', photo:'Drop photo: small group walking in a park', img:'images/fc-walk.webp', imgAlt:'Four people walking and talking on a leafy park path', diagram:'park', hostImg:'images/fc-host-alex.webp', hostImgAlt:'Alex, the host, holding a green First Circle sign at a park entrance',
+    card:'A relaxed walk and conversation in a small group.',
+    desc:'Join a relaxed walk in a small group. Meet new people, explore the park and join the conversation at your own pace.',
+    langNote:'Fluent English isn’t required.', group:'Around 6–10 people', bring:'Comfortable shoes and some water.',
+    expect:['Meet the host at the meeting point.','Join a short welcome; introductions are optional.','Walk together and join conversations at your own pace.'],
+    accessKnown:'The walk follows park paths.',
+    meetName:'Main park entrance (sample location)', meetDetail:'Sample meeting point for this concept — not a real event location. The group gathers just inside the entrance, on the main path.',
+    host:'Alex', arrive:'14:50', start:'15:00', startsLabel:'The walk starts' },
+  { id:'sketch', color:'#dcd3f2', title:'Sketch Together', date:'8 November 2026', dateMid:'8 Nov 2026', dateShort:'Sun 8 Nov', time:'11:00–12:30', lang:'English & Italian', langs:['English','Italian'], setting:'Indoors', area:'Isola', photo:'Drop photo: people drawing at a shared table', img:'images/fc-sketch.webp', imgAlt:'Four people sketching in notebooks around a shared table', diagram:'room', tableLabel:'Shared tables · back of the room', hasWindow:false, hostImg:'',
+    card:'A relaxed drawing session with other beginners.',
+    desc:'Spend an hour and a half sketching in a small group. Share a table, draw at your own pace and meet people who enjoy creating.',
+    langNote:'Hosted in both languages.', group:'Around 5–8 people', bring:'A notebook and pencil if you have them. Spare materials available.',
+    expect:['Meet the host and choose a seat.','Take part in an optional short introduction.','Sketch independently or talk with others.'],
+    accessKnown:'Indoor community room.',
+    meetName:'Community room, ground floor (sample venue)', meetDetail:'Sample meeting point for this concept — not a real event location. Enter from the street door; the tables are at the back of the room.',
+    host:'Giulia', arrive:'10:50', start:'11:00', startsLabel:'Sketching starts' },
+  { id:'games', color:'#f6dc8f', title:'Board Games for Beginners', date:'14 November 2026', dateMid:'14 Nov 2026', dateShort:'Sat 14 Nov', time:'16:00–17:30', lang:'English', langs:['English'], setting:'Indoors', area:'NoLo', photo:'Drop photo: a table of simple board games', img:'images/fc-games.webp', imgAlt:'Four people playing a board game at a café table', diagram:'room', tableLabel:'Large table · by the window', hasWindow:true, hostImg:'',
+    card:'Try simple board games and meet a small group.',
+    desc:'Join a beginner-friendly board game session. The host will explain the rules, so you can take part even if you haven’t played before.',
+    langNote:'Hosted in English.', group:'Around 6–12 people', bring:'Nothing — games are provided.',
+    expect:['Meet the host and other participants.','Listen to a short explanation of the game.','Join a table and play at your own pace.'],
+    accessKnown:'Neighbourhood games café.',
+    meetName:'Neighbourhood games café (sample venue)', meetDetail:'Sample meeting point for this concept — not a real event location. The group has the large table by the window.',
+    host:'Sam', arrive:'15:50', start:'16:00', startsLabel:'Games start' }
+];
+const byId = id => EVENTS.find(e => e.id === id) || EVENTS[0];
+const match = (e, lang, setting) => (lang === 'Any' || e.langs.includes(lang)) && (setting === 'Any' || e.setting === setting);
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const s = props.screen || 'discover', ev = props.event || 'walk';
+    const st = { screen:'discover', eventId:ev, lang:'Any', setting:'Any', dLang:'Any', dSetting:'Any', sheet:false, savedId:null, confirm:false, toast:null };
+    if (s === 'filters') Object.assign(st, { sheet:true, dLang:'English', dSetting:'Indoors' });
+    if (s === 'noresults') Object.assign(st, { lang:'Italian', setting:'Outdoors' });
+    if (s === 'details' || s === 'arrival') st.screen = s;
+    if (s === 'plan') Object.assign(st, { screen:'plan', savedId:ev });
+    if (s === 'planEmpty') st.screen = 'plan';
+    if (s === 'replace') Object.assign(st, { screen:'arrival', eventId:'sketch', savedId:'walk', confirm:true });
+    this.state = st;
+    Object.assign(this.state, { ob:0, form:{ name:'', email:'', password:'', code:'', newPw:'' }, errors:{}, showPw:false,
+      user:{ name:'Lina', email:'lina.m@example.com', guest:false }, langs:['English'], interests:['Walking','Drawing'], notifOn:true, setupEdit:null, dialog:null });
+    const AUTH = { splash:'splash', onboarding:'onboarding', onboarding2:'onboarding', onboarding3:'onboarding', welcome:'welcome', signup:'signup', signupError:'signup', verify:'verify', langs:'langs', interests:'interests', notify:'notify', login:'login', loginError:'login', forgot:'forgot', forgotSent:'forgotSent', reset:'reset', profile:'profile', guestProfile:'profile', logout:'profile' };
+    const PRE = ['splash','onboarding','onboarding2','onboarding3','welcome','signup','signupError','verify','langs','interests','notify','login','loginError','forgot','forgotSent','reset'];
+    const S = this.state;
+    if (AUTH[s]) S.screen = AUTH[s];
+    if (PRE.includes(s)) S.user = null;
+    if (s === 'onboarding2') S.ob = 1;
+    if (s === 'onboarding3') S.ob = 2;
+    if (s === 'signupError') { S.form = { ...S.form, name:'Lina', email:'lina@mail', password:'milan' }; S.errors = { email:'Enter a valid email address, like name@example.com.', password:'Use at least 8 characters and 1 number.' }; }
+    if (['verify','langs','interests','notify'].includes(s)) S.form = { ...S.form, name:'Lina', email:'lina.m@example.com', code: s === 'verify' ? '482' : '' };
+    if (s === 'langs') S.langs = ['English','Italian'];
+    if (s === 'loginError') { S.form = { ...S.form, email:'lina.m@example.com', password:'milano' }; S.errors = { login:'That email and password don’t match. Try again or reset your password.' }; }
+    if (s === 'forgotSent' || s === 'reset') S.form = { ...S.form, email:'lina.m@example.com', newPw: s === 'reset' ? 'navigli' : '' };
+    if (s === 'guestProfile') S.user = { name:'', email:'', guest:true };
+    if (s === 'logout') S.dialog = 'logout';
+    this.scrollRef = React.createRef();
+    this.h = {};
+    ['name','email','password','code','newPw'].forEach(k => {
+      this.h[k] = e => {
+        let v = e.target.value;
+        if (k === 'code') v = v.replace(/\D/g, '').slice(0, 6);
+        this.setState(st => ({ form:{ ...st.form, [k]:v }, errors:{ ...st.errors, [k]:null, login:null } }));
+      };
+    });
+  }
+  componentDidMount() {
+    if (this.state.screen === 'splash' && !this.props.still) this._s = setTimeout(() => this.go('onboarding'), 1800);
+  }
+  finishSetup(on) {
+    const name = this.state.form.name.trim() || 'Lina';
+    this.go('discover', { user:{ name, email:this.state.form.email, guest:false }, notifOn:on, setupEdit:null });
+    this.flash('Welcome to First Circle, ' + name + '.');
+  }
+  authVals(ev) {
+    const s = this.state, f = s.form, er = s.errors;
+    const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    const pwOk = p => p.length >= 8 && /\d/.test(p);
+    const pw = s.screen === 'reset' ? f.newPw : f.password;
+    const rule = ok => ({ fg: ok ? '#21703a' : '#5e584c', mark: ok ? '✓' : '○' });
+    const user = s.user;
+    const hasUser = !!user && !user.guest;
+    const tab = s.screen === 'discover' ? 'd' : s.screen === 'plan' ? 'p' : s.screen === 'profile' ? 'u' : '';
+    const showTabs = !!tab;
+    const isPrefs = s.screen === 'langs' || s.screen === 'interests';
+    const isLangs = s.screen === 'langs';
+    const editing = !!s.setupEdit;
+    const pool = isLangs ? ['English','Italian','Spanish','French','German','Portuguese','Arabic','Persian','Chinese','Hindi'] : ['Walking','Drawing','Board games','Language exchange','Cooking','Music','Running','Photography','Books','Volunteering'];
+    const selected = isLangs ? s.langs : s.interests;
+    const key = isLangs ? 'langs' : 'interests';
+    const SLIDES = [
+      { color:'#c9e4c5', title:'Small activities, close to home.', body:'Walks, sketching, board games — free, drop-in and made for meeting a few new people.', sticker:'free · drop-in', cardTitle:'Walk & Talk', chip1:'Hosted in English', chip2:'Around 6–10 people' },
+      { color:'#dcd3f2', title:'Know what to expect before you go.', body:'See the language, group size and how each session starts — so going solo feels easy.', sticker:'solo-friendly', cardTitle:'What to expect', chip1:'1 · Meet the host', chip2:'2 · Short welcome, intros optional' },
+      { color:'#f6dc8f', title:'Find your group on arrival.', body:'Meeting point, arrival time and how to recognise your host — all in one place.', sticker:'look for the green sign', cardTitle:'Arrival guide', chip1:'Arrive around 14:50', chip2:'Host: Alex · green sign' }
+    ];
+    const DIALOGS = {
+      logout:{ title:'Log out of First Circle?', body:'Your saved plan stays on this device. You can log back in anytime.', primary:'Log out', primaryBg:'#1d1b16', secondary:'Stay logged in',
+        onPrimary:() => { this.go('welcome', { user:null }); this.flash('You’ve logged out.'); } },
+      del:{ title:'Delete your account?', body:'This removes your profile, preferences and saved plan. It can’t be undone.', primary:'Delete account', primaryBg:'#a3341f', secondary:'Keep my account',
+        onPrimary:() => { this.go('welcome', { user:null, savedId:null }); this.flash('Your account has been deleted.'); } }
+    };
+    return {
+      topBg: s.screen === 'splash' ? '#c9e4c5' : s.screen === 'details' ? ev.color : '#fbf4e8',
+      isSplash:s.screen === 'splash', isOnboarding:s.screen === 'onboarding', isWelcome:s.screen === 'welcome', isSignup:s.screen === 'signup',
+      isVerify:s.screen === 'verify', isPrefs, isNotify:s.screen === 'notify', isLogin:s.screen === 'login', isForgot:s.screen === 'forgot',
+      isForgotSent:s.screen === 'forgotSent', isReset:s.screen === 'reset',
+      isUserProfile:s.screen === 'profile' && hasUser, isGuestProfile:s.screen === 'profile' && !hasUser,
+      showTabs, tDisc: tab === 'd' ? '#c9e4c5' : 'transparent', tPlan: tab === 'p' ? '#c9e4c5' : 'transparent', tProf: tab === 'u' ? '#c9e4c5' : 'transparent',
+      toastBottom: showTabs ? '104px' : '28px',
+      hasUser, userName: hasUser ? user.name : '', userEmail: hasUser ? user.email : '',
+      userInitial: hasUser ? user.name[0].toUpperCase() : '?', avatarBg: hasUser ? '#dcd3f2' : '#fbf4e8',
+      userLangs:s.langs.map(l => ({ label:l })), userInterests:s.interests.map(l => ({ label:l })),
+      notifOn:s.notifOn, notifTrack: s.notifOn ? '#1d1b16' : '#d6cbb8', notifJustify: s.notifOn ? 'flex-end' : 'flex-start',
+      slide:SLIDES[s.ob], obStep:(s.ob + 1) + ' / 3', obCta: s.ob === 2 ? 'Get started' : 'Next',
+      obDots:[0,1,2].map(i => ({ w: i === s.ob ? '28px' : '8px', bg: i === s.ob ? '#1d1b16' : '#d6cbb8' })),
+      f, onName:this.h.name, onEmail:this.h.email, onPassword:this.h.password, onCode:this.h.code, onNewPw:this.h.newPw,
+      errName:er.name || '', errEmail:er.email || '', errPassword:er.password || '', errCode:er.code || '', errNewPw:er.newPw || '', errLogin:er.login || '',
+      bName: er.name ? '#a3341f' : '#1d1b16', bEmail: er.email ? '#a3341f' : '#1d1b16', bPassword: er.password || er.login ? '#a3341f' : '#1d1b16', bNewPw: er.newPw ? '#a3341f' : '#1d1b16',
+      pwType: s.showPw ? 'text' : 'password', pwToggle: s.showPw ? 'Hide' : 'Show', togglePw:() => this.setState({ showPw:!s.showPw }),
+      ruleLen:rule(pw.length >= 8), ruleNum:rule(/\d/.test(pw)),
+      codeBoxes:[0,1,2,3,4,5].map(i => ({ ch:f.code[i] || '', border: f.code[i] || i === f.code.length ? '#1d1b16' : '#d6cbb8', bg: i === f.code.length ? '#c9e4c5' : '#fff' })),
+      showProgress:!editing,
+      prefs:{ step: isLangs ? 'Step 1 of 2' : 'Step 2 of 2', bar2: isLangs ? '#d6cbb8' : '#1d1b16',
+        title: isLangs ? 'Which languages are you comfortable in?' : 'What would you enjoy doing?',
+        body: isLangs ? 'We’ll point out activities in these languages. You can change this anytime.' : 'Pick a few — we’ll show matching activities first.',
+        cta: editing ? 'Save changes' : 'Continue',
+        chips:pool.map(l => { const on = selected.includes(l); return { label:l, mark: on ? '✓ ' : '', bg: on ? '#1d1b16' : '#fff', fg: on ? '#fbf4e8' : '#1d1b16',
+          toggle:() => this.setState(st => ({ [key]: st[key].includes(l) ? st[key].filter(x => x !== l) : [...st[key], l] })) }; }) },
+      prefsNext:() => { if (editing) { this.go('profile', { setupEdit:null }); this.flash(isLangs ? 'Languages updated.' : 'Interests updated.'); } else this.go(isLangs ? 'interests' : 'notify'); },
+      prefsSkip:() => this.go(isLangs ? 'interests' : 'notify'),
+      prefsBack:() => editing ? this.go('profile', { setupEdit:null }) : this.go(isLangs ? 'verify' : 'langs'),
+      dialogOpen:!!s.dialog, dialog: s.dialog === 'del' ? DIALOGS.del : DIALOGS.logout, closeDialog:() => this.setState({ dialog:null }),
+      splashNext:() => { clearTimeout(this._s); this.go('onboarding'); },
+      obNext:() => s.ob < 2 ? this.setState({ ob:s.ob + 1 }) : this.go('welcome'),
+      obSkip:() => this.go('welcome'),
+      goWelcome:() => this.go('welcome', { errors:{} }), goSignup:() => this.go('signup', { errors:{}, showPw:false }), goLogin:() => this.go('login', { errors:{}, showPw:false }),
+      goForgot:() => this.go('forgot', { errors:{} }), goReset:() => this.go('reset', { errors:{}, showPw:false }), goProfile:() => this.go('profile'),
+      continueGuest:() => this.go('discover', { user:{ name:'', email:'', guest:true } }),
+      socialSignup:() => this.go('langs', { form:{ ...f, name: f.name || 'Lina', email: f.email || 'lina.m@example.com' }, setupEdit:null }),
+      socialLogin:() => { this.go('discover', { user:{ name:'Lina', email:'lina.m@example.com', guest:false } }); this.flash('Welcome back, Lina.'); },
+      signupSubmit:() => {
+        const e = {};
+        if (!f.name.trim()) e.name = 'Enter your first name.';
+        if (!EMAIL.test(f.email)) e.email = 'Enter a valid email address, like name@example.com.';
+        if (!pwOk(f.password)) e.password = 'Use at least 8 characters and 1 number.';
+        if (Object.keys(e).length) this.setState({ errors:e }); else this.go('verify', { errors:{}, form:{ ...f, code:'' } });
+      },
+      verifySubmit:() => f.code.length === 6 ? this.go('langs', { errors:{}, setupEdit:null }) : this.setState({ errors:{ code:'Enter the 6-digit code from your email.' } }),
+      resendCode:() => this.flash('We sent a new code to ' + f.email + '.'),
+      allowNotif:() => this.finishSetup(true), skipNotif:() => this.finishSetup(false),
+      loginSubmit:() => {
+        const e = {};
+        if (!EMAIL.test(f.email)) e.email = 'Enter a valid email address, like name@example.com.';
+        if (!f.password) e.password = 'Enter your password.';
+        else if (!e.email && f.password.length < 8) e.login = 'That email and password don’t match. Try again or reset your password.';
+        if (Object.keys(e).length) return this.setState({ errors:e });
+        const local = f.email.split('@')[0].split(/[._-]/)[0];
+        const name = local.charAt(0).toUpperCase() + local.slice(1);
+        this.go('discover', { user:{ name, email:f.email, guest:false }, errors:{}, form:{ ...f, password:'' } });
+        this.flash('Welcome back, ' + name + '.');
+      },
+      forgotSubmit:() => EMAIL.test(f.email) ? this.go('forgotSent', { errors:{} }) : this.setState({ errors:{ email:'Enter a valid email address, like name@example.com.' } }),
+      resetSubmit:() => {
+        if (!pwOk(f.newPw)) return this.setState({ errors:{ newPw:'Use at least 8 characters and 1 number.' } });
+        this.go('login', { errors:{}, form:{ ...f, password:'', newPw:'' }, showPw:false });
+        this.flash('Password updated. Log in with your new password.');
+      },
+      editLangs:() => this.go('langs', { setupEdit:'langs' }), editInterests:() => this.go('interests', { setupEdit:'interests' }),
+      toggleNotif:() => this.setState({ notifOn:!s.notifOn }),
+      askLogout:() => this.setState({ dialog:'logout' }), askDelete:() => this.setState({ dialog:'del' })
+    };
+  }
+  go(screen, extra) {
+    this.setState({ screen, sheet:false, confirm:false, dialog:null, ...extra }, () => { if (this.scrollRef.current) this.scrollRef.current.scrollTop = 0; });
+  }
+  flash(msg) {
+    this.setState({ toast:msg });
+    clearTimeout(this._t); this._t = setTimeout(() => this.setState({ toast:null }), 2200);
+  }
+  componentWillUnmount() { clearTimeout(this._t); clearTimeout(this._s); }
+  renderVals() {
+    const s = this.state;
+    const ev = byId(s.eventId);
+    const saved = s.savedId ? byId(s.savedId) : EVENTS[0];
+    const list = EVENTS.filter(e => match(e, s.lang, s.setting));
+    const chips = [];
+    if (s.lang !== 'Any') chips.push({ label:s.lang, remove:() => this.setState({ lang:'Any' }) });
+    if (s.setting !== 'Any') chips.push({ label:s.setting, remove:() => this.setState({ setting:'Any' }) });
+    const opts = (vals, cur, key) => vals.map(v => ({
+      label:v, bg: v === cur ? '#1d1b16' : 'transparent', fg: v === cur ? '#fbf4e8' : '#1d1b16', pick:() => this.setState({ [key]:v })
+    }));
+    const dCount = EVENTS.filter(e => match(e, s.dLang, s.dSetting)).length;
+    return {
+      scrollRef:this.scrollRef,
+      topBg: s.screen === 'details' ? ev.color : '#fbf4e8',
+      isDiscover:s.screen === 'discover', isDetails:s.screen === 'details', isArrival:s.screen === 'arrival',
+      isPlanSaved:s.screen === 'plan' && !!s.savedId, isPlanEmpty:s.screen === 'plan' && !s.savedId,
+      hasSaved:!!s.savedId,
+      ev:{ ...ev, hostInitial:ev.host[0], expect:ev.expect.map((t, i) => ({ n:i + 1, text:t })) }, saved,
+      events:list.map(e => ({ ...e, open:() => this.go('details', { eventId:e.id }) })),
+      hasResults:list.length > 0, noResults:list.length === 0,
+      resultLabel:list.length === 1 ? '1 activity this month' : list.length + ' activities this month',
+      chips, hasChips:chips.length > 0, chipCount:chips.length,
+      sheetOpen:s.sheet, confirmOpen:s.confirm, toast:s.toast,
+      langOpts:opts(['Any','English','Italian'], s.dLang, 'dLang'),
+      setOpts:opts(['Any','Indoors','Outdoors'], s.dSetting, 'dSetting'),
+      draftLabel: dCount === 0 ? 'No activities match this combination.' : (dCount === 1 ? '1 activity matches.' : dCount + ' activities match.'),
+      openFilters:() => this.setState({ sheet:true, dLang:s.lang, dSetting:s.setting }),
+      closeSheet:() => this.setState({ sheet:false }),
+      clearAll:() => this.setState({ dLang:'Any', dSetting:'Any' }),
+      applyFilters:() => this.setState({ sheet:false, lang:s.dLang, setting:s.dSetting }),
+      clearFilters:() => this.setState({ lang:'Any', setting:'Any' }),
+      goDiscover:() => this.go('discover'),
+      goPlan:() => this.go('plan'),
+      goArrival:() => this.go('arrival'),
+      backToDetails:() => this.go('details'),
+      viewSavedArrival:() => this.go('arrival', { eventId:s.savedId }),
+      savedHere:s.savedId === s.eventId, notSavedHere:s.savedId !== s.eventId,
+      save:() => { if (s.savedId && s.savedId !== s.eventId) this.setState({ confirm:true }); else this.go('plan', { savedId:s.eventId }); },
+      replacePlan:() => this.go('plan', { savedId:s.eventId }),
+      keepPlan:() => this.setState({ confirm:false }),
+      removePlan:() => { this.setState({ savedId:null }); this.flash('Saved plan removed from this device.'); },
+      isPark:ev.diagram === 'park', isRoom:ev.diagram === 'room',
+      ...this.authVals(ev)
+    };
+  }
+}
+</script>
+</body>
+</html>
