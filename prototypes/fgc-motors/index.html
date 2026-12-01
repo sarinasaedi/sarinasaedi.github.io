@@ -163,7 +163,7 @@ select{min-height:48px;padding:0 16px;border-radius:999px;border:1.5px solid var
 .detail{display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start}
 .gallery{flex:999 1 600px;min-width:0}
 .gal-main{position:relative;border-radius:6px;overflow:hidden;background:var(--surface)}
-.gal-main img{width:100%;aspect-ratio:4/3;object-fit:cover;view-transition-name:hero-car}
+.gal-main img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;view-transition-name:hero-car}
 .gal-main .pill{position:absolute;left:16px;top:16px}
 .gal-nav{position:absolute;right:16px;bottom:16px;display:flex;gap:8px}
 .round{width:48px;height:48px;border-radius:50%;border:0;background:var(--ink);color:var(--chalk);display:flex;align-items:center;justify-content:center;cursor:pointer}
@@ -251,6 +251,13 @@ footer{border-top:1px solid var(--line)}
 
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.28s}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}}
+
+/* wide photo shown whole: the Maggiolone photo is wider than the 4:3 frames, so it is fitted, not cropped */
+.wall img[src$="images/beetle.jpg"]{aspect-ratio:auto!important;height:auto!important;object-fit:contain!important;border-radius:6px}
+.card .ph:has(img[src$="images/beetle.jpg"]),.gal-main:has(img[src$="images/beetle.jpg"]){isolation:isolate}
+.card .ph:has(img[src$="images/beetle.jpg"])::before,.gal-main:has(img[src$="images/beetle.jpg"])::before{content:"";position:absolute;inset:-40px;background:url("images/beetle.jpg") center/cover;filter:blur(22px) brightness(.7);z-index:0}
+.card .ph img[src$="images/beetle.jpg"],.gal-main img[src$="images/beetle.jpg"]{position:relative;z-index:1;object-fit:contain!important}
+.card .ph:has(img[src$="images/beetle.jpg"]) .pill,.gal-main:has(img[src$="images/beetle.jpg"]) .pill,.gal-main:has(img[src$="images/beetle.jpg"]) .gal-nav{z-index:2}
 </style>
 </head>
 <body>
