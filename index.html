@@ -2349,13 +2349,13 @@ details.more > *:not(summary) { margin-top: 8px; }
     setTimeout(function(){ if(!location.hash) window.dispatchEvent(new HashChangeEvent('hashchange')); setTimeout(toTop,60); },80);
     toTop(); requestAnimationFrame(function(){ toTop(); requestAnimationFrame(toTop); }); setTimeout(toTop,120);
   }
-  function close(){ gate.hidden=true; document.body.style.overflow='';
-    if(first){ first=false; home(); return; }   /* the first choice of a visit always lands on the top of the home page */
+  function close(changed){ gate.hidden=true; document.body.style.overflow='';
+    if(first || changed){ first=false; home(); return; }   /* switching mode from the timer also starts again at the top of the home page, so the change is visible */   /* the first choice of a visit always lands on the top of the home page */
     if(opener&&opener.focus) opener.focus({preventScroll:true}); }
   /* while the first choice is open, nothing (a restored hash, a host page, the browser) may move the page */
   window.addEventListener('hashchange',function(){ if(first) home(); });
   window.addEventListener('scroll',function(){ if(first && window.scrollY) toTop(); },{passive:true});
-  document.addEventListener('click',function(e){ var t=e.target.closest('[data-mode-set]'); if(!t) return; var m=t.getAttribute('data-mode-set'); setMode(m); chosen=true; if(!gate.hidden) close(); if(t.closest('.hl-note')) t.closest('.hl-note').nextElementSibling&&t.closest('.hl-note').nextElementSibling.scrollIntoView({block:'start'}); });
+  document.addEventListener('click',function(e){ var t=e.target.closest('[data-mode-set]'); if(!t) return; var m=t.getAttribute('data-mode-set'); var prev=root.getAttribute('data-mode'); setMode(m); chosen=true; if(!gate.hidden) close(prev!==m); if(t.closest('.hl-note')) t.closest('.hl-note').nextElementSibling&&t.closest('.hl-note').nextElementSibling.scrollIntoView({block:'start'}); });
   btn.addEventListener('click',open);
   gate.addEventListener('keydown',function(e){ if(e.key==='Escape'){ if(!chosen) setMode('full'); chosen=true; close(); } if(e.key==='Tab'){ var f=gate.querySelectorAll('.gate-opt'); if(e.shiftKey&&document.activeElement===f[0]){e.preventDefault();f[f.length-1].focus();} else if(!e.shiftKey&&document.activeElement===f[f.length-1]){e.preventDefault();f[0].focus();} } });
   // projects seen (a small progress signal)
