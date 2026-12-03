@@ -786,6 +786,18 @@ details.more > *:not(summary) { margin-top: 8px; }
 .shows a:hover i { transform: translate(3px, -3px); }
 .shows a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
 @media (max-width: 700px) { .shows li { grid-template-columns: minmax(0, 1fr); } }
+
+/* ===== Narrow phones: keep the nav on one line ===== */
+@media (max-width: 380px) { .pillnav { gap: 2px; padding: 5px; } .pillnav a { padding: 0 9px; font-size: 13.5px; } .pillnav .me { gap: 6px; } .modebtn { padding: 0 8px; gap: 4px; } .modebtn .mb-t { font-size: 11px; } }
+@media (max-width: 340px) { .pillnav a { padding: 0 7px; font-size: 13px; } .modebtn svg { display: none; } }
+/* ===== Portfolio version ===== */
+.chip.ver { border-style: dashed; }
+.chip.ver { white-space: nowrap; }
+@media (max-width: 420px) { .chip.ver { font-size: 10.5px; padding: 6px 10px; letter-spacing: .02em; } }
+@media (max-width: 380px) { .chip.ver { font-size: 9.5px; letter-spacing: 0; } }
+.foot .ver { flex-basis: 100%; font: 400 11.5px/1.4 var(--mono); letter-spacing: .03em; color: var(--muted); }
+.xp .org a { color: inherit; text-underline-offset: 3px; text-decoration-color: var(--accent); }
+.xp .org a:hover { color: var(--accent); }
 /* ===== At a glance (all case studies) ===== */
 .glance { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1.5px solid var(--ink); margin: 0 0 clamp(28px, 4vw, 48px); }
 .glance > div { padding: 16px 20px 18px 0; display: grid; gap: 8px; align-content: start; }
@@ -942,6 +954,7 @@ details.more > *:not(summary) { margin-top: 8px; }
       <div class="hero-top fade-in" style="--i:0">
         <span class="chip"><i aria-hidden="true"></i>Product &amp; Interaction Design</span>
         <span class="chip">Milan · <span class="js-clock">CET</span></span>
+        <span class="chip ver" title="More projects will be added soon">Portfolio v4.5 · November 2026 · in progress</span>
       </div>
       <h1 id="home-title" tabindex="-1" class="lines">
         <span class="ln"><span style="--i:0">Designing <em class="s">clearer</em></span></span>
@@ -2050,6 +2063,7 @@ details.more > *:not(summary) { margin-top: 8px; }
         <ol class="story">
           <li><span class="st-k">Where it started</span><p>I studied architecture. My goal was to create spaces where people live better and more comfortably, through the plan, the layout and how a space looks.</p><p>From late 2016 to August 2023 I worked on residential, interior and commercial projects: first in an interior design studio, then in a nanotechnology company’s design and construction team, then as a freelancer. On the larger projects I coordinated a design team of 4–5 people, a site team of about 15 and a production team of about 30.</p></li>
           <li><span class="st-k">What changed</span><p>What drew me to interaction design was the same aim in a different place: improving people’s experience, and making it personal, in the digital world. I started studying UX/UI alongside my freelance work and joined a design studio as a UX/UI designer before moving to Milan.</p></li>
+          <li><span class="st-k">What I brought with me</span><p>Bringing design, site, production and the client to one decision. Understanding what a client really needs before designing. Following a project until it is delivered. And thinking about how people move through a space, which still shapes how I see a screen.</p></li>
           <li><span class="st-k">Where I am now</span><p>In October 2026 I finished my Master’s in Digital &amp; Interaction Design at Politecnico di Milano. Alongside it, I completed an internship, worked on projects for small businesses and built independent projects.</p></li>
           <li class="next"><span class="st-k">Where I’m heading</span><p>I want to grow into end-to-end product work: from research to launch and beyond. Next, I want to learn how product decisions and priorities are made, and how design teams work in Europe and Italy.</p><p>I’d like to do it on products people use every day: AI-powered products, smart home and IoT, consumer apps, or tools for working together. The challenges I’m drawn to are the ones I met on site: bringing different teams to one decision, and making a complex process simple for people who aren’t experts.</p></li>
         </ol>
@@ -2058,6 +2072,7 @@ details.more > *:not(summary) { margin-top: 8px; }
       <div class="b1 filled rv"><header class="bh"><p class="label">Career path</p><h2>Experience</h2></header>
         <div class="bc">
         <ol class="xp">
+          <li><b>Independent Design Projects</b><span class="org">Self-initiated · <a href="#fgc-motors">FGC Motors</a>, <a href="#first-circle">First Circle</a>, <a href="#forma">Forma</a></span><span class="dt">Nov 2025 – Present</span><span class="d">Projects I start out of curiosity, or to set myself a challenge. The three case studies in this portfolio come from here.</span></li>
           <li><b>Interaction Designer Intern</b><span class="org">Ophir Studio</span><span class="dt">Mar – May 2025</span><span class="d">An industrial IoT platform for civil engineers, and a marketplace app for local bio producers: wireframes, prototypes, onboarding flows and usability testing.</span></li>
           <li><b>AI-integrated interaction design project</b><span class="org">Politecnico di Milano, final design studio with dotdotdot</span><span class="dt">Sep 2024 – Jan 2025</span><span class="d">An immersive installation built with AI-generated visuals, audio and video; scenario, interaction flow and critique-led refinement.</span></li>
           <li><b>UX/UI Designer</b><span class="org">Soor Design Studio</span><span class="dt">Dec 2022 – Aug 2023</span><span class="d">P26 Iron Market, a web and mobile marketplace for steel trading: end-to-end UX/UI from concept to developer handoff.</span></li>
@@ -2076,7 +2091,7 @@ details.more > *:not(summary) { margin-top: 8px; }
         </ol>
         </div>
       </div>
-      <div class="b4 filled rv" data-depth="full"><header class="bh"><p class="label">Skills</p><h2>What I work on</h2></header>
+      <div class="b4 filled rv"><header class="bh"><p class="label">Skills</p><h2>What I work on</h2></header>
         <div class="bc">
         <dl class="sk">
           <div><dt>UX/UI design</dt><dd>Wireframing, prototyping, responsive and interaction design, information architecture</dd></div>
@@ -2087,7 +2102,7 @@ details.more > *:not(summary) { margin-top: 8px; }
         </dl>
         </div>
       </div>
-      <div class="b5 filled rv" data-depth="full"><header class="bh"><p class="label">Education</p><h2>Studies</h2></header>
+      <div class="b5 filled rv"><header class="bh"><p class="label">Education</p><h2>Studies</h2></header>
         <div class="bc">
         <ul class="ed">
           <li><b>MSc Digital &amp; Interaction Design</b><span>Politecnico di Milano · Sep 2023 – Oct 2026 · extra credits: Green Technologies Ambassador Program</span></li>
@@ -2095,7 +2110,7 @@ details.more > *:not(summary) { margin-top: 8px; }
         </ul>
         </div>
       </div>
-      <div class="b6 filled rv" data-depth="full"><header class="bh"><p class="label">Languages</p><h2>I speak</h2></header>
+      <div class="b6 filled rv"><header class="bh"><p class="label">Languages</p><h2>I speak</h2></header>
         <div class="bc">
         <ul class="ed">
           <li><b>Italian</b><span>Intermediate · actively learning</span></li>
@@ -2127,6 +2142,7 @@ details.more > *:not(summary) { margin-top: 8px; }
   <footer class="foot">
     <span>© 2026 Sarina Saedi · Product &amp; Interaction Design · <a href="mailto:sarinsaedi@gmail.com">Email</a> · <a href="https://www.linkedin.com/in/sarinasaedi" target="_blank" rel="noopener">LinkedIn</a></span>
     <span class="clock">Milan <span class="js-clock">CET</span></span>
+    <span class="ver">Portfolio v4.5 · November 2026 · in progress. More projects will be added soon.</span>
   </footer>
 </div>
 
