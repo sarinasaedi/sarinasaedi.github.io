@@ -790,8 +790,24 @@ details.more > *:not(summary) { margin-top: 8px; }
 @media (max-width: 700px) { .shows li { grid-template-columns: minmax(0, 1fr); } }
 
 /* ===== Narrow phones: keep the nav on one line ===== */
-@media (max-width: 380px) { .pillnav { gap: 2px; padding: 5px; } .pillnav a { padding: 0 9px; font-size: 13.5px; } .pillnav .me { gap: 6px; } .modebtn { padding: 0 8px; gap: 4px; } .modebtn .mb-t { font-size: 11px; } }
-@media (max-width: 340px) { .pillnav a { padding: 0 7px; font-size: 13px; } .modebtn svg { display: none; } }
+@media (max-width: 440px) { .pillnav { gap: 2px; padding: 5px; } .pillnav a { padding: 0 9px; font-size: 13.5px; } .pillnav .me { gap: 6px; } .modebtn { padding: 0 8px; gap: 4px; } .modebtn .mb-t { font-size: 11px; } }
+@media (max-width: 370px) { .pillnav a { padding: 0 7px; font-size: 13px; } .modebtn svg { display: none; } .pillnav .me i { display: none; } }
+@media (max-width: 330px) { .pillnav a { padding: 0 6px; font-size: 12.5px; } .modebtn { padding: 0 6px; } }
+
+/* ===== Hero: calmer top line, contact up front ===== */
+.ht-role, .ht-ver { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 12px; letter-spacing: .04em; color: var(--muted); }
+.ht-role { color: var(--ink); }
+.ht-role i { width: 7px; height: 7px; border-radius: 50%; background: #2FB463; }
+.ht-ver::before { content: ""; width: 1px; height: 12px; background: var(--line); margin-right: 6px; }
+.hero-top { gap: 6px 14px; }
+.hero-intro .avail { font: 400 12.5px/1.6 var(--mono); letter-spacing: .02em; color: var(--muted); max-width: none; margin-top: -4px; }
+.hero-intro .avail a { color: var(--ink); text-underline-offset: 3px; text-decoration-color: var(--accent); }
+.pillnav a.cta { background: var(--accent); color: #fff; font-weight: 600; }
+.pillnav a.cta:hover { background: var(--ink); color: var(--bg); }
+.pillnav a.cta[aria-current="page"] { background: var(--accent); color: #fff; }
+.pillnav a.cta:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.modebtn .mb-t { white-space: nowrap; }
+@media (max-width: 520px) { .ht-ver::before { display: none; } .ht-ver { flex-basis: 100%; font-size: 11px; letter-spacing: .01em; } .hero-intro .btns .btn { flex: 1 1 auto; justify-content: center; } }
 /* ===== Portfolio version ===== */
 .chip.ver { border-style: dashed; }
 .chip.ver { white-space: nowrap; }
@@ -931,7 +947,7 @@ details.more > *:not(summary) { margin-top: 8px; }
     <a class="me" href="#" data-nav="home"><i aria-hidden="true"></i><span>Sarina<span class="sur"> Saedi</span></span></a>
     <a href="#work" data-nav="work">Work</a>
     <a href="#about" data-nav="about">About</a>
-    <a href="#contact" data-nav="contact">Contact</a>
+    <a class="cta" href="#contact" data-nav="contact">Let’s talk</a>
     <button type="button" class="modebtn" id="modebtn" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5M10 2h4"/></svg><span class="mb-t">10 min</span><span class="sr-only"> reading mode, change</span></button>
   </nav>
 </div>
@@ -954,9 +970,8 @@ details.more > *:not(summary) { margin-top: 8px; }
   <div class="wrap">
     <header class="hero">
       <div class="hero-top fade-in" style="--i:0">
-        <span class="chip"><i aria-hidden="true"></i>Product &amp; Interaction Design</span>
-        <span class="chip">Milan · <span class="js-clock">CET</span></span>
-        <span class="chip ver" title="More projects will be added soon">Portfolio v4.5 · November 2026 · in progress</span>
+        <span class="ht-role"><i aria-hidden="true"></i>Product &amp; Interaction Design</span>
+        <span class="ht-ver" title="More projects will be added soon">Portfolio v4.5 · in progress</span>
       </div>
       <h1 id="home-title" tabindex="-1" class="lines">
         <span class="ln"><span style="--i:0">Designing <em class="s">clearer</em></span></span>
@@ -968,9 +983,10 @@ details.more > *:not(summary) { margin-top: 8px; }
           <p>I’m <b>Sarina Saedi</b>, a Product and Interaction Designer based in Milan. I spent over six years coordinating and managing architecture and interior projects, from the first client meeting to handover.</p>
           <p class="xp-line">Now I design digital products with the same aim: making a space, physical or digital, easier and more comfortable for the person who uses it.</p>
           <div class="btns">
-            <a class="btn btn-dark magnet" href="#work">View selected work <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
-            <a class="btn magnet" href="#about">About me</a>
+            <a class="btn btn-dark magnet" href="mailto:sarinsaedi@gmail.com">Email me <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></a>
+            <a class="btn magnet" href="#work">View selected work <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
           </div>
+          <p class="avail">Based in Milan · <span class="js-clock">CET</span> · Open to roles in Product, UX/UI and Interaction Design · <a href="https://www.linkedin.com/in/sarinasaedi" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></p>
         </div>
         <div class="pathcard fade-in" data-depth="full" style="--i:4" aria-hidden="true">
           <svg viewBox="0 0 640 210">
@@ -2144,7 +2160,7 @@ details.more > *:not(summary) { margin-top: 8px; }
   <footer class="foot">
     <span>© 2026 Sarina Saedi · Product &amp; Interaction Design · <a href="mailto:sarinsaedi@gmail.com">Email</a> · <a href="https://www.linkedin.com/in/sarinasaedi" target="_blank" rel="noopener">LinkedIn</a></span>
     <span class="clock">Milan <span class="js-clock">CET</span></span>
-    <span class="ver">Portfolio v4.5 · November 2026 · in progress. More projects will be added soon.</span>
+    <span class="ver">Portfolio v4.5 · in progress. More projects will be added soon.</span>
   </footer>
 </div>
 
