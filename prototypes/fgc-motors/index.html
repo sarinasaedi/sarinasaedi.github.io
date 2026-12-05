@@ -54,8 +54,12 @@ html,body{overflow-x:clip}
 .pill{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border-radius:999px;background:var(--ink);color:var(--chalk)}
 
 /* prototype bar */
-.try-fab{position:fixed;left:16px;bottom:16px;z-index:91;font-family:var(--mono);font-size:12px;font-weight:600;background:var(--wall);color:var(--soot);border:0;border-radius:999px;padding:10px 16px;min-height:40px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.4)}
-@media (max-width:760px){.try-fab{bottom:calc(88px + env(safe-area-inset-bottom))}}
+.try-btn{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 6px;border:0;border-radius:999px;background:var(--wall);color:var(--soot);font-family:var(--mono);font-size:12px;font-weight:600;cursor:pointer;flex-shrink:0}
+.try-btn:focus-visible{outline:2px solid var(--red-text);outline-offset:2px}
+.try-btn[aria-expanded="true"]{background:var(--chalk)}
+.try-q{width:26px;height:26px;border-radius:50%;background:var(--soot);color:var(--wall);display:grid;place-items:center;font-size:14px;line-height:1}
+.try-l{display:none}
+@media (min-width:1680px){.try-l{display:inline;padding-right:8px}}
 
 /* header */
 .site{position:sticky;top:0;z-index:50;background:var(--ink);border-bottom:1px solid var(--line)}
@@ -80,8 +84,9 @@ main .status{white-space:normal;flex-wrap:wrap}
 .lang button:hover{color:var(--chalk)}
 .lang button[aria-pressed="true"],.lang button[aria-pressed="true"]:hover{background:var(--chalk);color:var(--ink)}
 .lang button:focus-visible{outline:2px solid var(--red-text);outline-offset:2px}
-@media (max-width:1100px){.site .wrap{gap:12px}.lang{margin-left:auto}.menu-btn{margin-left:0}}
-@media (max-width:1439px){#hdrStatus{display:none !important}}
+@media (max-width:1100px){.site .wrap{gap:12px}.try-btn{margin-left:auto}.menu-btn{margin-left:0}}
+@media (max-width:340px){.site .wrap{gap:6px}.logo img{height:34px}.lang button{min-width:32px;padding:0 6px}.menu-btn{width:40px}}
+@media (max-width:1519px){#hdrStatus{display:none !important}}
 
 /* hero */
 .hero-top{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:48px;align-items:end;padding-block:clamp(32px,4.5vw,56px) 36px}
@@ -241,9 +246,9 @@ select{min-height:48px;padding:0 16px;border-radius:999px;border:1.5px solid var
 .refresh>*{animation:refresh .22s ease both}
 .try h3{margin:16px 0 0;font-size:14px;font-family:var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--soot-2)}
 /* try panel */
-.try{position:fixed;left:16px;bottom:68px;max-height:calc(100vh - 100px);overflow:auto;z-index:90;width:min(360px,calc(100vw - 32px));background:var(--wall);color:var(--soot);border-radius:10px;padding:20px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.try{position:fixed;right:16px;top:84px;max-height:calc(100vh - 100px);overflow:auto;z-index:90;width:min(360px,calc(100vw - 32px));background:var(--wall);color:var(--soot);border-radius:10px;padding:20px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
 .try[hidden]{display:none}
-@media (max-width:760px){.try{bottom:calc(140px + env(safe-area-inset-bottom));max-height:calc(100vh - 170px)}}
+@media (max-width:760px){.try{top:80px;max-height:calc(100vh - 180px)}}
 .try ol{margin:12px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
 .try label{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.35;cursor:pointer}
 .try input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--red);flex-shrink:0}
@@ -276,6 +281,7 @@ footer{border-top:1px solid var(--line)}
       <a href="#dove" data-nav="dove">Vieni a trovarci</a>
     </nav>
     <div class="status hide-sm" id="hdrStatus"></div>
+    <button type="button" class="try-btn" id="tryBtn" aria-expanded="false" aria-controls="try" aria-label="Cosa provare" title="Cosa provare"><span class="try-q" aria-hidden="true">?</span><span class="try-l" aria-hidden="true">Cosa provare</span></button>
     <div class="lang" role="group" aria-label="Lingua · Language"><button type="button" data-lang="it" lang="it" aria-pressed="true" aria-label="IT · Italiano">IT</button><button type="button" data-lang="en" lang="en" aria-pressed="false" aria-label="EN · English">EN</button></div>
     <button class="btn btn-red btn-sm hide-sm" type="button" data-wa="" data-intent="">
       <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.5-4.2a8.5 8.5 0 1 1 15.5-4.7z"/><path d="M9 8.6c.2 2.9 3.4 6 6.3 6.3l1-1.5-2-1-.9.7a5 5 0 0 1-2.6-2.6l.7-.9-1-2z"/></svg>WhatsApp</button>
@@ -314,7 +320,6 @@ footer{border-top:1px solid var(--line)}
   <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" id="sheet"></section>
 </div>
 
-<button type="button" class="try-fab" id="tryBtn" aria-expanded="false" aria-controls="try">Cosa provare</button>
 <aside class="try" id="try" hidden aria-labelledby="tryTitle">
   <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
     <strong id="tryTitle" class="dsp" style="font-size:19px">Cosa provare</strong>
