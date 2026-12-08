@@ -1117,7 +1117,7 @@ details.more > *:not(summary) { margin-top: 8px; }
       </div>
     </header>
 
-    <section class="glance fade-in" style="--i:3" aria-label="At a glance"><div><p class="label">The people</p><p>A one-person dealer: customers find cars on AutoScout24, agree a visit on WhatsApp, and sometimes don’t show up. Nobody is available to maintain a website.</p></div><div><p class="label">My role</p><p>Self-initiated. Research, owner interview, service and UI design, visual system and responsive behaviour.</p></div><div><p class="label">Key decision</p><p>Keep WhatsApp as the path to a visit: every car leads to a short, editable message, instead of a booking system the owner never asked for.</p></div><div><p class="label">Evidence &amp; status</p><p>Owner interview, two design rounds, owner feedback. <b>Design approved by the owner; build not started.</b> Approved today: the AutoScout24 widget. Proposed next: a connected inventory.</p></div></section>
+    <section class="glance fade-in" style="--i:3" aria-label="At a glance"><div><p class="label">The people</p><p>A one-person dealer: customers find cars on AutoScout24, agree a visit on WhatsApp, and sometimes don’t show up. Nobody is available to maintain a website.</p></div><div><p class="label">My role</p><p>Self-initiated. Research, owner interview, service and UI design, visual system, Figma library and responsive behaviour.</p></div><div><p class="label">Key decision</p><p>Keep WhatsApp as the path to a visit: every car leads to a short, editable message, instead of a booking system the owner never asked for.</p></div><div><p class="label">Evidence &amp; status</p><p>Owner interview, two design rounds, owner feedback. <b>Design approved by the owner; build not started.</b> Approved today: the AutoScout24 widget. Proposed next: a connected inventory.</p></div></section>
 <section class="metrics fade-in" style="--i:4" aria-label="Key numbers"><div><b>3 weeks</b><span>from first research to owner approval</span></div><div><b>2</b><span>design rounds, reviewed by the owner</span></div><div><b>8</b><span>issues fixed between rounds</span></div><p class="m-note">Process evidence, not business results. The site hasn’t been built yet.</p></section>
 
     <figure class="fig">
@@ -1296,15 +1296,39 @@ details.more > *:not(summary) { margin-top: 8px; }
           <div class="prose rv">
             <p>Every FGC listing photo is shot in the same room: a cream wall, a red wave and an odometer painted on the wall. The brand was already in every photo, so the site reuses those colours, curves and instruments instead of inventing a new look.</p>
             <ul>
-              <li><strong>Type:</strong> Archivo Expanded for headings, echoing the MOTORS lettering in the logo; JetBrains Mono for car data.</li>
+              <li><strong>Type:</strong> Archivo for headings and text; JetBrains Mono for car data, like the numbers on a spec sheet.</li>
               <li><strong>Colour:</strong> asphalt, wall cream and one red, used only for actions and status. Contrast measured for each pair.</li>
               <li><strong>Motifs:</strong> the opening-hours gauge comes from the logo and the wall; the red wave is used once per page, as the only dark-to-light transition.</li>
             </ul>
           </div>
-          <details class="more rv"><summary>Show the visual system board</summary>
-<figure class="fig">
-            <div class="pan" tabindex="0" role="region" aria-label="Studio Rosso visual system"><img src="assets/fgc-motors/fgc-sistema.webp" alt="Visual system board: colour swatches with contrast ratios, Archivo Expanded and JetBrains Mono, gauge and wave motifs, buttons, garage status, odometer, transparency sheet and car labels" width="1400" height="1700" loading="lazy" style="min-width: 760px"></div>
-            <figcaption>System board from the design canvas (Italian).</figcaption>
+          <h3 class="h3 rv">Bringing in the brand red without losing contrast</h3>
+          <div class="prose rv">
+            <p>The current site passes contrast because it uses only black, white and grey (every text pair I measured is 7.2:1 or higher). The redesign brings in the red from the studio wall, and that red is too dark for text on a dark background: 3.4:1, below the 4.5:1 small text needs.</p>
+            <ul>
+              <li><strong>Text red:</strong> a brighter #FF5B52 for links, labels and small text on dark (6.2:1).</li>
+              <li><strong>Brand red</strong> #C8232C stays for buttons and status, always with white text (5.6:1).</li>
+              <li><strong>On the cream wall,</strong> a darker #B81F27 (5.3:1).</li>
+              <li>After reviewing the first version, small text got lighter, with a 12 px minimum (the current footer uses 10.7 px).</li>
+            </ul>
+          </div>
+          <h3 class="h3 rv">From prototype to a Figma library</h3>
+          <div class="prose rv">
+            <p>After the owner approved the design, I rebuilt Studio Rosso as a small Figma library, so the site can be built and extended without guesswork. Tokens use the same names as the site’s CSS, so designer and developer talk about the same thing.</p>
+            <ul>
+              <li><strong>Tokens in two layers:</strong> 21 primitive colours (ink, chalk, red…) and 33 semantic tokens for backgrounds, text, borders, icons and status that point to them. Change a primitive and every component follows.</li>
+              <li><strong>Type that knows the screen:</strong> 19 text styles bound to type variables with a Desktop and a Mobile mode. Switching a frame to Mobile turns the 92 px headline into 40 px, the same range the site uses.</li>
+              <li><strong>Components with real states:</strong> 11 components and 7 icons, built with variants and auto layout. Hover and the 2 px focus ring come from the site’s CSS; there is no pressed state because the site has none.</li>
+              <li><strong>Checked in use:</strong> an inventory page and a mobile home screen assembled only from library instances.</li>
+            </ul>
+          </div>
+          <figure class="fig rv">
+            <div class="pan" tabindex="0" role="region" aria-label="FGC Figma library board"><img src="assets/fgc-motors/fgc-ds-board.webp" alt="Figma library board: token counts, semantic colours with their primitives, text styles, buttons and chips in default, hover and focus states, pills, language switch, opening status, three car card states, opening gauge, service tile, odometer and mobile action bar" width="1400" height="2237" loading="lazy" style="min-width: 760px"></div>
+            <figcaption>The library board in Figma: every colour, size and spacing in these components is bound to a token.</figcaption>
+          </figure>
+          <details class="more rv"><summary>Show the library in use</summary>
+          <figure class="fig">
+            <div class="stage fgc cd-fig"><img class="dsk" src="assets/fgc-motors/fgc-ds-inventory.webp" alt="Inventory page built from library instances: filters, three car cards and the red search band" width="1800" height="1468" loading="lazy"><img class="shot ph-s" src="assets/fgc-motors/fgc-ds-mobile.webp" alt="Mobile home screen built from library instances, with the Mobile type mode" width="780" height="1688" loading="lazy"></div>
+            <figcaption>Both screens use only library instances. The mobile frame uses the Mobile type mode, so the headline drops to 40 px on its own.</figcaption>
           </figure>
           </details>
           <div class="mo rv">
