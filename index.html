@@ -163,10 +163,10 @@ em.s { font-family: var(--serif); font-style: italic; font-weight: 400; letter-s
   padding: clamp(18px, 2.6vw, 32px) clamp(14px, 3vw, 40px) clamp(18px, 2.4vw, 28px);
   background: radial-gradient(rgba(255,255,255,.07) 1px, transparent 1.2px) 0 0 / 22px 22px, radial-gradient(70% 70% at 88% -5%, var(--pl-glow), transparent 62%), radial-gradient(55% 60% at -5% 105%, var(--pl-glow2), transparent 70%), var(--pl-bg);
   display: grid; gap: 16px; }
-.play-fgc { --pl-bg: #111113; --pl-glow: rgba(200,35,44,.6); --pl-glow2: rgba(200,35,44,.2); --pl-acc: #D3242F; }
-.play-fc { --pl-bg: #1B1C20; --pl-glow: rgba(42,178,98,.42); --pl-glow2: rgba(251,244,232,.08); --pl-acc: #1F9A55; }
-.play-fo { --pl-bg: #12271F; --pl-glow: rgba(214,128,78,.5); --pl-glow2: rgba(237,230,219,.1); --pl-acc: #C2622F; }
-.play-ro { --pl-bg: #0A1330; --pl-glow: rgba(59,91,255,.6); --pl-glow2: rgba(230,22,155,.28); --pl-acc: #3B5BFF; }
+.play-fgc, .play-home[data-theme="fgc"] { --pl-bg: #111113; --pl-glow: rgba(200,35,44,.6); --pl-glow2: rgba(200,35,44,.2); --pl-acc: #D3242F; }
+.play-fc, .play-home[data-theme="fc"] { --pl-bg: #1B1C20; --pl-glow: rgba(42,178,98,.42); --pl-glow2: rgba(251,244,232,.08); --pl-acc: #1F9A55; }
+.play-fo, .play-home[data-theme="fo"] { --pl-bg: #12271F; --pl-glow: rgba(214,128,78,.5); --pl-glow2: rgba(237,230,219,.1); --pl-acc: #C2622F; }
+.play-ro, .play-home[data-theme="ro"] { --pl-bg: #0A1330; --pl-glow: rgba(59,91,255,.6); --pl-glow2: rgba(230,22,155,.28); --pl-acc: #3B5BFF; }
 .play-about { --pl-bg: #0E0E11; --pl-glow: rgba(141,160,255,.42); --pl-glow2: rgba(141,160,255,.12); --pl-acc: #3B5BFF; margin-bottom: clamp(24px, 3vw, 40px); }
 .pl-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
 .pl-tag, .pl-score { font-family: var(--mono); font-size: 11.5px; letter-spacing: .05em; text-transform: uppercase; padding: 8px 12px; border-radius: 999px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); backdrop-filter: blur(6px); }
@@ -214,6 +214,7 @@ em.s { font-family: var(--serif); font-style: italic; font-weight: 400; letter-s
 .pc .qz-o.miss { opacity: .55; text-decoration: line-through; animation: shake .45s; }
 .pc .qz-opts.done .qz-o:not(.ok):not(.miss) { opacity: .4; }
 @keyframes shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+.qz-reveal[hidden] { display: none !important; }
 .pc .qz-reveal { display: grid; gap: 6px; font-size: 15px; line-height: 1.5; animation: qzIn .5s var(--ease); }
 .pc .qz-res { font-weight: 600; font-size: 18px; letter-spacing: -0.01em; }
 .pc .qz-why { color: #62666D; }
@@ -247,6 +248,28 @@ em.s { font-family: var(--serif); font-style: italic; font-weight: 400; letter-s
 .pc .bw-r > span:last-child { color: var(--pl-acc); }
 .pc .dq-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .pc .dq-list li { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 12px 14px; border-radius: 14px; background: #F0EFEA; border: 0; }
+.hc { gap: 12px; }
+.hc-img { display: block; height: 168px; margin: -6px -6px 2px; border-radius: 18px; overflow: hidden; background: var(--pl-bg); }
+.hc-img img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+.hc-img.ph { background: radial-gradient(80% 90% at 70% 0%, var(--pl-glow), transparent 70%), var(--pl-bg); }
+.hc-img.ph img { width: 42%; height: auto; margin: 16px auto 0; border-radius: 16px; object-fit: contain; box-shadow: 0 14px 30px -10px rgba(0,0,0,.6); }
+.hc-top { display: flex; flex-direction: column-reverse; align-items: flex-start; gap: 10px; }
+.hc-t { font-size: clamp(26px, 2.6vw, 34px); letter-spacing: -0.04em; line-height: 1; }
+.hc-p { font-size: clamp(17px, 1.5vw, 19px); line-height: 1.4; color: #2A2D32; }
+.hc-ask { font-weight: 600; font-size: 15px; margin-top: 2px; }
+.hc .qz-o { min-height: 46px; padding: 9px 12px; font-size: 15px; }
+.hc .qz-l { width: 26px; height: 26px; }
+.hc-out { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; }
+.hc-big { color: var(--pl-acc); font-size: 18px; }
+.hc-go { font-weight: 500; color: #fff; background: #121316; padding: 10px 14px; border-radius: 999px; text-decoration: none; font-size: 14px; white-space: nowrap; }
+.hc-go:hover { background: var(--pl-acc); }
+.hc .pc-stamp { top: 30px; right: 30px; background: #FBFAF6; }
+.hc-cta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.hc-btn { display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px; border-radius: 999px; background: #fff; color: #121316; text-decoration: none; font-weight: 500; }
+.hc-btn.ghost { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.5); }
+.play-home[data-theme="end"] { --pl-bg: #0E0E11; --pl-glow: rgba(141,160,255,.42); --pl-glow2: rgba(230,22,155,.2); --pl-acc: #3B5BFF; }
+.play-home { margin-top: 0; }
+@media (max-width: 600px) { .hc-img { height: 132px; } .hc .pc-stamp { top: 24px; right: 24px; } }
 .pc .dq-x s { background: #E4E3DE; color: #62666D; }
 .pc .dq-ok { background: var(--pl-acc); color: #fff; }
 @media (max-width: 600px) { .pl-how { display: none; } .pc { min-height: 0; } .pc-stamp { top: 14px; right: 14px; font-size: 11px; } .pl-hint { font-size: 11px; } .pl-nav button { width: 46px; height: 46px; } }
@@ -1197,13 +1220,22 @@ details.more > *:not(summary) { margin-top: 8px; }
   </div>
 
   <div class="wrap">
-    <div class="work-head">
+    <div class="work-head" id="work">
       <h2 class="rv">Selected <em class="s">work</em><sup>(3)</sup></h2>
       <p class="seen" id="seen" aria-live="polite" hidden></p>
       <p class="rv">A project with a real business and two independent concepts, exploring decision-making, service expectations and the moments between digital and real-world experiences.</p>
     </div>
 
-    <div class="stack" id="work">
+<section class="play play-home play-fgc" data-depth="quick" data-theme="fgc" aria-label="Selected work, played as a game">
+      <div class="pl-head"><span class="pl-tag"><i aria-hidden="true"></i>2-min tour · Make the call</span><span class="pl-score" aria-live="polite">★ <b>0</b> / <i>0</i> matched</span></div>
+      <div class="pl-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="pl-stage" tabindex="0" aria-label="Project cards. Use the left and right arrow keys">
+        <article class="pc hc quiz" data-theme="fgc" data-case="fgc-motors" data-answer="1"><a class="hc-img " href="#fgc-motors" tabindex="-1" aria-hidden="true"><img src="assets/fgc-motors/fgc-d-home.webp" alt="" loading="lazy"></a><div class="hc-top"><span class="pc-tag">Real business · Responsive web</span><h3 class="hc-t">FGC Motors</h3></div><p class="hc-p">Customers find a car online, agree a visit on WhatsApp, and sometimes don’t show up. Nobody has time to run a website.</p><p class="hc-ask">What would you do?</p><div class="qz-opts"><button type="button" class="qz-o" data-i="0"><span class="qz-l" aria-hidden="true">A</span><span>An online booking system</span></button><button type="button" class="qz-o" data-i="1"><span class="qz-l" aria-hidden="true">B</span><span>Keep WhatsApp, with a ready message for every car</span></button><button type="button" class="qz-o" data-i="2"><span class="qz-l" aria-hidden="true">C</span><span>A contact form on every car page</span></button></div><div class="qz-reveal" hidden><p class="qz-res"></p><p class="hc-out"><span><b>Sarina chose B.</b> Result: <b class="hc-big">Approved</b></span><a class="hc-go" href="#fgc-motors">Open the project →</a></p></div><span class="pc-stamp" aria-hidden="true"></span></article><article class="pc hc quiz" data-theme="fc" data-case="first-circle" data-answer="1"><a class="hc-img ph" href="#first-circle" tabindex="-1" aria-hidden="true"><img src="assets/first-circle/fc-arrival.webp" alt="" loading="lazy"></a><div class="hc-top"><span class="pc-tag">Independent concept · Mobile web</span><h3 class="hc-t">First Circle</h3></div><p class="hc-p">Newcomers to Milan can find an activity, but not where exactly to meet or who the host is.</p><p class="hc-ask">What would you do?</p><div class="qz-opts"><button type="button" class="qz-o" data-i="0"><span class="qz-l" aria-hidden="true">A</span><span>A chat with the host before the day</span></button><button type="button" class="qz-o" data-i="1"><span class="qz-l" aria-hidden="true">B</span><span>An Arrival Guide: entrance, route and how to spot the host</span></button><button type="button" class="qz-o" data-i="2"><span class="qz-l" aria-hidden="true">C</span><span>More reminders and notifications</span></button></div><div class="qz-reveal" hidden><p class="qz-res"></p><p class="hc-out"><span><b>Sarina chose B.</b> Result: <b class="hc-big">3 of 3</b></span><a class="hc-go" href="#first-circle">Open the project →</a></p></div><span class="pc-stamp" aria-hidden="true"></span></article><article class="pc hc quiz" data-theme="fo" data-case="forma" data-answer="1"><a class="hc-img " href="#forma" tabindex="-1" aria-hidden="true"><img src="assets/forma/fo-d1.webp" alt="" loading="lazy"></a><div class="hc-top"><span class="pc-tag">Independent concept · Responsive web</span><h3 class="hc-t">Forma</h3></div><p class="hc-p">First-time visitors can’t tell what the price includes, what’s due now, or whether their place is confirmed.</p><p class="hc-ask">What would you do?</p><div class="qz-opts"><button type="button" class="qz-o" data-i="0"><span class="qz-l" aria-hidden="true">A</span><span>Instant booking with payment</span></button><button type="button" class="qz-o" data-i="1"><span class="qz-l" aria-hidden="true">B</span><span>A request with an estimated total and “€0 due now”</span></button><button type="button" class="qz-o" data-i="2"><span class="qz-l" aria-hidden="true">C</span><span>Just show the studio’s phone number</span></button></div><div class="qz-reveal" hidden><p class="qz-res"></p><p class="hc-out"><span><b>Sarina chose B.</b> Result: <b class="hc-big">13</b></span><a class="hc-go" href="#forma">Open the project →</a></p></div><span class="pc-stamp" aria-hidden="true"></span></article><article class="pc hc quiz" data-theme="ro" data-case="reorientation" data-answer="2"><a class="hc-img ph" href="#reorientation" tabindex="-1" aria-hidden="true"><img src="assets/reorientation/ro-reorient.webp" alt="" loading="lazy"></a><div class="hc-top"><span class="pc-tag">MSc thesis · Politecnico di Milano</span><h3 class="hc-t">Reorientation</h3></div><p class="hc-p">After a wrong turn the app recalculates the line, but the person is still lost: where am I, what changed, what’s next?</p><p class="hc-ask">What would you do?</p><div class="qz-opts"><button type="button" class="qz-o" data-i="0"><span class="qz-l" aria-hidden="true">A</span><span>Add help on top of the map</span></button><button type="button" class="qz-o" data-i="1"><span class="qz-l" aria-hidden="true">B</span><span>Simplify the map</span></button><button type="button" class="qz-o" data-i="2"><span class="qz-l" aria-hidden="true">C</span><span>Put the help inside the map</span></button></div><div class="qz-reveal" hidden><p class="qz-res"></p><p class="hc-out"><span><b>Sarina chose C.</b> Result: <b class="hc-big">3.0 → 4.6</b></span><a class="hc-go" href="#reorientation">Open the project →</a></p></div><span class="pc-stamp" aria-hidden="true"></span></article><article class="pc res hc-final" data-theme="end"><span class="pc-tag">Your result</span><b class="pc-num" data-final>4 projects</b><span class="pc-cap" data-final-cap>Play each one: read the problem, make the call, see what I chose and why.</span><p class="hc-cta"><a class="hc-btn" href="mailto:sarinsaedi@gmail.com">Email me</a><a class="hc-btn ghost" href="#about">About me</a></p></article>
+      </div>
+      <div class="pl-nav"><button type="button" class="pl-prev" aria-label="Previous card">←</button><span class="pl-hint"><span class="pl-count">1 / 5</span><span class="pl-how"> · drag, swipe or use ← →</span></span><button type="button" class="pl-next" aria-label="Next card">→</button></div>
+    </section>
+
+    <div class="stack" data-depth="full">
       <article class="card">
         <div class="card-text">
           <div class="card-meta"><span class="label">1 / 3</span><span class="label">Design approved · real business</span></div>
@@ -1263,7 +1295,7 @@ details.more > *:not(summary) { margin-top: 8px; }
     </div>
 
 
-    <section class="uni" aria-labelledby="uni-title">
+    <section class="uni" data-depth="full" aria-labelledby="uni-title">
       <div class="work-head">
         <h2 id="uni-title" class="rv">From <em class="s">university</em><sup>(1)</sup></h2>
         <p class="rv">Research and design work from my MSc in Digital &amp; Interaction Design at Politecnico di Milano.</p>
@@ -1325,6 +1357,19 @@ details.more > *:not(summary) { margin-top: 8px; }
       <div class="btns fade-in" style="--i:3"><a class="btn btn-dark magnet" href="#ro-video">Watch the prototype <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"></path></svg></a><span class="note" data-depth="full">A 100-second walkthrough: a wrong turn, the reorientation, and back on the route.</span></div>
     </header>
 
+    <section class="play play-ro" data-depth="quick" aria-label="Reorientation in brief">
+      <div class="pl-head"><span class="pl-tag"><i aria-hidden="true"></i>2-min tour · Reorientation</span><span class="pl-score" aria-live="polite">★ <b>0</b> / <i>0</i> matched</span></div>
+      <div class="pl-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="pl-stage" tabindex="0" aria-label="Reorientation in brief. Use the left and right arrow keys">
+        <article class="pc"><span class="pc-tag">The problem</span><p class="pc-big">After a wrong turn the app recalculates the line, but the person is still lost: where am I, what changed, what’s next?</p><p class="pc-hint"><span>Drag the card to play</span><i aria-hidden="true">→</i></p></article><article class="pc quiz" data-case="reorientation" data-answer="2"><span class="pc-tag">Your call</span><h3 class="pc-q">What would you do?</h3><div class="qz-opts"><button type="button" class="qz-o" data-i="0"><span class="qz-l" aria-hidden="true">A</span><span>Add help on top of the map</span></button><button type="button" class="qz-o" data-i="1"><span class="qz-l" aria-hidden="true">B</span><span>Simplify the map</span></button><button type="button" class="qz-o" data-i="2"><span class="qz-l" aria-hidden="true">C</span><span>Put the help inside the map</span></button></div><div class="qz-reveal" hidden><p class="qz-res"></p><p><b>Sarina chose:</b> Put the help inside the map.</p><p class="qz-why">In testing people kept checking the map anyway. Help on top of it became one more thing to read.</p></div><span class="pc-stamp" aria-hidden="true"></span></article><article class="pc res"><span class="pc-tag">Result</span><b class="pc-num">3.0 → 4.6</b><span class="pc-cap">confidence after a wrong turn · 5 adults, self-reported · not yet tested with the target group</span></article><article class="pc"><span class="pc-tag">Three decisions</span><ol class="dq-list">
+          <li><b class="dq-n">Where help lives</b><span class="dq-x"><s>Overlay on the map</s><s>More dialogue</s><s>Simplified mode</s></span><span class="dq-ok">Inside the map</span></li>
+          <li><b class="dq-n">After a wrong turn</b><span class="dq-x"><s>Silent rerouting</s><s>Text panel</s></span><span class="dq-ok">Reorientation State</span></li>
+          <li><b class="dq-n">How much help</b><span class="dq-x"><s>Same everywhere</s></span><span class="dq-ok">Staged levels</span></li>
+        </ol></article>
+      </div>
+      <div class="pl-nav"><button type="button" class="pl-prev" aria-label="Previous card">←</button><span class="pl-hint"><span class="pl-count">1 / 4</span><span class="pl-how"> · drag, swipe or use ← →</span></span><button type="button" class="pl-next" aria-label="Next card">→</button></div>
+    </section>
+
     <section class="glance fade-in" data-depth="full" style="--i:3" aria-label="At a glance"><div><p class="label">The person</p><p>A young person with an intellectual disability, walking with a mainstream map app. Rerouting fixes the line on the screen, not their sense of where they are.</p></div><div><p class="label">My role</p><p>Individual thesis: literature review, scenarios, two prototypes, three study phases, analysis, the framework and a preliminary designer guide.</p></div><div><p class="label">Key decision</p><p>Stop placing help on top of the map. Let the map itself show where you are, what changed and the next step: the Reorientation State.</p></div><div><p class="label">Evidence &amp; status</p><p>Exploratory study with 4 adolescents; baseline and final evaluation with 5 adults without known cognitive disabilities. Not yet validated with the target group.</p></div></section>
 <section class="metrics fade-in" data-depth="full" style="--i:4" aria-label="Key numbers"><div><b>3.0 → 4.6</b><span>average confidence in recovery, before and after support</span></div><div><b>4 + 5</b><span>participants across three study phases</span></div><div><b>2</b><span>prototype versions</span></div><p class="m-note">Self-reported ratings from a small sample. A direction to test, not a validation.</p></section>
     <section class="chain rv" data-depth="full" aria-labelledby="ro-chain-t">
@@ -1342,18 +1387,7 @@ details.more > *:not(summary) { margin-top: 8px; }
       </div>
       <figcaption class="cap-row"><span>Route check · Map reorientation · Back on the route</span><span>Prototype V2, screen-based. The walk to Biblioteca Bovisa is a test scenario.</span></figcaption>
     </figure>
-    <section class="play play-ro" data-depth="quick" aria-label="Reorientation in brief">
-      <div class="pl-head"><span class="pl-tag"><i aria-hidden="true"></i>2-min tour · Reorientation</span><span class="pl-score" aria-live="polite">★ <b>0</b> / <i>0</i> matched</span></div>
-      <div class="pl-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-      <div class="pl-stage" tabindex="0" aria-label="Reorientation in brief. Use the left and right arrow keys">
-        <article class="pc"><span class="pc-tag">The problem</span><p class="pc-big">After a wrong turn the app recalculates the line, but the person is still lost: where am I, what changed, what’s next?</p><p class="pc-hint"><span>Drag the card to play</span><i aria-hidden="true">→</i></p></article><article class="pc quiz" data-case="reorientation" data-answer="2"><span class="pc-tag">Your call</span><h3 class="pc-q">What would you do?</h3><div class="qz-opts"><button type="button" class="qz-o" data-i="0"><span class="qz-l" aria-hidden="true">A</span><span>Add help on top of the map</span></button><button type="button" class="qz-o" data-i="1"><span class="qz-l" aria-hidden="true">B</span><span>Simplify the map</span></button><button type="button" class="qz-o" data-i="2"><span class="qz-l" aria-hidden="true">C</span><span>Put the help inside the map</span></button></div><div class="qz-reveal" hidden><p class="qz-res"></p><p><b>Sarina chose:</b> Put the help inside the map.</p><p class="qz-why">In testing people kept checking the map anyway. Help on top of it became one more thing to read.</p></div><span class="pc-stamp" aria-hidden="true"></span></article><article class="pc res"><span class="pc-tag">Result</span><b class="pc-num">3.0 → 4.6</b><span class="pc-cap">confidence after a wrong turn · 5 adults, self-reported · not yet tested with the target group</span></article><article class="pc"><span class="pc-tag">Three decisions</span><ol class="dq-list">
-          <li><b class="dq-n">Where help lives</b><span class="dq-x"><s>Overlay on the map</s><s>More dialogue</s><s>Simplified mode</s></span><span class="dq-ok">Inside the map</span></li>
-          <li><b class="dq-n">After a wrong turn</b><span class="dq-x"><s>Silent rerouting</s><s>Text panel</s></span><span class="dq-ok">Reorientation State</span></li>
-          <li><b class="dq-n">How much help</b><span class="dq-x"><s>Same everywhere</s></span><span class="dq-ok">Staged levels</span></li>
-        </ol></article>
-      </div>
-      <div class="pl-nav"><button type="button" class="pl-prev" aria-label="Previous card">←</button><span class="pl-hint"><span class="pl-count">1 / 4</span><span class="pl-how"> · drag, swipe or use ← →</span></span><button type="button" class="pl-next" aria-label="Next card">→</button></div>
-    </section>
+    
 
 
 
@@ -1527,6 +1561,15 @@ details.more > *:not(summary) { margin-top: 8px; }
       </div>
     </header>
 
+    <section class="play play-fgc" data-depth="quick" aria-label="FGC Motors in brief">
+      <div class="pl-head"><span class="pl-tag"><i aria-hidden="true"></i>2-min tour · FGC Motors</span><span class="pl-score" aria-live="polite">★ <b>0</b> / <i>0</i> matched</span></div>
+      <div class="pl-bars" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="pl-stage" tabindex="0" aria-label="FGC Motors in brief. Use the left and right arrow keys">
+        <article class="pc"><span class="pc-tag">The problem</span><p class="pc-big">Customers find a car online, agree a visit on WhatsApp, and sometimes don’t show up. Nobody has time to run a website.</p><p class="pc-hint"><span>Drag the card to play</span><i aria-hidden="true">→</i></p></article><article class="pc quiz" data-case="fgc-motors" data-answer="1"><span class="pc-tag">Your call</span><h3 class="pc-q">What would you do?</h3><div class="qz-opts"><button type="button" class="qz-o" data-i="0"><span class="qz-l" aria-hidden="true">A</span><span>An online booking system</span></button><button type="button" class="qz-o" data-i="1"><span class="qz-l" aria-hidden="true">B</span><span>Keep WhatsApp, with a ready message for every car</span></button><button type="button" class="qz-o" data-i="2"><span class="qz-l" aria-hidden="true">C</span><span>A contact form on every car page</span></button></div><div class="qz-reveal" hidden><p class="qz-res"></p><p><b>Sarina chose:</b> Keep WhatsApp, with a ready message for every car.</p><p class="qz-why">Customers already arrange visits on WhatsApp, and the owner never asked for a booking system he’d have to run.</p></div><span class="pc-stamp" aria-hidden="true"></span></article><article class="pc res"><span class="pc-tag">Result</span><b class="pc-num">Approved</b><span class="pc-cap">by the owner after 2 design rounds · 8 issues fixed · build not started</span></article>
+      </div>
+      <div class="pl-nav"><button type="button" class="pl-prev" aria-label="Previous card">←</button><span class="pl-hint"><span class="pl-count">1 / 3</span><span class="pl-how"> · drag, swipe or use ← →</span></span><button type="button" class="pl-next" aria-label="Next card">→</button></div>
+    </section>
+
     <section class="glance fade-in" data-depth="full" style="--i:3" aria-label="At a glance"><div><p class="label">The people</p><p>A one-person dealer: customers find cars on AutoScout24, agree a visit on WhatsApp, and sometimes don’t show up. Nobody is available to maintain a website.</p></div><div><p class="label">My role</p><p>Self-initiated. Research, owner interview, service and UI design, visual system and responsive behaviour.</p></div><div><p class="label">Key decision</p><p>Keep WhatsApp as the path to a visit: every car leads to a short, editable message, instead of a booking system the owner never asked for.</p></div><div><p class="label">Evidence &amp; status</p><p>Owner interview, two design rounds, owner feedback. <b>Design approved by the owner; build not started.</b> Approved today: the AutoScout24 widget. Proposed next: a connected inventory.</p></div></section>
 <section class="metrics fade-in" data-depth="full" style="--i:4" aria-label="Key numbers"><div><b>3 weeks</b><span>from first research to owner approval</span></div><div><b>2</b><span>design rounds, reviewed by the owner</span></div><div><b>8</b><span>issues fixed between rounds</span></div><p class="m-note">Process evidence, not business results. The site hasn’t been built yet.</p></section>
 
@@ -1540,14 +1583,7 @@ details.more > *:not(summary) { margin-top: 8px; }
       </div>
       <figcaption class="cap-row"><span>Home on desktop · Car page and WhatsApp composer on mobile. Per-car pages belong to the <b>proposed</b> connected inventory; the approved version keeps the AutoScout24 widget.</span><span>Real FGC cars, photos and prices as listed on AutoScout24 (checked 20 Nov 2026). The site is in Italian and English; most screens here show Italian.</span></figcaption>
     </figure>
-    <section class="play play-fgc" data-depth="quick" aria-label="FGC Motors in brief">
-      <div class="pl-head"><span class="pl-tag"><i aria-hidden="true"></i>2-min tour · FGC Motors</span><span class="pl-score" aria-live="polite">★ <b>0</b> / <i>0</i> matched</span></div>
-      <div class="pl-bars" aria-hidden="true"><i></i><i></i><i></i></div>
-      <div class="pl-stage" tabindex="0" aria-label="FGC Motors in brief. Use the left and right arrow keys">
-        <article class="pc"><span class="pc-tag">The problem</span><p class="pc-big">Customers find a car online, agree a visit on WhatsApp, and sometimes don’t show up. Nobody has time to run a website.</p><p class="pc-hint"><span>Drag the card to play</span><i aria-hidden="true">→</i></p></article><article class="pc quiz" data-case="fgc-motors" data-answer="1"><span class="pc-tag">Your call</span><h3 class="pc-q">What would you do?</h3><div class="qz-opts"><button type="button" class="qz-o" data-i="0"><span class="qz-l" aria-hidden="true">A</span><span>An online booking system</span></button><button type="button" class="qz-o" data-i="1"><span class="qz-l" aria-hidden="true">B</span><span>Keep WhatsApp, with a ready message for every car</span></button><button type="button" class="qz-o" data-i="2"><span class="qz-l" aria-hidden="true">C</span><span>A contact form on every car page</span></button></div><div class="qz-reveal" hidden><p class="qz-res"></p><p><b>Sarina chose:</b> Keep WhatsApp, with a ready message for every car.</p><p class="qz-why">Customers already arrange visits on WhatsApp, and the owner never asked for a booking system he’d have to run.</p></div><span class="pc-stamp" aria-hidden="true"></span></article><article class="pc res"><span class="pc-tag">Result</span><b class="pc-num">Approved</b><span class="pc-cap">by the owner after 2 design rounds · 8 issues fixed · build not started</span></article>
-      </div>
-      <div class="pl-nav"><button type="button" class="pl-prev" aria-label="Previous card">←</button><span class="pl-hint"><span class="pl-count">1 / 3</span><span class="pl-how"> · drag, swipe or use ← →</span></span><button type="button" class="pl-next" aria-label="Next card">→</button></div>
-    </section>
+    
 
 
 
@@ -1869,6 +1905,15 @@ details.more > *:not(summary) { margin-top: 8px; }
       <div class="btns fade-in" style="--i:3"><a class="btn btn-dark magnet" href="prototypes/first-circle/" target="_blank" rel="noopener">View prototype <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg><span class="sr-only"> (opens in a new tab)</span></a><span class="note" data-depth="full">Try it: find an English-language activity, check the meeting point and save your plan.</span></div>
     </header>
 
+    <section class="play play-fc" data-depth="quick" aria-label="First Circle in brief">
+      <div class="pl-head"><span class="pl-tag"><i aria-hidden="true"></i>2-min tour · First Circle</span><span class="pl-score" aria-live="polite">★ <b>0</b> / <i>0</i> matched</span></div>
+      <div class="pl-bars" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="pl-stage" tabindex="0" aria-label="First Circle in brief. Use the left and right arrow keys">
+        <article class="pc"><span class="pc-tag">The problem</span><p class="pc-big">Newcomers to Milan can find an activity, but not where exactly to meet or who the host is.</p><p class="pc-hint"><span>Drag the card to play</span><i aria-hidden="true">→</i></p></article><article class="pc quiz" data-case="first-circle" data-answer="1"><span class="pc-tag">Your call</span><h3 class="pc-q">What would you do?</h3><div class="qz-opts"><button type="button" class="qz-o" data-i="0"><span class="qz-l" aria-hidden="true">A</span><span>A chat with the host before the day</span></button><button type="button" class="qz-o" data-i="1"><span class="qz-l" aria-hidden="true">B</span><span>An Arrival Guide: entrance, route and how to spot the host</span></button><button type="button" class="qz-o" data-i="2"><span class="qz-l" aria-hidden="true">C</span><span>More reminders and notifications</span></button></div><div class="qz-reveal" hidden><p class="qz-res"></p><p><b>Sarina chose:</b> An Arrival Guide: entrance, route and how to spot the host.</p><p class="qz-why">Finding the activity was easy. Getting from the gate to the right group was the part nobody covered.</p></div><span class="pc-stamp" aria-hidden="true"></span></article><article class="pc res"><span class="pc-tag">Result</span><b class="pc-num">3 of 3</b><span class="pc-cap">testers found the activity language · 2 problems found in testing, both fixed</span></article>
+      </div>
+      <div class="pl-nav"><button type="button" class="pl-prev" aria-label="Previous card">←</button><span class="pl-hint"><span class="pl-count">1 / 3</span><span class="pl-how"> · drag, swipe or use ← →</span></span><button type="button" class="pl-next" aria-label="Next card">→</button></div>
+    </section>
+
     <section class="glance fade-in" data-depth="full" style="--i:3" aria-label="At a glance"><div><p class="label">The person</p><p>Someone new to Milan can find local activities, but not what comes next: the language, whether they can come alone, where exactly to meet and who the host is.</p></div><div><p class="label">My role</p><p>Independent project: three interviews, flow, interface, design system and responsive behaviour; evaluated with the same three participants.</p></div><div><p class="label">Key decision</p><p>An Arrival Guide designed like wayfinding: entrance, route, checks on the way and a host you recognise by a green sign. <a href="#fc-arrival">See the Arrival Guide ↓</a></p></div><div><p class="label">Evidence &amp; status</p><p>Tested with 3 participants: 3 of 3 found the language; 1 of 3 missed the host cue and 1 of 3 read “Save” as registering. Both were changed. <a href="#fc-iteration">See what changed ↓</a></p></div></section>
 <section class="metrics fade-in" data-depth="full" style="--i:4" aria-label="Key numbers"><div><b>3</b><span>interviews</span></div><div><b>3</b><span>participants tested the prototype</span></div><div><b>2</b><span>problems found and fixed</span></div><p class="m-note">Process evidence, not business results.</p></section>
     <section class="chain rv" data-depth="full" aria-labelledby="fc-chain-t">
@@ -1886,14 +1931,7 @@ details.more > *:not(summary) { margin-top: 8px; }
       </div>
       <figcaption class="cap-row"><span>Discover · Activity details · Arrival guide</span><span>Activities, places and people are fictional; photos are AI-generated concept imagery.</span></figcaption>
     </figure>
-    <section class="play play-fc" data-depth="quick" aria-label="First Circle in brief">
-      <div class="pl-head"><span class="pl-tag"><i aria-hidden="true"></i>2-min tour · First Circle</span><span class="pl-score" aria-live="polite">★ <b>0</b> / <i>0</i> matched</span></div>
-      <div class="pl-bars" aria-hidden="true"><i></i><i></i><i></i></div>
-      <div class="pl-stage" tabindex="0" aria-label="First Circle in brief. Use the left and right arrow keys">
-        <article class="pc"><span class="pc-tag">The problem</span><p class="pc-big">Newcomers to Milan can find an activity, but not where exactly to meet or who the host is.</p><p class="pc-hint"><span>Drag the card to play</span><i aria-hidden="true">→</i></p></article><article class="pc quiz" data-case="first-circle" data-answer="1"><span class="pc-tag">Your call</span><h3 class="pc-q">What would you do?</h3><div class="qz-opts"><button type="button" class="qz-o" data-i="0"><span class="qz-l" aria-hidden="true">A</span><span>A chat with the host before the day</span></button><button type="button" class="qz-o" data-i="1"><span class="qz-l" aria-hidden="true">B</span><span>An Arrival Guide: entrance, route and how to spot the host</span></button><button type="button" class="qz-o" data-i="2"><span class="qz-l" aria-hidden="true">C</span><span>More reminders and notifications</span></button></div><div class="qz-reveal" hidden><p class="qz-res"></p><p><b>Sarina chose:</b> An Arrival Guide: entrance, route and how to spot the host.</p><p class="qz-why">Finding the activity was easy. Getting from the gate to the right group was the part nobody covered.</p></div><span class="pc-stamp" aria-hidden="true"></span></article><article class="pc res"><span class="pc-tag">Result</span><b class="pc-num">3 of 3</b><span class="pc-cap">testers found the activity language · 2 problems found in testing, both fixed</span></article>
-      </div>
-      <div class="pl-nav"><button type="button" class="pl-prev" aria-label="Previous card">←</button><span class="pl-hint"><span class="pl-count">1 / 3</span><span class="pl-how"> · drag, swipe or use ← →</span></span><button type="button" class="pl-next" aria-label="Next card">→</button></div>
-    </section>
+    
 
 
 
@@ -2244,6 +2282,15 @@ details.more > *:not(summary) { margin-top: 8px; }
       <div class="btns fade-in" style="--i:3"><a class="btn btn-dark magnet" href="prototypes/forma/" target="_blank" rel="noopener">View prototype <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg><span class="sr-only"> (opens in a new tab)</span></a><span class="note" data-depth="full">Try it: choose a workshop, request two places for a Saturday and check what is due now.</span></div>
     </header>
 
+    <section class="play play-fo" data-depth="quick" aria-label="Forma in brief">
+      <div class="pl-head"><span class="pl-tag"><i aria-hidden="true"></i>2-min tour · Forma</span><span class="pl-score" aria-live="polite">★ <b>0</b> / <i>0</i> matched</span></div>
+      <div class="pl-bars" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="pl-stage" tabindex="0" aria-label="Forma in brief. Use the left and right arrow keys">
+        <article class="pc"><span class="pc-tag">The problem</span><p class="pc-big">First-time visitors can’t tell what the price includes, what’s due now, or whether their place is confirmed.</p><p class="pc-hint"><span>Drag the card to play</span><i aria-hidden="true">→</i></p></article><article class="pc quiz" data-case="forma" data-answer="1"><span class="pc-tag">Your call</span><h3 class="pc-q">What would you do?</h3><div class="qz-opts"><button type="button" class="qz-o" data-i="0"><span class="qz-l" aria-hidden="true">A</span><span>Instant booking with payment</span></button><button type="button" class="qz-o" data-i="1"><span class="qz-l" aria-hidden="true">B</span><span>A request with an estimated total and “€0 due now”</span></button><button type="button" class="qz-o" data-i="2"><span class="qz-l" aria-hidden="true">C</span><span>Just show the studio’s phone number</span></button></div><div class="qz-reveal" hidden><p class="qz-res"></p><p><b>Sarina chose:</b> A request with an estimated total and “€0 due now”.</p><p class="qz-why">A small studio can’t show live availability, so the page shouldn’t promise a place it can’t confirm.</p></div><span class="pc-stamp" aria-hidden="true"></span></article><article class="pc res"><span class="pc-tag">Result</span><b class="pc-num">13</b><span class="pc-cap">review points, every path tested at three widths · not yet tested with visitors</span></article>
+      </div>
+      <div class="pl-nav"><button type="button" class="pl-prev" aria-label="Previous card">←</button><span class="pl-hint"><span class="pl-count">1 / 3</span><span class="pl-how"> · drag, swipe or use ← →</span></span><button type="button" class="pl-next" aria-label="Next card">→</button></div>
+    </section>
+
     <section class="glance fade-in" data-depth="full" style="--i:3" aria-label="At a glance"><div><p class="label">The person</p><p>A first-time visitor choosing a pottery workshop needs to know if it suits them, what the price includes, what is due now and whether their place is confirmed.</p></div><div><p class="label">My role</p><p>Independent concept: planning, flow, request model, visual system and responsive behaviour, then a 13-point review of the working prototype.</p></div><div><p class="label">Key decision</p><p>Treat a chosen session as a request, not an instant booking: an estimated total, “€0 due now” and a final screen that says the place isn’t confirmed yet.</p></div><div><p class="label">Evidence &amp; status</p><p>Interactive prototype covering all three workshops, plus send-failure and retry states. Not yet tested with visitors.</p></div></section>
 <section class="metrics fade-in" data-depth="full" style="--i:4" aria-label="Key numbers"><div><b>13</b><span>review points, every path tested</span></div><div><b>3</b><span>workshops working end to end</span></div><div><b>6</b><span>problem areas fixed</span></div><p class="m-note">Process evidence, not business results. Not yet tested with visitors.</p></section>
     <section class="chain rv" data-depth="full" aria-labelledby="fo-chain-t">
@@ -2261,14 +2308,7 @@ details.more > *:not(summary) { margin-top: 8px; }
       </div>
       <figcaption class="cap-row"><span>Workshop list on desktop · Workshop details and Review request on mobile</span><span>Forma is a fictional studio; prices, dates and contact details are sample content; photos are AI-generated.</span></figcaption>
     </figure>
-    <section class="play play-fo" data-depth="quick" aria-label="Forma in brief">
-      <div class="pl-head"><span class="pl-tag"><i aria-hidden="true"></i>2-min tour · Forma</span><span class="pl-score" aria-live="polite">★ <b>0</b> / <i>0</i> matched</span></div>
-      <div class="pl-bars" aria-hidden="true"><i></i><i></i><i></i></div>
-      <div class="pl-stage" tabindex="0" aria-label="Forma in brief. Use the left and right arrow keys">
-        <article class="pc"><span class="pc-tag">The problem</span><p class="pc-big">First-time visitors can’t tell what the price includes, what’s due now, or whether their place is confirmed.</p><p class="pc-hint"><span>Drag the card to play</span><i aria-hidden="true">→</i></p></article><article class="pc quiz" data-case="forma" data-answer="1"><span class="pc-tag">Your call</span><h3 class="pc-q">What would you do?</h3><div class="qz-opts"><button type="button" class="qz-o" data-i="0"><span class="qz-l" aria-hidden="true">A</span><span>Instant booking with payment</span></button><button type="button" class="qz-o" data-i="1"><span class="qz-l" aria-hidden="true">B</span><span>A request with an estimated total and “€0 due now”</span></button><button type="button" class="qz-o" data-i="2"><span class="qz-l" aria-hidden="true">C</span><span>Just show the studio’s phone number</span></button></div><div class="qz-reveal" hidden><p class="qz-res"></p><p><b>Sarina chose:</b> A request with an estimated total and “€0 due now”.</p><p class="qz-why">A small studio can’t show live availability, so the page shouldn’t promise a place it can’t confirm.</p></div><span class="pc-stamp" aria-hidden="true"></span></article><article class="pc res"><span class="pc-tag">Result</span><b class="pc-num">13</b><span class="pc-cap">review points, every path tested at three widths · not yet tested with visitors</span></article>
-      </div>
-      <div class="pl-nav"><button type="button" class="pl-prev" aria-label="Previous card">←</button><span class="pl-hint"><span class="pl-count">1 / 3</span><span class="pl-how"> · drag, swipe or use ← →</span></span><button type="button" class="pl-next" aria-label="Next card">→</button></div>
-    </section>
+    
 
 
 
@@ -2524,7 +2564,7 @@ details.more > *:not(summary) { margin-top: 8px; }
       </div>
     </div>
     <section class="play play-about" data-depth="quick" aria-label="About me in brief">
-      <div class="pl-head"><span class="pl-tag"><i aria-hidden="true"></i>2-min tour · About me</span><span class="pl-score" aria-live="polite">★ <b>0</b> / <i>0</i> matched</span></div>
+      <div class="pl-head"><span class="pl-tag"><i aria-hidden="true"></i>2-min tour · About me</span></div>
       <div class="pl-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
       <div class="pl-stage" tabindex="0" aria-label="About me in brief. Use the left and right arrow keys">
         <article class="pc"><span class="pc-tag">Where it started</span><b class="pc-num ink">6+ years</b><p class="pc-mid">in architecture and interiors, 2016–2023. On the larger projects I coordinated design, site and production teams of up to about 30 people.</p></article><article class="pc"><span class="pc-tag">What changed</span><p class="pc-big">Same aim, different place: making people’s experience better, now on a screen.</p><p class="pc-cap">UX/UI designer at Soor Design Studio from Dec 2022, then Milan.</p><p class="pc-hint"><span>Drag the card</span><i aria-hidden="true">→</i></p></article><article class="pc"><span class="pc-tag">What I brought with me</span><div class="bw"><div class="bw-h"><span>From my background, into digital</span><span>Where it shows</span></div><a class="bw-r" href="#fgc-motors"><span><b>Understanding the client first</b><i>Client meetings before design</i></span><span>FGC Motors: the owner interview ↗</span></a><a class="bw-r" href="#first-circle"><span><b>Wayfinding in buildings</b><i>How people move through a space</i></span><span>First Circle: the Arrival Guide ↗</span></a><a class="bw-r" href="#forma"><span><b>Following a project to handover</b><i>From first meeting to delivery</i></span><span>Forma: a 13-point review before calling it done ↗</span></a></div><p class="bw-note">And from site: bringing design, site and production teams to one decision.</p></article><article class="pc res"><span class="pc-tag">Where I am now</span><b class="pc-num">MSc ✓</b><span class="pc-cap">Digital &amp; Interaction Design, Politecnico di Milano, Oct 2026. Open to roles in Product, UX/UI and Interaction Design.</span></article>
@@ -2853,7 +2893,7 @@ details.more > *:not(summary) { margin-top: 8px; }
 {
   const S={}; const T=()=>Object.keys(S).length, M=()=>Object.values(S).filter(Boolean).length;
   const RM=matchMedia('(prefers-reduced-motion: reduce)');
-  function paint(bump){ document.querySelectorAll('.pl-score').forEach(e=>{ e.querySelector('b').textContent=M(); e.querySelector('i').textContent=T(); e.classList.toggle('on',T()>0); if(bump){ e.classList.add('bump'); setTimeout(()=>e.classList.remove('bump'),300);} }); }
+  function paint(bump){ document.querySelectorAll('[data-final]').forEach(e=>{ e.textContent=T()?('★ '+M()+' / '+T()):'4 projects'; }); document.querySelectorAll('[data-final-cap]').forEach(e=>{ if(T()) e.textContent=(M()===1?'decision':'decisions')+' matched. Each project has the full story: the research, the options and what changed after testing.'; }); document.querySelectorAll('.pl-score').forEach(e=>{ e.querySelector('b').textContent=M(); e.querySelector('i').textContent=T(); e.classList.toggle('on',T()>0); if(bump){ e.classList.add('bump'); setTimeout(()=>e.classList.remove('bump'),300);} }); }
   document.querySelectorAll('.play').forEach(pl=>{
     const st=pl.querySelector('.pl-stage'), cards=[...st.querySelectorAll('.pc')], bars=[...pl.querySelectorAll('.pl-bars i')];
     const cnt=pl.querySelector('.pl-count'), prev=pl.querySelector('.pl-prev'), next=pl.querySelector('.pl-next'); let i=0;
@@ -2864,7 +2904,7 @@ details.more > *:not(summary) { margin-top: 8px; }
         else { c.style.transform='translateY('+(a*18)+'px) scale('+(1-a*.05)+') rotate('+(d===0?0:(d%2?2.4:-2))+'deg)'; c.style.opacity=d>2?'0':'1'; }
         c.inert=d!==0; c.setAttribute('aria-hidden',d!==0?'true':'false'); });
       bars.forEach((b,k)=>b.classList.toggle('on',k<=i)); cnt.textContent=(i+1)+' / '+cards.length;
-      prev.disabled=i===0; next.disabled=i===cards.length-1; requestAnimationFrame(size); }
+      prev.disabled=i===0; next.disabled=i===cards.length-1; if(pl.classList.contains('play-home')&&cards[i].dataset.theme) pl.dataset.theme=cards[i].dataset.theme; requestAnimationFrame(size); }
     function go(n){ n=Math.max(0,Math.min(cards.length-1,n)); if(n===i){ lay(); return; } i=n; lay(); }
     prev.addEventListener('click',()=>go(i-1)); next.addEventListener('click',()=>{ next.classList.remove('pulse'); go(i+1); });
     st.addEventListener('keydown',e=>{ if(e.key==='ArrowRight'){ e.preventDefault(); go(i+1);} if(e.key==='ArrowLeft'){ e.preventDefault(); go(i-1);} });
@@ -2883,12 +2923,11 @@ details.more > *:not(summary) { margin-top: 8px; }
     for(let k=0;k<18;k++){ const s=document.createElement('span'); s.className='cf'; const ang=Math.random()*Math.PI*2, r=60+Math.random()*90;
       s.style.setProperty('--x',Math.cos(ang)*r+'px'); s.style.setProperty('--y',(Math.sin(ang)*r+40)+'px'); s.style.setProperty('--r',(Math.random()*540-270)+'deg');
       s.style.background=cols[k%cols.length]; card.appendChild(s); setTimeout(()=>s.remove(),1100); } }
-  document.addEventListener('click',e=>{ const o=e.target.closest('.pc .qz-o'); if(!o) return; const q=o.closest('.quiz'), box=q.querySelector('.qz-opts');
-    if(box.classList.contains('done')) return; const a=+q.dataset.answer, ok=a===+o.dataset.i; box.classList.add('done');
-    box.querySelectorAll('.qz-o').forEach(b=>{ b.disabled=true; if(+b.dataset.i===a) b.classList.add('ok'); }); if(!ok) o.classList.add('miss');
-    S[q.dataset.case]=ok; q.classList.add(ok?'match':'diff'); q.querySelector('.pc-stamp').textContent=ok?'Match!':'Different call';
-    const r=q.querySelector('.qz-reveal'); r.hidden=false; r.querySelector('.qz-res').textContent=ok?'You think alike.':'Different call. Here’s why.';
-    if(ok) burst(q); paint(true); const nx=q.closest('.play').querySelector('.pl-next'); nx.classList.remove('pulse'); void nx.offsetWidth; nx.classList.add('pulse'); });
+  function answer(cs,i,src){ if(cs in S) return; const qs=[...document.querySelectorAll('.quiz[data-case="'+cs+'"]')]; const a=+qs[0].dataset.answer, ok=a===i; S[cs]=ok;
+    qs.forEach(q=>{ const box=q.querySelector('.qz-opts'); box.classList.add('done'); box.querySelectorAll('.qz-o').forEach(b=>{ b.disabled=true; if(+b.dataset.i===a) b.classList.add('ok'); if(!ok && +b.dataset.i===i) b.classList.add('miss'); });
+      q.classList.add(ok?'match':'diff'); q.querySelector('.pc-stamp').textContent=ok?'Match!':'Different call'; const r=q.querySelector('.qz-reveal'); r.hidden=false; r.querySelector('.qz-res').textContent=ok?'You think alike.':'Different call. Here’s why.'; });
+    if(ok&&src) burst(src); paint(true); if(src){ const nx=src.closest('.play').querySelector('.pl-next'); nx.classList.remove('pulse'); void nx.offsetWidth; nx.classList.add('pulse'); } }
+  document.addEventListener('click',e=>{ const o=e.target.closest('.pc .qz-o'); if(!o||o.disabled) return; const q=o.closest('.quiz'); answer(q.dataset.case,+o.dataset.i,q); });
 }
 </script>
 
