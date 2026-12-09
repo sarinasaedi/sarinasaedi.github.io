@@ -153,6 +153,21 @@ em.s { font-family: var(--serif); font-style: italic; font-weight: 400; letter-s
 .work-head p { color: var(--muted); max-width: 46ch; font-size: 18px; }
 
 .stack { display: grid; gap: 28px; padding-bottom: clamp(64px, 8vw, 120px); }
+/* University section + Reorientation case */
+.uni { padding-bottom: clamp(64px, 8vw, 120px); }
+.uni .work-head { padding-top: 0; }
+.card.solo { position: relative; top: auto; }
+.panel.panel-ro { background: radial-gradient(120% 90% at 70% 10%, #2B3B5E 0%, #14203A 62%); }
+.ops { list-style: none; counter-reset: op; margin: 0; padding: 0; display: grid; gap: 8px; }
+.ops li { counter-increment: op; display: grid; grid-template-columns: 34px minmax(0, 1fr); column-gap: 14px; row-gap: 2px; padding: 16px 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; }
+.ops li::before { content: counter(op); grid-row: span 2; font-family: var(--mono); font-size: 12px; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--raise); color: var(--muted); }
+.ops b { font-weight: 500; font-size: 17px; }
+.ops span { color: var(--muted); font-size: 15px; line-height: 1.45; }
+.ro-video { display: grid; gap: 18px; padding-block: clamp(40px, 6vw, 80px) 0; }
+.rv-head h2 { font-size: clamp(30px, 4vw, 52px); line-height: 1; letter-spacing: -0.04em; margin-top: 10px; }
+.vid169 { aspect-ratio: 16 / 9; border-radius: var(--r); overflow: hidden; background: #14203A; }
+.vid169 video { display: block; width: 100%; height: 100%; object-fit: contain; }
+
 .card { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 92px); border-radius: 30px; background: var(--surface); border: 1px solid var(--line); overflow: hidden; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); min-height: min(640px, 78vh); transform-origin: 50% 0; box-shadow: 0 -20px 60px -40px rgba(0,0,0,.35); }
 .card + .card { top: calc(env(safe-area-inset-top, 0px) + 112px); }
 @media (max-width: 900px) { .card { grid-template-columns: minmax(0, 1fr); min-height: 0; } .card-media { order: -1; aspect-ratio: 4 / 3; min-height: 0; } }
@@ -213,6 +228,7 @@ em.s { font-family: var(--serif); font-style: italic; font-weight: 400; letter-s
 .back svg { width: 18px; height: 18px; transition: transform .3s var(--ease); }
 .back:hover svg { transform: translateX(-3px); }
 .case-hero h1 { font-size: clamp(60px, 13vw, 210px); line-height: .84; letter-spacing: -0.065em; }
+#ro-title { font-size: clamp(44px, 12.5vw, 200px); }
 .case-sub { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(24px, 5vw, 80px); align-items: start; }
 @media (max-width: 900px) { .case-sub { grid-template-columns: minmax(0, 1fr); } }
 .case-sub .tagline { font-size: clamp(26px, 3vw, 44px); line-height: 1.08; letter-spacing: -0.035em; }
@@ -971,7 +987,7 @@ details.more > *:not(summary) { margin-top: 8px; }
     <header class="hero">
       <div class="hero-top fade-in" style="--i:0">
         <span class="ht-role"><i aria-hidden="true"></i>Product &amp; Interaction Design</span>
-        <span class="ht-ver" title="More projects will be added soon">Portfolio v4.5 · in progress</span>
+        <span class="ht-ver" title="More projects will be added soon">Portfolio v5.0 · in progress</span>
       </div>
       <h1 id="home-title" tabindex="-1" class="lines">
         <span class="ln"><span style="--i:0">Designing <em class="s">clearer</em></span></span>
@@ -1080,6 +1096,32 @@ details.more > *:not(summary) { margin-top: 8px; }
       </article>
     </div>
 
+
+    <section class="uni" aria-labelledby="uni-title">
+      <div class="work-head">
+        <h2 id="uni-title" class="rv">From <em class="s">university</em><sup>(1)</sup></h2>
+        <p class="rv">Research and design work from my MSc in Digital &amp; Interaction Design at Politecnico di Milano.</p>
+      </div>
+      <article class="card solo">
+        <div class="card-text">
+          <div class="card-meta"><span class="label">MSc thesis</span><span class="label">Politecnico di Milano</span></div>
+          <h3>Re<em class="s">orientation</em></h3>
+          <p class="lede">Helping people who lose their way mid-route understand where they are, what changed and how to continue, inside the map they already use.</p>
+          <p class="cap"><span>Shows</span>Research through design: two prototypes, three study phases and a reframed problem</p>
+          <div class="tags"><span class="tag">Interaction Design</span><span class="tag">Cognitive Accessibility</span><span class="tag">Research</span></div>
+          <ol class="flow" aria-label="Moments"><li>Uncertainty</li><li>Reorientation</li><li>Continue</li></ol>
+          <a class="go" href="#reorientation"><span class="o"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>View case study</a>
+        </div>
+        <a class="card-media" href="#reorientation" data-cursor tabindex="-1" aria-hidden="true">
+          <div class="panel panel-fc panel-ro">
+            <img src="assets/reorientation/ro-check.webp" alt="" width="860" height="1864">
+            <img src="assets/reorientation/ro-reorient.webp" alt="" width="860" height="1864">
+            <img src="assets/reorientation/ro-back.webp" alt="" width="860" height="1864">
+          </div>
+        </a>
+      </article>
+    </section>
+
     <section class="contact" id="contact" aria-labelledby="contact-title">
       <h2 id="contact-title" class="rv">Let’s <em class="s">connect</em></h2>
       <div class="contact-row rv">
@@ -1090,6 +1132,184 @@ details.more > *:not(summary) { margin-top: 8px; }
         </div>
       </div>
     </section>
+  </div>
+</section>
+
+<!-- ======================= REORIENTATION (MSc thesis) ======================= -->
+<section data-view="reorientation" hidden aria-labelledby="ro-title">
+  <div class="wrap">
+    <header class="case-hero">
+      <a class="back" href="#work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>All work</a>
+      <h1 id="ro-title" tabindex="-1" class="lines"><span class="ln"><span>Re<em class="s">orientation</em></span></span></h1>
+      <div class="case-sub fade-in" style="--i:1">
+        <p class="tagline">When the app has recalculated, but you still don’t know where you are</p>
+        <div class="lead"><p class="scene">A teenager is walking to the library with a map app open. One wrong turn, and the blue line quietly jumps to a new route. The app has already recalculated; she hasn’t. Where is she now, what changed, and which way is next?</p><p>My MSc thesis at Politecnico di Milano asks how a mainstream map app could support people with intellectual disabilities in that moment, by helping them reorient through the map instead of covering it.</p></div>
+      </div>
+      <dl class="metas fade-in" style="--i:2">
+        <div><dt>Project type</dt><dd>MSc thesis · research through design</dd></div>
+        <div><dt>Role</dt><dd>Researcher &amp; Interaction Designer · individual thesis, supervised by Prof. Marco Ajovalasit</dd></div>
+        <div><dt>Timeline</dt><dd>Nov 2025 – Oct 2026</dd></div>
+        <div><dt>Platform</dt><dd>Mobile, map-based walking navigation</dd></div>
+        <div><dt>Research</dt><dd>4 adolescents with intellectual disabilities · 5 adults without known cognitive disabilities</dd></div>
+        <div><dt>Focus</dt><dd>Uncertainty, route deviation and recovery</dd></div>
+        <div><dt>Tools</dt><dd>Figma</dd></div>
+        <div><dt>Outcome</dt><dd>The Reorientation State: framework, prototype and a preliminary designer guide</dd></div>
+      </dl>
+      <div class="btns fade-in" style="--i:3"><a class="btn btn-dark magnet" href="#ro-video">Watch the prototype <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"></path></svg></a><span class="note">A 100-second walkthrough: a wrong turn, the reorientation, and back on the route.</span></div>
+    </header>
+
+    <section class="glance fade-in" style="--i:3" aria-label="At a glance"><div><p class="label">The person</p><p>A young person with an intellectual disability, walking with a mainstream map app. Rerouting fixes the line on the screen, not their sense of where they are.</p></div><div><p class="label">My role</p><p>Individual thesis: literature review, scenarios, two prototypes, three study phases, analysis, the framework and a preliminary designer guide.</p></div><div><p class="label">Key decision</p><p>Stop placing help on top of the map. Let the map itself show where you are, what changed and the next step: the Reorientation State.</p></div><div><p class="label">Evidence &amp; status</p><p>Exploratory study with 4 adolescents; baseline and final evaluation with 5 adults without known cognitive disabilities. Not yet validated with the target group.</p></div></section>
+<section class="metrics fade-in" style="--i:4" aria-label="Key numbers"><div><b>3.0 → 4.6</b><span>average confidence in recovery, before and after support</span></div><div><b>4 + 5</b><span>participants across three study phases</span></div><div><b>2</b><span>prototype versions</span></div><p class="m-note">Self-reported ratings from a small sample. A direction to test, not a validation.</p></section>
+    <section class="chain rv" aria-labelledby="ro-chain-t">
+      <div class="chain-head"><p class="label">How the project moved · about one year</p><h2 id="ro-chain-t">Every step started from <em class="s">what the last one taught me</em></h2></div>
+      <ol class="chain-list"><li><span class="cn">1 · Oct 2025</span><h3>Finding the question</h3><dl><dt>Why</dt><dd>To turn a broad interest in adaptive, accessible interfaces into one concrete moment.</dd><dt>What came out</dt><dd>Navigation, once the project was aligned with HINT Lab and its work with users with intellectual disabilities.</dd><dt>What it led to</dt><dd>A focus on uncertainty: the moments after a wrong turn or a route change.</dd></dl><button type="button" data-target="ro-problem">See the problem ↓</button></li><li><span class="cn">2 · Nov–Dec 2025</span><h3>Literature review</h3><dl><dt>Why</dt><dd>To see what assistive navigation already does.</dd><dt>What came out</dt><dd>Simplified instructions, landmarks, photos and prompting are well studied. What happens after rerouting is not.</dd><dt>What it led to</dt><dd>A first hypothesis: adaptive support in an overlay.</dd></dl><button type="button" data-target="ro-research">See the research ↓</button></li><li><span class="cn">3</span><h3>Prototype V1, exploratory study</h3><dl><dt>Why</dt><dd>To try the overlay with the people it was for.</dd><dt>What came out</dt><dd>Four adolescents kept checking the map. The overlay competed for attention; simple arrows worked better than text.</dd><dt>What it led to</dt><dd>A baseline study, to see what is general.</dd></dl><button type="button" data-target="ro-v1">See Prototype V1 ↓</button></li><li><span class="cn">4</span><h3>Baseline study</h3><dl><dt>Why</dt><dd>To separate interface problems from target-specific ones.</dd><dt>What came out</dt><dd>Five confident app users relied on the map too, and recovery had the highest workload.</dd><dt>What it led to</dt><dd>Reframing the problem.</dd></dl><button type="button" data-target="ro-baseline">See the baseline ↓</button></li><li><span class="cn">5</span><h3>Reframing, Prototype V2</h3><dl><dt>Why</dt><dd>Support was competing with the map instead of working through it.</dd><dt>What came out</dt><dd>The Reorientation State: five design operations and staged support levels, built into Prototype V2.</dd><dt>What it led to</dt><dd>A final formative evaluation.</dd></dl><button type="button" data-target="ro-state">See the framework ↓</button></li><li><span class="cn">6</span><h3>Final evaluation</h3><dl><dt>Why</dt><dd>To check clarity, confidence and control before any target-user study.</dd><dt>What came out</dt><dd>Average confidence in recovery rose from 3.0 to 4.6; perceived control stayed at 5 out of 5.</dd><dt>What’s next</dt><dd>Co-design and evaluation with users with intellectual disabilities, outdoors.</dd></dl><button type="button" data-target="ro-evaluation">See the evaluation ↓</button></li></ol>
+    </section>
+
+    <figure class="fig">
+      <div class="showcase fc rv-img">
+        <div class="panel panel-fc panel-ro">
+          <img src="assets/reorientation/ro-check.webp" alt="Route check: a calm notice that you are just off the path, 90 metres from the route" width="860" height="1864">
+          <img src="assets/reorientation/ro-reorient.webp" alt="Map reorientation: the map zooms out to show you, the main route, the destination and a highlighted path back" width="860" height="1864">
+          <img src="assets/reorientation/ro-back.webp" alt="Back on the route: a short confirmation, then normal navigation" width="860" height="1864">
+        </div>
+      </div>
+      <figcaption class="cap-row"><span>Route check · Map reorientation · Back on the route</span><span>Prototype V2, screen-based. The walk to Biblioteca Bovisa is a test scenario.</span></figcaption>
+    </figure>
+
+    <section class="ro-video rv" id="ro-video" aria-labelledby="ro-video-t">
+      <div class="rv-head"><p class="label">The prototype in 100 seconds</p><h2 id="ro-video-t">From a wrong turn back to <em class="s">the route</em></h2></div>
+      <div class="vid169"><video src="assets/reorientation/ro-flow.mp4" poster="assets/reorientation/ro-flow-poster.webp" controls muted playsinline preload="metadata" width="1280" height="720" aria-label="Walkthrough of Prototype V2: route overview, a decision point, leaving the route, route check, map reorientation, back on the route, arrival"></video></div>
+      <p class="note">Recorded from Prototype V2. Each step names the accessibility move behind it. No sound.</p>
+    </section>
+
+    <div class="case-body">
+      <nav class="toc" data-depth="full" aria-label="Reorientation sections">
+        <p class="label">Contents</p>
+        <button type="button" data-target="ro-problem"><span>1</span>The problem</button>
+        <button type="button" data-target="ro-research"><span>2</span>Research</button>
+        <button type="button" data-target="ro-v1"><span>3</span>Prototype V1</button>
+        <button type="button" data-target="ro-baseline"><span>4</span>Baseline study</button>
+        <button type="button" data-target="ro-state"><span>5</span>The Reorientation State</button>
+        <button type="button" data-target="ro-evaluation"><span>6</span>Final evaluation</button>
+        <button type="button" data-target="ro-outcome"><span>7</span>Outcome</button>
+      </nav>
+
+      <div class="chapters">
+        <div class="hl-note" data-depth="quick"><p><b>You’re viewing the highlights.</b> The problem, my role, the key decision and the outcome are above; the next part is how it ended.</p><button type="button" class="btn" data-mode-set="full">Read the full story · 10 min</button></div>
+
+        <section class="chapter" id="ro-problem" data-depth="full">
+          <div class="ch-head rv"><p class="label"><b>1</b>The problem</p><h2>Rerouting is not <em class="s">reorientation</em></h2></div>
+          <div class="prose rv">
+            <p>Map apps are good at recalculating a route. But a new line on the screen does not explain where you are, what changed, or how to continue with confidence and control.</p>
+            <p>For many people these apps are not only about efficiency; they are tools for travelling on their own. Prior work on accessible navigation has studied simplified instructions, prompting, landmarks, photographs and assistive tools. Much less is known about the moment after a deviation, inside the mainstream apps people already use.</p>
+          </div>
+          <div class="quote rv"><p class="label">Research question</p><q>How can mainstream navigation interfaces support users with intellectual disabilities during moments of uncertainty by helping them reorient through the map, without increasing cognitive load or reducing perceived control?</q></div>
+          <ol class="steps rv" aria-label="Three moments">
+            <li><span class="who"><span>Moment</span><span>1</span></span>Decision point</li>
+            <li><span class="who"><span>Moment</span><span>2</span></span>Recovery after a deviation</li>
+            <li><span class="who"><span>Moment</span><span>3</span></span>Arrival</li>
+          </ol>
+        </section>
+
+        <section class="chapter" id="ro-research" data-depth="full">
+          <div class="ch-head rv"><p class="label"><b>2</b>Research</p><h2>From a broad concern to <em class="s">one moment</em></h2></div>
+          <div class="prose rv">
+            <p>The project began as a broad interest in cognitive accessibility in adaptive interfaces: predictability, low cognitive load, trust and user control. Aligning it with HINT Lab, and its work with users with intellectual disabilities, made it concrete: walking navigation.</p>
+            <p>I followed a research-through-design process. Each prototype was a question, and each study changed the next one. The chart below shows how the scope narrowed, each time because of evidence rather than preference.</p>
+          </div>
+          <figure class="fig rv"><div class="pan" tabindex="0" role="region" aria-label="Project evolution"><img src="assets/reorientation/ro-evolution.webp" alt="Project evolution: broad framing, target group, hypothesis, turning point, contribution and evaluation" width="1486" height="1035" loading="lazy"></div><figcaption><b>How the project narrowed.</b> From adaptive interfaces in general to map-centred reorientation. <a href="assets/reorientation/ro-evolution.webp" target="_blank" rel="noopener">Open full size ↗</a></figcaption></figure>
+        </section>
+
+        <section class="chapter" id="ro-v1" data-depth="full">
+          <div class="ch-head rv"><p class="label"><b>3</b>Prototype V1</p><h2>An overlay that <em class="s">competed</em> with the map</h2></div>
+          <div class="prose rv">
+            <p>My first hypothesis was adaptive help placed over a familiar, Google Maps-like view: a bottom sheet with simple messages, directional cues and action options at the decision point, during recovery and on arrival.</p>
+            <p>I tested it with four adolescents aged 15–16 with intellectual disabilities, indoors and on screen, with educators present to support communication. It was an exploratory study, not a validation.</p>
+          </div>
+          <figure class="fig rv"><div class="pan" tabindex="0" role="region" aria-label="Prototype V1 screens"><img src="assets/reorientation/ro-v1.webp" alt="Prototype V1: decision-point and recovery overlay sequences on a map view" width="1424" height="2029" loading="lazy"></div><figcaption><b>Prototype V1.</b> Decision-point and recovery sequences, with the help in a bottom-sheet overlay. <a href="assets/reorientation/ro-v1.webp" target="_blank" rel="noopener">Open full size ↗</a></figcaption></figure>
+          <div class="cols3">
+            <div class="tile rv"><span class="n">1</span><p class="label">Observed</p><h3>The map stayed the main reference</h3><p>Participants often kept relying on the map, checked the overlay against it, or ignored the overlay when the map already seemed enough.</p></div>
+            <div class="tile rv"><span class="n">2</span><p class="label">Observed</p><h3>The overlay became one more thing to read</h3><p>Instead of simplifying the situation, it sometimes added an element that had to be interpreted and compared with the map.</p></div>
+            <div class="tile rv"><span class="n">3</span><p class="label">Observed</p><h3>Arrows worked better than words</h3><p>Simple directional cues looked more promising than longer explanatory text.</p></div>
+          </div>
+        </section>
+
+        <section class="chapter" id="ro-baseline" data-depth="full">
+          <div class="ch-head rv"><p class="label"><b>4</b>Baseline study</p><h2>Not only a <em class="s">target-group</em> problem</h2></div>
+          <div class="prose rv">
+            <p>To see which difficulties were general and which might be more critical for people with intellectual disabilities, I ran the same three scenarios with five adults aged 22–29 without known cognitive disabilities, all regular Google Maps users. After each scenario they completed the NASA-TLX workload questionnaire.</p>
+            <p>Even these confident users wanted to keep the map visible, zoom out, check the route and stay in control. Recovery produced the highest workload of the three moments.</p>
+          </div>
+          <figure class="fig rv"><div class="pan" tabindex="0" role="region" aria-label="NASA-TLX by scenario"><img src="assets/reorientation/ro-tlx.webp" alt="Bar chart of weighted NASA-TLX: decision point 21.00, recovery 35.73, arrival 9.13" width="1486" height="1038" loading="lazy"></div><figcaption><b>Recovery was the hardest moment.</b> Mean weighted NASA-TLX: decision point 21.00, recovery 35.73, arrival 9.13. Descriptive only, five participants. <a href="assets/reorientation/ro-tlx.webp" target="_blank" rel="noopener">Open full size ↗</a></figcaption></figure>
+        </section>
+
+        <section class="chapter" id="ro-state" data-depth="full">
+          <div class="ch-head rv"><p class="label"><b>5</b>The Reorientation State</p><h2>Show first. Support gently. <em class="s">Step back.</em></h2></div>
+          <div class="quote rv"><p class="label">Reframed question</p><q>How can support help users reorient during uncertainty without covering the map, creating attention competition, or reducing perceived control?</q></div>
+          <figure class="fig rv"><div class="pan" tabindex="0" role="region" aria-label="Design reframing"><img src="assets/reorientation/ro-reframe.webp" alt="Design reframing from Prototype V1 overlay-based support to Prototype V2 map-centred reorientation support" width="1486" height="1110" loading="lazy"></div><figcaption><b>From overlay to reorientation.</b> And the order of information during uncertainty: current position, changed route, next action. <a href="assets/reorientation/ro-reframe.webp" target="_blank" rel="noopener">Open full size ↗</a></figcaption></figure>
+          <div class="prose rv">
+            <p>The Reorientation State is a temporary state between a navigation problem and the next action. Instead of jumping from route change to instruction, the interface first helps the person rebuild their orientation, then steps back.</p>
+          </div>
+          <ol class="ops rv" aria-label="Five design operations">
+            <li><b>Stabilize the orientation field</b><span>No sudden changes while the person is trying to understand the map.</span></li>
+            <li><b>Anchor the current position</b><span>Make “where I am now” readable before anything else.</span></li>
+            <li><b>Reveal what changed</b><span>Show only the change, not the whole route again.</span></li>
+            <li><b>Narrow the next action</b><span>One next step, linked to the map.</span></li>
+            <li><b>Escalate support only when needed</b><span>Start light; add more only if lighter support isn’t enough.</span></li>
+          </ol>
+          <figure class="fig rv"><div class="pan" tabindex="0" role="region" aria-label="Support levels"><img src="assets/reorientation/ro-levels.webp" alt="Staged support levels from normal navigation to external support" width="1347" height="1057" loading="lazy"></div><figcaption><b>Support in proportion.</b> Five levels, from normal navigation to asking someone for help. Levels 3 and 4 are specified, not built. <a href="assets/reorientation/ro-levels.webp" target="_blank" rel="noopener">Open full size ↗</a></figcaption></figure>
+          <figure class="fig rv"><div class="pan" tabindex="0" role="region" aria-label="Visual route language"><img src="assets/reorientation/ro-visual.webp" alt="Visual route language: path walked, main route, drift from the route, highlighted path back, state colours, type scale and location markers" width="1427" height="1544" loading="lazy"></div><figcaption><b>Meaning is never carried by colour alone.</b> Each state also has its own line rhythm, a label or a change of map scale. <a href="assets/reorientation/ro-visual.webp" target="_blank" rel="noopener">Open full size ↗</a></figcaption></figure>
+        </section>
+
+        <section class="chapter" id="ro-evaluation" data-depth="full">
+          <div class="ch-head rv"><p class="label"><b>6</b>Final evaluation</p><h2>Recovery was where support <em class="s">mattered</em></h2></div>
+          <div class="prose rv">
+            <p>I evaluated Prototype V2 with the same five baseline participants: three scenario tasks with think-aloud, ratings after each task and a short interview. They were reminded that the prototype was being tested, not them.</p>
+          </div>
+          <div class="evals js-in">
+            <div class="eval"><h3>Decision point</h3><p>Clear and in control, but confident users didn’t always need it.</p><div class="meter" role="img" aria-label="Clarity 4.6 out of 5, helpfulness 3.8"><div class="bar"><i style="--v:92%"></i></div><b>Clarity 4.6 · helpfulness 3.8</b></div></div>
+            <div class="eval"><h3>Recovery</h3><p>Confidence rose for every participant after reorientation.</p><div class="meter" role="img" aria-label="Confidence from 3.0 to 4.6 out of 5"><div class="bar"><i style="--v:92%"></i></div><b>Confidence 3.0 → 4.6</b></div></div>
+            <div class="eval"><h3>Arrival</h3><p>Everyone read it correctly; a light confirmation was enough.</p><div class="meter" role="img" aria-label="Clarity 5 out of 5"><div class="bar"><i style="--v:100%"></i></div><b>Clarity 5.0</b></div></div>
+            <div class="eval"><h3>Control</h3><p>Every participant gave the maximum control rating in every scenario.</p><div class="meter" role="img" aria-label="Perceived control 5 out of 5"><div class="bar"><i style="--v:100%"></i></div><b>Control 5.0</b></div></div>
+          </div>
+          <figure class="fig rv"><div class="pan" tabindex="0" role="region" aria-label="Recovery confidence"><img src="assets/reorientation/ro-conf.webp" alt="Bar chart of each participant’s confidence before and after reorientation support in the recovery scenario" width="1486" height="775" loading="lazy"></div><figcaption><b>Recovery confidence, per participant.</b> Before support and after reorientation, on a 1–5 scale. Descriptive, within-session, five participants. <a href="assets/reorientation/ro-conf.webp" target="_blank" rel="noopener">Open full size ↗</a></figcaption></figure>
+          <div class="box rv">
+            <h3 class="h3">What participants asked for</h3>
+            <ol>
+              <li>Explain briefly why the support appeared.</li>
+              <li>One visually primary next action.</li>
+              <li>Keep map-centred support as the default, overlays as fallback.</li>
+              <li>Optional environmental anchors: street names, entrances, landmarks.</li>
+              <li>A shorter recovery path for confident users.</li>
+            </ol>
+          </div>
+        </section>
+
+        <section class="chapter" id="ro-outcome">
+          <div class="ch-head rv"><p class="label"><b>7</b>Outcome</p><h2>A framework to test, not a <em class="s">finished</em> product</h2></div>
+          <div class="wdw rv"><p class="label">What didn’t work at first</p><p>I started by adding help on top of the map. People kept checking the map anyway, so the help became one more thing to read. The thesis changed direction: support had to work through the map, not over it.</p></div>
+          <div class="prose rv">
+            <p>The thesis reframes navigation recovery from technical rerouting to reorientation, and proposes the Reorientation State: five design operations, staged support levels, a visual route language and a working prototype, with a preliminary guide for designers.</p>
+            <p>The final evaluation gives preliminary evidence of clarity, confidence and control among five people without known cognitive disabilities. It does not validate accessibility for people with intellectual disabilities; that needs co-design and testing with them.</p>
+          </div>
+          <div class="box rv">
+            <h3 class="h3">What I would do next</h3>
+            <ol>
+              <li>A supported co-design and evaluation cycle with users with intellectual disabilities, with accessible consent materials.</li>
+              <li>Supervised real-world walks, measuring decision time, wrong turns, requests for help and recovery time.</li>
+              <li>Testing when support should appear, letting people set or turn off support levels, and keeping location data private.</li>
+            </ol>
+          </div>
+          <div class="reflect rv"><p class="label">Reflection</p><p>This thesis brought my two backgrounds together: how people find their way through a space, which I thought about as an architect, and interaction design. The biggest lesson was to let evidence change the question. The overlay I started with turned out to be part of the problem, not the answer.</p></div>
+        </section>
+      </div>
+    </div>
+
+    <a class="nextcard rv" href="#fgc-motors">
+      <div class="t"><span class="label">Next project</span><b>FGC Motors <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></b></div>
+      <div class="m"><div class="panel panel-fgc"><img class="desk" src="assets/fgc-motors/fgc-d-home.webp" alt="" width="1800" height="1125" loading="lazy"></div></div>
+    </a>
+    <div style="height: 48px"></div>
   </div>
 </section>
 
@@ -1117,7 +1337,7 @@ details.more > *:not(summary) { margin-top: 8px; }
       </div>
     </header>
 
-    <section class="glance fade-in" style="--i:3" aria-label="At a glance"><div><p class="label">The people</p><p>A one-person dealer: customers find cars on AutoScout24, agree a visit on WhatsApp, and sometimes don’t show up. Nobody is available to maintain a website.</p></div><div><p class="label">My role</p><p>Self-initiated. Research, owner interview, service and UI design, visual system, Figma library and responsive behaviour.</p></div><div><p class="label">Key decision</p><p>Keep WhatsApp as the path to a visit: every car leads to a short, editable message, instead of a booking system the owner never asked for.</p></div><div><p class="label">Evidence &amp; status</p><p>Owner interview, two design rounds, owner feedback. <b>Design approved by the owner; build not started.</b> Approved today: the AutoScout24 widget. Proposed next: a connected inventory.</p></div></section>
+    <section class="glance fade-in" style="--i:3" aria-label="At a glance"><div><p class="label">The people</p><p>A one-person dealer: customers find cars on AutoScout24, agree a visit on WhatsApp, and sometimes don’t show up. Nobody is available to maintain a website.</p></div><div><p class="label">My role</p><p>Self-initiated. Research, owner interview, service and UI design, visual system and responsive behaviour.</p></div><div><p class="label">Key decision</p><p>Keep WhatsApp as the path to a visit: every car leads to a short, editable message, instead of a booking system the owner never asked for.</p></div><div><p class="label">Evidence &amp; status</p><p>Owner interview, two design rounds, owner feedback. <b>Design approved by the owner; build not started.</b> Approved today: the AutoScout24 widget. Proposed next: a connected inventory.</p></div></section>
 <section class="metrics fade-in" style="--i:4" aria-label="Key numbers"><div><b>3 weeks</b><span>from first research to owner approval</span></div><div><b>2</b><span>design rounds, reviewed by the owner</span></div><div><b>8</b><span>issues fixed between rounds</span></div><p class="m-note">Process evidence, not business results. The site hasn’t been built yet.</p></section>
 
     <figure class="fig">
@@ -1296,40 +1516,15 @@ details.more > *:not(summary) { margin-top: 8px; }
           <div class="prose rv">
             <p>Every FGC listing photo is shot in the same room: a cream wall, a red wave and an odometer painted on the wall. The brand was already in every photo, so the site reuses those colours, curves and instruments instead of inventing a new look.</p>
             <ul>
-              <li><strong>Type:</strong> Archivo for headings and text; JetBrains Mono for car data, like the numbers on a spec sheet.</li>
+              <li><strong>Type:</strong> Archivo Expanded for headings, echoing the MOTORS lettering in the logo; JetBrains Mono for car data.</li>
               <li><strong>Colour:</strong> asphalt, wall cream and one red, used only for actions and status. Contrast measured for each pair.</li>
               <li><strong>Motifs:</strong> the opening-hours gauge comes from the logo and the wall; the red wave is used once per page, as the only dark-to-light transition.</li>
             </ul>
           </div>
-          <h3 class="h3 rv">Bringing in the brand red without losing contrast</h3>
-          <div class="prose rv">
-            <p>The current site passes contrast because it uses only black, white and grey (every text pair I measured is 7.2:1 or higher). The redesign brings in the red from the studio wall, and that red is too dark for text on a dark background: 3.4:1, below the 4.5:1 small text needs.</p>
-            <ul>
-              <li><strong>Text red:</strong> a brighter #FF5B52 for links, labels and small text on dark (6.2:1).</li>
-              <li><strong>Brand red</strong> #C8232C stays for buttons and status, always with white text (5.6:1).</li>
-              <li><strong>On the cream wall,</strong> a darker #B81F27 (5.3:1).</li>
-              <li>After reviewing the first version, small text got lighter, with a 12 px minimum (the current footer uses 10.7 px).</li>
-            </ul>
-          </div>
-          <h3 class="h3 rv">Design system in Figma</h3>
-          <div class="prose rv">
-            <p>After the owner approved the design, I rebuilt Studio Rosso as a small Figma library, so the site can be built and extended without guesswork. Tokens use the same names as the site’s CSS, so designer and developer talk about the same thing.</p>
-            <ul>
-              <li><strong>Tokens in two layers:</strong> 21 primitive colours (ink, chalk, red…) and 39 semantic tokens for backgrounds, text, borders, icons and status that point to them. Change a primitive and every component follows.</li>
-              <li><strong>Type that knows the screen:</strong> 24 text styles bound to type variables with a Desktop and a Mobile mode. Switching a frame to Mobile turns the 92 px headline into 40 px, the same range the site uses.</li>
-              <li><strong>Components with real states:</strong> 14 components and 7 icons, built with variants and auto layout. Hover and the 2 px focus ring come from the site’s CSS; there is no pressed state because the site has none. Each row of the Scheda trasparenza has four states (Declared, To confirm, On request, Info), so a fact missing from the listing shows as “Su richiesta” instead of being made up.</li>
-              <li><strong>Checked in use:</strong> an inventory page and a mobile home screen assembled only from library instances.</li>
-            </ul>
-          </div>
-          <figure class="fig rv">
-            <div class="pan" tabindex="0" role="region" aria-label="FGC Figma library board"><img src="assets/fgc-motors/fgc-ds-board.webp" alt="Figma library board: token counts, semantic colours with their primitives, text styles, buttons and chips in default, hover and focus states, pills, language switch, opening status, three car card states, the Scheda trasparenza with its four row states, opening gauge, service tile, odometer and mobile action bar" width="1400" height="3019" loading="lazy" style="min-width: 760px"></div>
-            <figcaption>The library board in Figma: every colour, size and spacing in these components is bound to a token.</figcaption>
-          </figure>
-          <div class="btns rv"><a class="btn magnet" href="https://www.figma.com/design/LoY7LofOlJZMhDNvo7V4rr/FGC-Motors-%E2%80%94-Design-System?node-id=21-3" target="_blank" rel="noopener">Open the Figma file <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg><span class="sr-only"> (opens in a new tab)</span></a></div>
-          <details class="more rv"><summary>Show the library in use</summary>
-          <figure class="fig">
-            <div class="stage fgc cd-fig"><img class="dsk" src="assets/fgc-motors/fgc-ds-inventory.webp" alt="Inventory page built from library instances: filters, three car cards and the red search band" width="1800" height="1468" loading="lazy"><img class="shot ph-s" src="assets/fgc-motors/fgc-ds-mobile.webp" alt="Mobile home screen built from library instances, with the Mobile type mode" width="780" height="1688" loading="lazy"></div>
-            <figcaption>Both screens use only library instances. The mobile frame uses the Mobile type mode, so the headline drops to 40 px on its own.</figcaption>
+          <details class="more rv"><summary>Show the visual system board</summary>
+<figure class="fig">
+            <div class="pan" tabindex="0" role="region" aria-label="Studio Rosso visual system"><img src="assets/fgc-motors/fgc-sistema.webp" alt="Visual system board: colour swatches with contrast ratios, Archivo Expanded and JetBrains Mono, gauge and wave motifs, buttons, garage status, odometer, transparency sheet and car labels" width="1400" height="1700" loading="lazy" style="min-width: 760px"></div>
+            <figcaption>System board from the design canvas (Italian).</figcaption>
           </figure>
           </details>
           <div class="mo rv">
@@ -2148,7 +2343,7 @@ details.more > *:not(summary) { margin-top: 8px; }
       <div class="b5 filled rv"><header class="bh"><p class="label">Education</p><h2>Studies</h2></header>
         <div class="bc">
         <ul class="ed">
-          <li><b>MSc Digital &amp; Interaction Design</b><span>Politecnico di Milano · Sep 2023 – Oct 2026 · extra credits: Green Technologies Ambassador Program</span></li>
+          <li><b>MSc Digital &amp; Interaction Design</b><span>Politecnico di Milano · Sep 2023 – Oct 2026 · thesis: <a href="#reorientation">Reorientation</a> · extra credits: Green Technologies Ambassador Program</span></li>
           <li><b>Bachelor’s in Architecture</b><span>Azad University of Tehran</span></li>
         </ul>
         </div>
@@ -2185,7 +2380,7 @@ details.more > *:not(summary) { margin-top: 8px; }
   <footer class="foot">
     <span>© 2026 Sarina Saedi · Product &amp; Interaction Design · <a href="mailto:sarinsaedi@gmail.com">Email</a> · <a href="https://www.linkedin.com/in/sarinasaedi" target="_blank" rel="noopener">LinkedIn</a></span>
     <span class="clock">Milan <span class="js-clock">CET</span></span>
-    <span class="ver">Portfolio v4.5 · in progress. More projects will be added soon.</span>
+    <span class="ver">Portfolio v5.0 · in progress. More projects will be added soon.</span>
   </footer>
 </div>
 
@@ -2194,7 +2389,7 @@ details.more > *:not(summary) { margin-top: 8px; }
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   var views = Array.prototype.slice.call(document.querySelectorAll('[data-view]'));
-  var titles = { home: 'Sarina Saedi Portfolio', 'fgc-motors': 'FGC Motors · Sarina Saedi', 'first-circle': 'First Circle · Sarina Saedi', forma: 'Forma · Sarina Saedi', about: 'About · Sarina Saedi' };
+  var titles = { home: 'Sarina Saedi Portfolio', 'fgc-motors': 'FGC Motors · Sarina Saedi', 'first-circle': 'First Circle · Sarina Saedi', forma: 'Forma · Sarina Saedi', reorientation: 'Reorientation · Sarina Saedi', about: 'About · Sarina Saedi' };
   var current = null;
   var progress = document.getElementById('progress');
 
@@ -2204,7 +2399,7 @@ details.more > *:not(summary) { margin-top: 8px; }
   function setNav(name, hash) {
     document.querySelectorAll('[data-nav]').forEach(function (a) {
       var k = a.getAttribute('data-nav');
-      var on = name === 'home' ? (hash === k && k !== 'home') : (k === name || (k === 'work' && (name === 'forma' || name === 'first-circle' || name === 'fgc-motors')));
+      var on = name === 'home' ? (hash === k && k !== 'home') : (k === name || (k === 'work' && (name === 'forma' || name === 'first-circle' || name === 'fgc-motors' || name === 'reorientation')));
       if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
   }
@@ -2400,9 +2595,9 @@ details.more > *:not(summary) { margin-top: 8px; }
   btn.addEventListener('click',open);
   gate.addEventListener('keydown',function(e){ if(e.key==='Escape'){ if(!chosen) setMode('full'); chosen=true; close(); } if(e.key==='Tab'){ var f=gate.querySelectorAll('.gate-opt'); if(e.shiftKey&&document.activeElement===f[0]){e.preventDefault();f[f.length-1].focus();} else if(!e.shiftKey&&document.activeElement===f[f.length-1]){e.preventDefault();f[0].focus();} } });
   // projects seen (a small progress signal)
-  var P={'fgc-motors':'FGC Motors','first-circle':'First Circle','forma':'Forma'};
+  var P={'fgc-motors':'FGC Motors','first-circle':'First Circle','forma':'Forma','reorientation':'Reorientation'};
   function seen(){ var a=[]; try{a=JSON.parse(get('ss-seen')||'[]')}catch(e){} return a; }
-  function track(){ var h=location.hash.slice(1); var a=seen(); if(P[h]&&a.indexOf(h)<0){a.push(h);put('ss-seen',JSON.stringify(a));} var n=a.filter(function(k){return P[k]}).length; if(n>0){ seenEl.hidden=false; seenEl.innerHTML=n===3?'<b>3 of 3</b> projects viewed. Thanks for looking around.':'<b>'+n+' of 3</b> projects viewed'; } }
+  function track(){ var h=location.hash.slice(1); var a=seen(); if(P[h]&&a.indexOf(h)<0){a.push(h);put('ss-seen',JSON.stringify(a));} var n=a.filter(function(k){return P[k]}).length; if(n>0){ seenEl.hidden=false; var T=Object.keys(P).length; seenEl.innerHTML=n===T?'<b>'+T+' of '+T+'</b> projects viewed. Thanks for looking around.':'<b>'+n+' of '+T+'</b> projects viewed'; } }
   window.addEventListener('hashchange',track); track();
   /* every visit and every refresh starts at the top, on the time choice */
   try{ if('scrollRestoration' in history) history.scrollRestoration='manual'; }catch(e){}
