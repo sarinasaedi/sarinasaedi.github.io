@@ -1311,20 +1311,21 @@ details.more > *:not(summary) { margin-top: 8px; }
               <li>After reviewing the first version, small text got lighter, with a 12 px minimum (the current footer uses 10.7 px).</li>
             </ul>
           </div>
-          <h3 class="h3 rv">From prototype to a Figma library</h3>
+          <h3 class="h3 rv">Design system in Figma</h3>
           <div class="prose rv">
             <p>After the owner approved the design, I rebuilt Studio Rosso as a small Figma library, so the site can be built and extended without guesswork. Tokens use the same names as the site’s CSS, so designer and developer talk about the same thing.</p>
             <ul>
-              <li><strong>Tokens in two layers:</strong> 21 primitive colours (ink, chalk, red…) and 33 semantic tokens for backgrounds, text, borders, icons and status that point to them. Change a primitive and every component follows.</li>
-              <li><strong>Type that knows the screen:</strong> 19 text styles bound to type variables with a Desktop and a Mobile mode. Switching a frame to Mobile turns the 92 px headline into 40 px, the same range the site uses.</li>
-              <li><strong>Components with real states:</strong> 11 components and 7 icons, built with variants and auto layout. Hover and the 2 px focus ring come from the site’s CSS; there is no pressed state because the site has none.</li>
+              <li><strong>Tokens in two layers:</strong> 21 primitive colours (ink, chalk, red…) and 39 semantic tokens for backgrounds, text, borders, icons and status that point to them. Change a primitive and every component follows.</li>
+              <li><strong>Type that knows the screen:</strong> 24 text styles bound to type variables with a Desktop and a Mobile mode. Switching a frame to Mobile turns the 92 px headline into 40 px, the same range the site uses.</li>
+              <li><strong>Components with real states:</strong> 14 components and 7 icons, built with variants and auto layout. Hover and the 2 px focus ring come from the site’s CSS; there is no pressed state because the site has none. Each row of the Scheda trasparenza has four states (Declared, To confirm, On request, Info), so a fact missing from the listing shows as “Su richiesta” instead of being made up.</li>
               <li><strong>Checked in use:</strong> an inventory page and a mobile home screen assembled only from library instances.</li>
             </ul>
           </div>
           <figure class="fig rv">
-            <div class="pan" tabindex="0" role="region" aria-label="FGC Figma library board"><img src="assets/fgc-motors/fgc-ds-board.webp" alt="Figma library board: token counts, semantic colours with their primitives, text styles, buttons and chips in default, hover and focus states, pills, language switch, opening status, three car card states, opening gauge, service tile, odometer and mobile action bar" width="1400" height="2237" loading="lazy" style="min-width: 760px"></div>
+            <div class="pan" tabindex="0" role="region" aria-label="FGC Figma library board"><img src="assets/fgc-motors/fgc-ds-board.webp" alt="Figma library board: token counts, semantic colours with their primitives, text styles, buttons and chips in default, hover and focus states, pills, language switch, opening status, three car card states, the Scheda trasparenza with its four row states, opening gauge, service tile, odometer and mobile action bar" width="1400" height="3019" loading="lazy" style="min-width: 760px"></div>
             <figcaption>The library board in Figma: every colour, size and spacing in these components is bound to a token.</figcaption>
           </figure>
+          <div class="btns rv"><a class="btn magnet" href="https://www.figma.com/design/LoY7LofOlJZMhDNvo7V4rr/FGC-Motors-%E2%80%94-Design-System?node-id=21-3" target="_blank" rel="noopener">Open the Figma file <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg><span class="sr-only"> (opens in a new tab)</span></a></div>
           <details class="more rv"><summary>Show the library in use</summary>
           <figure class="fig">
             <div class="stage fgc cd-fig"><img class="dsk" src="assets/fgc-motors/fgc-ds-inventory.webp" alt="Inventory page built from library instances: filters, three car cards and the red search band" width="1800" height="1468" loading="lazy"><img class="shot ph-s" src="assets/fgc-motors/fgc-ds-mobile.webp" alt="Mobile home screen built from library instances, with the Mobile type mode" width="780" height="1688" loading="lazy"></div>
