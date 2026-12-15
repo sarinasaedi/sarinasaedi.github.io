@@ -10,6 +10,7 @@ Product and Interaction Designer based in Milan.
 index.html                 the portfolio (one page: home, case studies, about)
 assets/
   about/                   portrait
+  cv/                      downloadable CV (PDF)
   fgc-motors/              FGC Motors case study images
   first-circle/            First Circle case study images and flow video
   forma/                   Forma case study images

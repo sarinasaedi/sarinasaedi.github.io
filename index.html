@@ -1015,6 +1015,28 @@ details.more > *:not(summary) { margin-top: 8px; }
 @media (max-width: 330px) { .pillnav a { padding: 0 6px; font-size: 12.5px; } .modebtn { padding: 0 6px; } }
 
 /* ===== Hero: calmer top line, contact up front ===== */
+.hero-work { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.hero-work a { display: grid; gap: 8px; color: var(--ink); text-decoration: none; border-radius: 18px; }
+.hero-work a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.hw-i { display: block; position: relative; aspect-ratio: 16 / 8.2; overflow: hidden; border-radius: 18px; border: 1px solid var(--line); }
+.hw-i img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; transition: transform .6s var(--ease); }
+.hw-i.t-ph { display: flex; justify-content: center; gap: 5%; padding-top: 5%; }
+.hw-i.t-ph img { width: 30%; height: auto; align-self: flex-start; border-radius: 12px; box-shadow: 0 12px 26px -10px rgba(0,0,0,.6); }
+.hw-i.t-ph img:nth-child(2) { margin-top: 5%; }
+.hw-i.t-fc { background: radial-gradient(120% 90% at 70% 10%, #3A3D45 0%, #1B1C20 60%); }
+.hw-i.t-ro { background: radial-gradient(120% 90% at 70% 10%, #2B3B5E 0%, #14203A 62%); }
+.hero-work a:hover .hw-i img { transform: translateY(-4px); }
+.hw-t { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 15px; }
+.hw-t b { font-weight: 500; } .hw-t span { font: 400 12px/1.4 var(--mono); color: var(--muted); }
+.hero { position: relative; }
+@media (min-width: 901px) { .hero .pathcard { position: absolute; top: clamp(6px, 1.6vw, 26px); right: 0; width: 48%; padding: 0; pointer-events: none; } .hero .pathcard text { font-size: 16.5px; } .hero .pathcard text.k { font-size: 12.5px; } }
+@media (max-width: 900px) { .hero .pathcard text { font-size: 20px; } .hero .pathcard text.k { font-size: 15px; } .hero .pathcard text:last-child { transform: translateX(-34px); } .hero .pathcard text:nth-last-child(2) { transform: translateX(-34px); } }
+@media (max-width: 900px) { .hero-work { order: -1; } }
+@media (max-width: 520px) { .hw-t { display: grid; gap: 1px; } .hero-work { gap: 12px 10px; } .hw-t b { font-size: 14px; } .hw-t span { font-size: 11px; } }
+@media (prefers-reduced-motion: reduce) { .hw-i img { transition: none; } .hero-work a:hover .hw-i img { transform: none; } }
+.ds-q { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 32px; padding: 20px 0; margin-top: 20px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.ds-q + .ds-q { margin-top: 0; border-top: 0; }
+.ds-q p:not(.label) { margin-top: 6px; max-width: 56ch; }
 .ht-role, .ht-ver { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 12px; letter-spacing: .04em; color: var(--muted); }
 .ht-role { color: var(--ink); }
 .ht-role i { width: 7px; height: 7px; border-radius: 50%; background: #2FB463; }
@@ -1191,7 +1213,7 @@ details.more > *:not(summary) { margin-top: 8px; }
     <header class="hero">
       <div class="hero-top fade-in" style="--i:0">
         <span class="ht-role"><i aria-hidden="true"></i>Product &amp; Interaction Design</span>
-        <span class="ht-ver" title="More projects will be added soon">Portfolio v5.1 · in progress</span>
+        <span class="ht-ver">Portfolio v5.2</span>
       </div>
       <h1 id="home-title" tabindex="-1" class="lines">
         <span class="ln"><span style="--i:0">Designing <em class="s">clearer</em></span></span>
@@ -1204,10 +1226,12 @@ details.more > *:not(summary) { margin-top: 8px; }
           <p class="xp-line">Now I design digital products with the same aim: making a space, physical or digital, easier and more comfortable for the person who uses it.</p>
           <div class="btns">
             <a class="btn btn-dark magnet" href="mailto:sarinsaedi@gmail.com">Email me <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></a>
+            <a class="btn magnet" href="assets/cv/Sarina-Saedi-CV.pdf" download="Sarina-Saedi-CV.pdf">Download CV <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"></path></svg><span class="sr-only"> (PDF)</span></a>
             <a class="btn magnet" href="#work">View selected work <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
           </div>
           <p class="avail">Based in Milan · <span class="js-clock">CET</span> · Open to roles in Product, UX/UI and Interaction Design · <a href="https://www.linkedin.com/in/sarinasaedi" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></p>
         </div>
+        <nav class="hero-work fade-in" style="--i:4" aria-label="Projects"><a href="#fgc-motors"><span class="hw-i t-fgc" aria-hidden="true"><img src="assets/fgc-motors/fgc-d-home.webp" alt=""></span><span class="hw-t"><b>FGC Motors</b><span>Real business</span></span></a><a href="#first-circle"><span class="hw-i t-ph t-fc" aria-hidden="true"><img src="assets/first-circle/fc-discover.webp" alt=""><img src="assets/first-circle/fc-arrival.webp" alt=""></span><span class="hw-t"><b>First Circle</b><span>Mobile web</span></span></a><a href="#forma"><span class="hw-i t-fo" aria-hidden="true"><img src="assets/forma/fo-d1.webp" alt=""></span><span class="hw-t"><b>Forma</b><span>Responsive web</span></span></a><a href="#reorientation"><span class="hw-i t-ph t-ro" aria-hidden="true"><img src="assets/reorientation/ro-check.webp" alt=""><img src="assets/reorientation/ro-reorient.webp" alt=""></span><span class="hw-t"><b>Reorientation</b><span>MSc thesis</span></span></a></nav>
         <div class="pathcard fade-in" data-depth="full" style="--i:4" aria-hidden="true">
           <svg viewBox="0 0 640 210">
             <path class="p-line" d="M24 150 C 120 150, 150 60, 250 70 S 400 160, 470 120 S 580 50, 616 56"></path>
@@ -1561,14 +1585,14 @@ details.more > *:not(summary) { margin-top: 8px; }
         <p class="tagline">From a car listing to a garage visit</p>
         <div class="lead" data-depth="full"><p class="scene">Someone finds a used car on AutoScout24 and sends FGC Motors a request. The owner, who runs the dealership in Monza on his own, replies on WhatsApp and they agree a day to see the car. Sometimes the person doesn’t come. The owner isn’t sure they ever open his website.</p><p>This redesign is for the two people in that chat: the buyer deciding whether to trust FGC, and the owner who has no time to keep a site up to date. It’s a self-initiated project with a real business: the owner reviewed each round and approved the design.</p></div>
       </div>
-      <ul class="chips fade-in" style="--i:2" data-depth="quick"><li>Real business · self-initiated</li><li>Responsive web + WhatsApp</li><li>3 weeks</li></ul>
+      <ul class="chips fade-in" style="--i:2" data-depth="quick"><li>Real business · self-initiated</li><li>Responsive web + WhatsApp</li><li>3 weeks</li><li>Figma + Claude Code</li></ul>
       <dl data-depth="full" class="metas fade-in" style="--i:2">
         <div><dt>Project type</dt><dd>Self-initiated, with a real business</dd></div>
         <div><dt>Role</dt><dd>Product &amp; Interaction Designer</dd></div>
         <div><dt>Platform</dt><dd>Responsive web + WhatsApp · Italian / English</dd></div>
-        <div><dt>Status</dt><dd>Design approved by the owner · build not started</dd></div>
+        <div><dt>Status</dt><dd>Design approved by the owner · in final approval for development</dd></div>
         <div style="grid-column: span 2"><dt>Focus</dt><dd>Car discovery → WhatsApp conversation → garage visit</dd></div>
-        <div style="grid-column: span 2"><dt>Built with</dt><dd>Owner interview · real FGC listing photos · Figma and code, with AI-assisted implementation</dd></div>
+        <div style="grid-column: span 2"><dt>Built with</dt><dd>Owner interview · real FGC listing photos · Figma design · working prototype built with Claude Code</dd></div>
       </dl>
       <div class="btns fade-in" style="--i:3">
         <a class="btn btn-dark magnet" href="prototypes/fgc-motors/" target="_blank" rel="noopener">View prototype <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg><span class="sr-only"> (opens in a new tab)</span></a>
@@ -1580,12 +1604,14 @@ details.more > *:not(summary) { margin-top: 8px; }
       <div class="pl-head"><span class="pl-tag"><i aria-hidden="true"></i>2-min tour<span class="pl-tt"> · FGC Motors</span></span><span class="pl-score" aria-live="polite">★ <b>0</b> / <i>0</i> matched</span></div>
       <div class="pl-bars" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="pl-stage" role="group" aria-label="FGC Motors in brief">
-        <article class="pc vw" data-theme="fgc"><div class="vw-img" aria-hidden="true"><img draggable="false" src="assets/fgc-motors/fgc-d-home.webp" alt="" loading="lazy"></div><div class="vw-txt"><span class="pc-tag">The project</span><p class="vw-l">From a car listing to a garage visit</p></div><p class="pc-hint"><i aria-hidden="true">⇆</i><span>Swipe the card, or use the arrows</span></p></article><article class="pc quiz" data-theme="fgc" data-case="fgc-motors" data-answer="1"><span class="pc-tag">Your call</span><div class="qz-ctx"><p class="qz-p">Customers find a car online, agree a visit on WhatsApp, and sometimes don’t show up. Nobody has time to run a website.</p><p class="qz-ask">What would you do?</p></div><div class="qz-reveal" hidden><p class="qz-res"></p><p><b>Sarina chose B:</b> Keep WhatsApp, with a ready message for every car.</p><p class="qz-why">Customers already arrange visits on WhatsApp, and the owner never asked for a booking system he’d have to run.</p></div><div class="qz-opts"><button type="button" class="qz-o" data-i="0"><span class="qz-l" aria-hidden="true">A</span><span>An online booking system</span></button><button type="button" class="qz-o" data-i="1"><span class="qz-l" aria-hidden="true">B</span><span>Keep WhatsApp, with a ready message for every car</span></button><button type="button" class="qz-o" data-i="2"><span class="qz-l" aria-hidden="true">C</span><span>A contact form on every car page</span></button></div><span class="pc-stamp" aria-hidden="true"></span></article><article class="pc res"><span class="pc-tag">Result</span><b class="pc-num">Approved</b><span class="pc-cap">by the owner after 2 design rounds · 8 issues fixed · build not started</span></article>
+        <article class="pc vw" data-theme="fgc"><div class="vw-img" aria-hidden="true"><img draggable="false" src="assets/fgc-motors/fgc-d-home.webp" alt="" loading="lazy"></div><div class="vw-txt"><span class="pc-tag">The project</span><p class="vw-l">From a car listing to a garage visit</p></div><p class="pc-hint"><i aria-hidden="true">⇆</i><span>Swipe the card, or use the arrows</span></p></article><article class="pc quiz" data-theme="fgc" data-case="fgc-motors" data-answer="1"><span class="pc-tag">Your call</span><div class="qz-ctx"><p class="qz-p">Customers find a car online, agree a visit on WhatsApp, and sometimes don’t show up. Nobody has time to run a website.</p><p class="qz-ask">What would you do?</p></div><div class="qz-reveal" hidden><p class="qz-res"></p><p><b>Sarina chose B:</b> Keep WhatsApp, with a ready message for every car.</p><p class="qz-why">Customers already arrange visits on WhatsApp, and the owner never asked for a booking system he’d have to run.</p></div><div class="qz-opts"><button type="button" class="qz-o" data-i="0"><span class="qz-l" aria-hidden="true">A</span><span>An online booking system</span></button><button type="button" class="qz-o" data-i="1"><span class="qz-l" aria-hidden="true">B</span><span>Keep WhatsApp, with a ready message for every car</span></button><button type="button" class="qz-o" data-i="2"><span class="qz-l" aria-hidden="true">C</span><span>A contact form on every car page</span></button></div><span class="pc-stamp" aria-hidden="true"></span></article><article class="pc res"><span class="pc-tag">Result</span><b class="pc-num">Approved</b><span class="pc-cap">by the owner after 2 design rounds · 8 issues fixed · in final approval for development</span></article>
       </div>
       <div class="pl-nav"><button type="button" class="pl-prev" aria-label="Previous card">←</button><span class="pl-hint"><span class="pl-count">1 / 3</span><span class="pl-how"> · swipe or use ← →</span></span><button type="button" class="pl-next" aria-label="Next card">→</button></div>
     </section>
+    <div class="ds-q" data-depth="quick"><div><p class="label">Working prototype with Claude Code</p><p>I designed the flows and screens, then used Claude Code to build a clickable prototype in Italian and English that shows how the features work.</p></div><a class="btn btn-dark magnet" href="prototypes/fgc-motors/" target="_blank" rel="noopener">Try the prototype <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg><span class="sr-only"> (opens in a new tab)</span></a></div>
+    <div class="ds-q" data-depth="quick"><div><p class="label">Design system in Figma</p><p>14 components with variants, 24 text styles for desktop and mobile, colour tokens in two layers.</p></div><a class="btn magnet" href="https://www.figma.com/design/LoY7LofOlJZMhDNvo7V4rr/FGC-Motors-%E2%80%94-Design-System?node-id=21-3" target="_blank" rel="noopener">Open the Figma file <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg><span class="sr-only"> (opens in a new tab)</span></a></div>
 
-    <section class="glance fade-in" data-depth="full" style="--i:3" aria-label="At a glance"><div><p class="label">The people</p><p>A one-person dealer: customers find cars on AutoScout24, agree a visit on WhatsApp, and sometimes don’t show up. Nobody is available to maintain a website.</p></div><div><p class="label">My role</p><p>Self-initiated. Research, owner interview, service and UI design, visual system and responsive behaviour.</p></div><div><p class="label">Key decision</p><p>Keep WhatsApp as the path to a visit: every car leads to a short, editable message, instead of a booking system the owner never asked for.</p></div><div><p class="label">Evidence &amp; status</p><p>Owner interview, two design rounds, owner feedback. <b>Design approved by the owner; build not started.</b> Approved today: the AutoScout24 widget. Proposed next: a connected inventory.</p></div></section>
+    <section class="glance fade-in" data-depth="full" style="--i:3" aria-label="At a glance"><div><p class="label">The people</p><p>A one-person dealer: customers find cars on AutoScout24, agree a visit on WhatsApp, and sometimes don’t show up. Nobody is available to maintain a website.</p></div><div><p class="label">My role</p><p>Self-initiated. Research, owner interview, service and UI design, visual system, Figma library and responsive behaviour.</p></div><div><p class="label">Key decision</p><p>Keep WhatsApp as the path to a visit: every car leads to a short, editable message, instead of a booking system the owner never asked for.</p></div><div><p class="label">Evidence &amp; status</p><p>Owner interview, two design rounds, owner feedback. <b>Design approved by the owner; in final approval for development.</b> Approved today: the AutoScout24 widget. Proposed next: a connected inventory.</p></div></section>
 <section class="metrics fade-in" data-depth="full" style="--i:4" aria-label="Key numbers"><div><b>3 weeks</b><span>from first research to owner approval</span></div><div><b>2</b><span>design rounds, reviewed by the owner</span></div><div><b>8</b><span>issues fixed between rounds</span></div><p class="m-note">Process evidence, not business results. The site hasn’t been built yet.</p></section>
 
     <figure class="fig">
@@ -1604,7 +1630,7 @@ details.more > *:not(summary) { margin-top: 8px; }
 
     <section class="chain rv" data-depth="full" aria-labelledby="fgc-chain-t">
       <div class="chain-head"><p class="label">How the project moved · about three weeks</p><h2 id="fgc-chain-t">Every step started from <em class="s">what the last one taught me</em></h2></div>
-      <ol class="chain-list"><li><span class="cn">1</span><h3>Initial research</h3><dl><dt>Why</dt><dd>To understand FGC’s current site and listings before meeting the owner.</dd><dt>What came out</dt><dd>First ideas as sketches and wireframes.</dd><dt>What it led to</dt><dd>Questions for the owner about how a sale really happens.</dd></dl><button type="button" data-target="fgc-business">See the starting point ↓</button></li><li><span class="cn">2</span><h3>Owner interview</h3><dl><dt>Why</dt><dd>To learn how a sale happens and where it gets stuck.</dd><dt>What came out</dt><dd>Customers start on AutoScout24, visits are agreed on WhatsApp, and some people don’t come.</dd><dt>What it led to</dt><dd>The project moved from “a nicer website” to the path from listing to visit.</dd></dl><button type="button" data-target="fgc-business">See what he said ↓</button></li><li><span class="cn">3</span><h3>Sorting the evidence</h3><dl><dt>Why</dt><dd>So an assumption couldn’t turn into a “finding” halfway through.</dd><dt>What came out</dt><dd>Four groups: what the owner said, what I observed, what I proposed, what isn’t known yet.</dd><dt>What it led to</dt><dd>Three constraints from the business to design around.</dd></dl><button type="button" data-target="fgc-evidence">See the evidence ↓</button></li><li><span class="cn">4</span><h3>Etude 1</h3><dl><dt>Why</dt><dd>To turn the constraints into something the owner could click through.</dd><dt>What came out</dt><dd>A WhatsApp message for every car, the AutoScout24 widget kept, and the Studio Rosso look.</dd><dt>What it led to</dt><dd>Feedback from the owner, and my own walkthrough of the main path.</dd></dl><button type="button" data-target="fgc-decisions">See the decisions ↓</button></li><li><span class="cn">5</span><h3>Feedback and review</h3><dl><dt>Why</dt><dd>To see Etude 1 through the owner’s eyes and test the main path myself.</dd><dt>What came out</dt><dd>The headline stayed, “why buy here” moved up, and eight issues to fix.</dd><dt>What it led to</dt><dd>Etude 2.</dd></dl><button type="button" data-target="fgc-etude">See what changed ↓</button></li><li><span class="cn">6</span><h3>Etude 2 and approval</h3><dl><dt>Why</dt><dd>To fix the eight issues before the owner’s final review.</dd><dt>What came out</dt><dd>The design approved by the owner.</dd><dt>What’s next</dt><dd>Confirm details with the owner and ask AutoScout24 about an export. Build not started.</dd></dl><button type="button" data-target="fgc-status">See where it stands ↓</button></li></ol>
+      <ol class="chain-list"><li><span class="cn">1</span><h3>Initial research</h3><dl><dt>Why</dt><dd>To understand FGC’s current site and listings before meeting the owner.</dd><dt>What came out</dt><dd>First ideas as sketches and wireframes.</dd><dt>What it led to</dt><dd>Questions for the owner about how a sale really happens.</dd></dl><button type="button" data-target="fgc-business">See the starting point ↓</button></li><li><span class="cn">2</span><h3>Owner interview</h3><dl><dt>Why</dt><dd>To learn how a sale happens and where it gets stuck.</dd><dt>What came out</dt><dd>Customers start on AutoScout24, visits are agreed on WhatsApp, and some people don’t come.</dd><dt>What it led to</dt><dd>The project moved from “a nicer website” to the path from listing to visit.</dd></dl><button type="button" data-target="fgc-business">See what he said ↓</button></li><li><span class="cn">3</span><h3>Sorting the evidence</h3><dl><dt>Why</dt><dd>So an assumption couldn’t turn into a “finding” halfway through.</dd><dt>What came out</dt><dd>Four groups: what the owner said, what I observed, what I proposed, what isn’t known yet.</dd><dt>What it led to</dt><dd>Three constraints from the business to design around.</dd></dl><button type="button" data-target="fgc-evidence">See the evidence ↓</button></li><li><span class="cn">4</span><h3>Etude 1</h3><dl><dt>Why</dt><dd>To turn the constraints into something the owner could click through.</dd><dt>What came out</dt><dd>A WhatsApp message for every car, the AutoScout24 widget kept, and the Studio Rosso look.</dd><dt>What it led to</dt><dd>Feedback from the owner, and my own walkthrough of the main path.</dd></dl><button type="button" data-target="fgc-decisions">See the decisions ↓</button></li><li><span class="cn">5</span><h3>Feedback and review</h3><dl><dt>Why</dt><dd>To see Etude 1 through the owner’s eyes and test the main path myself.</dd><dt>What came out</dt><dd>The headline stayed, “why buy here” moved up, and eight issues to fix.</dd><dt>What it led to</dt><dd>Etude 2.</dd></dl><button type="button" data-target="fgc-etude">See what changed ↓</button></li><li><span class="cn">6</span><h3>Etude 2 and approval</h3><dl><dt>Why</dt><dd>To fix the eight issues before the owner’s final review.</dd><dt>What came out</dt><dd>The design approved by the owner.</dd><dt>What’s next</dt><dd>Confirm details with the owner and ask AutoScout24 about an export. In final approval for development.</dd></dl><button type="button" data-target="fgc-status">See where it stands ↓</button></li></ol>
     </section>
 
     <div class="snap-end" data-depth="quick"><button type="button" class="btn btn-dark magnet" data-mode-set="full">Read the full story · 10 min</button><span class="note">Process, research, decisions and what changed after testing.</span></div>
@@ -1769,17 +1795,51 @@ details.more > *:not(summary) { margin-top: 8px; }
           <div class="prose rv">
             <p>Every FGC listing photo is shot in the same room: a cream wall, a red wave and an odometer painted on the wall. The brand was already in every photo, so the site reuses those colours, curves and instruments instead of inventing a new look.</p>
             <ul>
-              <li><strong>Type:</strong> Archivo Expanded for headings, echoing the MOTORS lettering in the logo; JetBrains Mono for car data.</li>
+              <li><strong>Type:</strong> Archivo for headings and text; JetBrains Mono for car data, like the numbers on a spec sheet.</li>
               <li><strong>Colour:</strong> asphalt, wall cream and one red, used only for actions and status. Contrast measured for each pair.</li>
               <li><strong>Motifs:</strong> the opening-hours gauge comes from the logo and the wall; the red wave is used once per page, as the only dark-to-light transition.</li>
             </ul>
           </div>
-          <details class="more rv"><summary>Show the visual system board</summary>
-<figure class="fig">
-            <div class="pan" tabindex="0" role="region" aria-label="Studio Rosso visual system"><img src="assets/fgc-motors/fgc-sistema.webp" alt="Visual system board: colour swatches with contrast ratios, Archivo Expanded and JetBrains Mono, gauge and wave motifs, buttons, garage status, odometer, transparency sheet and car labels" width="1400" height="1700" loading="lazy" style="min-width: 760px"></div>
-            <figcaption>System board from the design canvas (Italian).</figcaption>
+          <h3 class="h3 rv">Bringing in the brand red without losing contrast</h3>
+          <div class="prose rv">
+            <p>The current site passes contrast because it uses only black, white and grey (every text pair I measured is 7.2:1 or higher). The redesign brings in the red from the studio wall, and that red is too dark for text on a dark background: 3.4:1, below the 4.5:1 small text needs.</p>
+            <ul>
+              <li><strong>Text red:</strong> a brighter #FF5B52 for links, labels and small text on dark (6.2:1).</li>
+              <li><strong>Brand red</strong> #C8232C stays for buttons and status, always with white text (5.6:1).</li>
+              <li><strong>On the cream wall,</strong> a darker #B81F27 (5.3:1).</li>
+              <li>After reviewing the first version, small text got lighter, with a 12 px minimum (the current footer uses 10.7 px).</li>
+            </ul>
+          </div>
+          <h3 class="h3 rv">Design system in Figma</h3>
+          <div class="prose rv">
+            <p>After the owner approved the design, I rebuilt Studio Rosso as a small Figma library, so the site can be built and extended without guesswork. Tokens use the same names as the site’s CSS, so designer and developer talk about the same thing.</p>
+            <ul>
+              <li><strong>Tokens in two layers:</strong> 21 primitive colours (ink, chalk, red…) and 39 semantic tokens for backgrounds, text, borders, icons and status that point to them. Change a primitive and every component follows.</li>
+              <li><strong>Type that knows the screen:</strong> 24 text styles bound to type variables with a Desktop and a Mobile mode. Switching a frame to Mobile turns the 92 px headline into 40 px, the same range the site uses.</li>
+              <li><strong>Components with real states:</strong> 14 components and 7 icons, built with variants and auto layout. Hover and the 2 px focus ring come from the site’s CSS; there is no pressed state because the site has none. Each row of the Scheda trasparenza has four states (Declared, To confirm, On request, Info), so a fact missing from the listing shows as “Su richiesta” instead of being made up.</li>
+              <li><strong>Checked in use:</strong> an inventory page and a mobile home screen assembled only from library instances.</li>
+            </ul>
+          </div>
+          <figure class="fig rv">
+            <div class="pan" tabindex="0" role="region" aria-label="FGC Figma library board"><img src="assets/fgc-motors/fgc-ds-board.webp" alt="Figma library board: token counts, semantic colours with their primitives, text styles, buttons and chips in default, hover and focus states, pills, language switch, opening status, three car card states, the Scheda trasparenza with its four row states, opening gauge, service tile, odometer and mobile action bar" width="1400" height="3019" loading="lazy" style="min-width: 760px"></div>
+            <figcaption>The library board in Figma: every colour, size and spacing in these components is bound to a token.</figcaption>
+          </figure>
+          <div class="btns rv"><a class="btn magnet" href="https://www.figma.com/design/LoY7LofOlJZMhDNvo7V4rr/FGC-Motors-%E2%80%94-Design-System?node-id=21-3" target="_blank" rel="noopener">Open the Figma file <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg><span class="sr-only"> (opens in a new tab)</span></a></div>
+          <details class="more rv"><summary>Show the library in use</summary>
+          <figure class="fig">
+            <div class="stage fgc cd-fig"><img class="dsk" src="assets/fgc-motors/fgc-ds-inventory.webp" alt="Inventory page built from library instances: filters, three car cards and the red search band" width="1800" height="1468" loading="lazy"><img class="shot ph-s" src="assets/fgc-motors/fgc-ds-mobile.webp" alt="Mobile home screen built from library instances, with the Mobile type mode" width="780" height="1688" loading="lazy"></div>
+            <figcaption>Both screens use only library instances. The mobile frame uses the Mobile type mode, so the headline drops to 40 px on its own.</figcaption>
           </figure>
           </details>
+          <h3 class="h3 rv">Working prototype with Claude Code</h3>
+          <div class="prose rv">
+            <p>I wanted to show how the features behave, not only how they look. I decided the flows, the screens and the rules, then used Claude Code to turn them into a working prototype.</p>
+            <ul>
+              <li><strong>What works in it:</strong> car filters, the message preview, the Italian / English switch, the sold-car page and the reduced-motion versions.</li>
+              <li><strong>What it was for:</strong> the owner clicked through it before approving the design, and using it myself is how I found the eight issues fixed in Etude 2.</li>
+              <li><strong>What it isn’t:</strong> the final site. That is a separate build by a developer.</li>
+            </ul>
+          </div>
           <div class="mo rv">
             <p class="label">Motion · six moments, each with a no-motion version</p>
             <div class="mo-row"><b>Gauge start-up</b><span>1400 ms, once on load: the needle sweeps like a dashboard check and stops on today’s hours.</span><span class="nm">Without motion: needle already in place.</span></div>
@@ -1873,12 +1933,12 @@ details.more > *:not(summary) { margin-top: 8px; }
               <li>Confirm services, hours, parking and guarantee wording with the owner</li>
               <li>Find out whether the owner would use the WhatsApp kit</li>
               <li>Proposed next step: ask AutoScout24 Italia about an export or plugin for a connected inventory</li>
-              <li>The build: not started</li>
+              <li>Development: in final approval. My part is the design and the Claude Code prototype; a developer builds the final site</li>
             </ul></div>
           </div>
           <div class="box hyp rv">
             <p class="label">What I can say today</p>
-            <p>I designed an initial website for FGC Motors that explores how customers could move from browsing cars to a WhatsApp conversation and a garage visit, informed by an interview with the owner, who approved the design. Nothing has been built or launched, so I’m not claiming more enquiries, fewer no-shows or more sales.</p>
+            <p>I designed an initial website for FGC Motors that explores how customers could move from browsing cars to a WhatsApp conversation and a garage visit, informed by an interview with the owner, who approved the design. The prototype I built with Claude Code shows how the features work; the real site hasn’t been built or launched yet, so I’m not claiming more enquiries, fewer no-shows or more sales.</p>
           </div>
         </section>
       </div>
@@ -2628,7 +2688,7 @@ details.more > *:not(summary) { margin-top: 8px; }
           <div><dt>Research &amp; testing</dt><dd>User research, usability testing, user journeys</dd></div>
           <div><dt>Design systems</dt><dd>Component libraries, style guides, visual consistency</dd></div>
           <div><dt>Collaboration</dt><dd>Cross-functional teams, stakeholder communication</dd></div>
-          <div><dt>Tools</dt><dd>Figma, Photoshop, AI-assisted design and prototyping</dd></div>
+          <div><dt>Tools</dt><dd>Figma, FigJam, Claude Code (working prototypes), Photoshop</dd></div>
         </dl>
         </div>
       </div>
@@ -2658,8 +2718,7 @@ details.more > *:not(summary) { margin-top: 8px; }
         <div class="bc">
         <div class="links"><a href="mailto:sarinsaedi@gmail.com">sarinsaedi@gmail.com <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></a><a href="https://www.linkedin.com/in/sarinasaedi" target="_blank" rel="noopener">LinkedIn <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg><span class="sr-only"> (opens in a new tab)</span></a></div>
         <p class="note">Based in Milan, Italy</p>
-        <p class="label" style="margin-top:14px">CV</p>
-        <p><span class="todo">Updated CV to be added</span></p>
+        <div class="btns" style="margin-top:16px"><a class="btn btn-dark magnet" href="assets/cv/Sarina-Saedi-CV.pdf" download="Sarina-Saedi-CV.pdf">Download CV (PDF) <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"></path></svg></a></div>
         </div>
       </div>
     </div>
@@ -2670,9 +2729,9 @@ details.more > *:not(summary) { margin-top: 8px; }
 
 <div class="wrap">
   <footer class="foot">
-    <span>© 2026 Sarina Saedi · Product &amp; Interaction Design · <a href="mailto:sarinsaedi@gmail.com">Email</a> · <a href="https://www.linkedin.com/in/sarinasaedi" target="_blank" rel="noopener">LinkedIn</a></span>
+    <span>© 2026 Sarina Saedi · Product &amp; Interaction Design · <a href="mailto:sarinsaedi@gmail.com">Email</a> · <a href="https://www.linkedin.com/in/sarinasaedi" target="_blank" rel="noopener">LinkedIn</a> · <a href="assets/cv/Sarina-Saedi-CV.pdf" download="Sarina-Saedi-CV.pdf">CV</a></span>
     <span class="clock">Milan <span class="js-clock">CET</span></span>
-    <span class="ver">Portfolio v5.1 · in progress. More projects will be added soon.</span>
+    <span class="ver">Portfolio v5.2</span>
   </footer>
 </div>
 
