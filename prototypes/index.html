@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#111214">
+<meta name="robots" content="noindex">
+<title>Prototype · Sarina Saedi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --bar: #111214; --ink: #F3F3F0; --muted: #A9ACB3; --line: rgba(255,255,255,.16); --accent: #8DA0FF; --stage: #E7E6E1; --ease: cubic-bezier(.2,.8,.2,1);
+    --sans: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif; --mono: "Geist Mono", ui-monospace, monospace; }
+  @media (prefers-color-scheme: dark) { :root { --stage: #1A1B1F; } }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { display: flex; flex-direction: column; background: var(--stage); font-family: var(--sans); color: var(--ink); -webkit-font-smoothing: antialiased; overflow: hidden; }
+  a, button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  .bar { flex: none; display: flex; align-items: center; gap: 14px; min-height: 52px; padding: 8px max(14px, env(safe-area-inset-right)) 8px max(14px, env(safe-area-inset-left)); padding-top: max(8px, env(safe-area-inset-top)); background: var(--bar); border-bottom: 1px solid var(--line); }
+  .back { flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 14px 0 10px; border-radius: 999px; background: #F3F3F0; color: #111214; text-decoration: none; font-size: 14px; font-weight: 500; transition: background-color .2s; }
+  .back:hover { background: #fff; }
+  .back svg { width: 16px; height: 16px; }
+  .what { flex: 1 1 auto; min-width: 0; margin: 0; font-size: 14px; line-height: 1.3; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .what b { color: var(--ink); font-weight: 600; }
+  .what .sm { display: none; }
+  .what a { color: var(--ink); text-underline-offset: 3px; text-decoration-color: rgba(255,255,255,.35); }
+  .what a:hover { text-decoration-color: currentColor; }
+  .dev { flex: none; display: inline-flex; gap: 2px; padding: 3px; border-radius: 999px; background: rgba(255,255,255,.08); border: 1px solid var(--line); }
+  .dev[hidden] { display: none; }
+  .dev button { min-height: 32px; padding: 0 13px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font: 500 13px/1 var(--sans); cursor: pointer; transition: background-color .2s, color .2s; }
+  .dev button:hover { color: var(--ink); }
+  .dev button[aria-pressed="true"] { background: #F3F3F0; color: #111214; }
+  .dev button[hidden] { display: none; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .stage { flex: 1 1 auto; min-height: 0; display: grid; place-items: center; overflow: auto; overscroll-behavior: contain;
+    background: radial-gradient(rgba(0,0,0,.08) 1px, transparent 1.2px) 0 0 / 22px 22px, var(--stage); }
+  @media (prefers-color-scheme: dark) { .stage { background: radial-gradient(rgba(255,255,255,.07) 1px, transparent 1.2px) 0 0 / 22px 22px, var(--stage); } }
+  .frame { display: block; width: 100%; height: 100%; border: 0; background: #fff; }
+  .stage[data-size="mobile"], .stage[data-size="tablet"] { padding: 18px; }
+  .stage[data-size="mobile"] .frame { width: 390px; height: min(844px, 100%); border-radius: 28px; box-shadow: 0 0 0 8px #111214, 0 30px 60px -20px rgba(0,0,0,.45); }
+  .stage[data-size="tablet"] .frame { width: 820px; height: min(1180px, 100%); border-radius: 22px; box-shadow: 0 0 0 8px #111214, 0 30px 60px -20px rgba(0,0,0,.45); }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  .missing { padding: 40px 20px; text-align: center; color: #121316; }
+  @media (prefers-color-scheme: dark) { .missing { color: #F3F3F0; } }
+  .missing a { color: inherit; }
+  @media (max-width: 899px) { .dev [data-size="tablet"] { display: none; } }
+  @media (max-width: 640px) {
+    .dev { display: none; }
+    .stage[data-size] { padding: 0; }
+    .stage[data-size] .frame { width: 100%; height: 100%; border-radius: 0; box-shadow: none; }
+    .what { font-size: 13px; }
+    .what .lg { display: none; } .what .sm { display: inline; }
+    .back { padding: 0 12px 0 8px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="bar">
+  <h1 class="sr-only" id="h1">Prototypes by Sarina Saedi</h1>
+  <a class="back" id="back" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg><span>Back to portfolio</span></a>
+  <p class="what" id="what">Prototype by <a href="../" translate="no">Sarina Saedi</a></p>
+  <div class="dev" id="dev" role="group" aria-label="Screen size" hidden>
+    <button type="button" data-size="mobile" aria-pressed="false">Mobile</button>
+    <button type="button" data-size="tablet" aria-pressed="false">Tablet</button>
+    <button type="button" data-size="desktop" aria-pressed="false">Desktop</button>
+  </div>
+</header>
+<main class="stage" id="stage"></main>
+<script>
+(function () {
+  /* each prototype: its folder, its name, and the screen sizes it was designed for */
+  var P = {
+    'fgc-motors':   { name: 'FGC Motors',   sizes: ['mobile', 'tablet', 'desktop'], start: 'desktop' },
+    'first-circle': { name: 'First Circle', sizes: ['mobile'], start: 'mobile' },
+    'forma':        { name: 'Forma',        sizes: ['mobile', 'tablet', 'desktop'], start: 'desktop' }
+  };
+  var id = new URLSearchParams(location.search).get('p'), p = P[id];
+  var stage = document.getElementById('stage'), dev = document.getElementById('dev'), what = document.getElementById('what'), back = document.getElementById('back');
+  if (!p) {
+    document.title = 'Prototypes · Sarina Saedi';
+    stage.innerHTML = '<div class="missing"><p>Pick a prototype:</p><p>' + Object.keys(P).map(function (k) { return '<a href="?p=' + k + '" translate="no">' + P[k].name + '</a>'; }).join(' · ') + '</p></div>';
+    return;
+  }
+  document.title = p.name + ' · Prototype · Sarina Saedi';
+  document.getElementById('h1').textContent = p.name + ' prototype, designed by Sarina Saedi';
+  back.href = '../#' + id;
+  what.innerHTML = '<b translate="no">' + p.name + '</b><span class="lg"> · prototype designed by </span><span class="sm"> · by </span><a href="../" translate="no">Sarina Saedi</a>';
+  var f = document.createElement('iframe');
+  f.className = 'frame'; f.title = p.name + ' prototype'; f.src = id + '/';
+  stage.appendChild(f);
+  var btns = [].slice.call(dev.querySelectorAll('button'));
+  function set(size) {
+    stage.setAttribute('data-size', size);
+    btns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-size') === size)); });
+    try { sessionStorage.setItem('pv-size-' + id, size); } catch (e) {}
+  }
+  btns.forEach(function (b) {
+    if (p.sizes.indexOf(b.getAttribute('data-size')) < 0) b.hidden = true;
+    b.addEventListener('click', function () { set(b.getAttribute('data-size')); });
+  });
+  if (p.sizes.length > 1) dev.hidden = false;
+  var saved = null; try { saved = sessionStorage.getItem('pv-size-' + id); } catch (e) {}
+  set(p.sizes.indexOf(saved) >= 0 ? saved : p.start);
+  /* a window too narrow for the tablet frame falls back to the full width */
+  function fit() { if (stage.getAttribute('data-size') === 'tablet' && innerWidth < 900) set('desktop'); }
+  addEventListener('resize', fit); fit();
+})();
+</script>
+</body>
+</html>
